@@ -1,3 +1,5 @@
+import math
+import random
 from dataclasses import dataclass
 from functools import cmp_to_key
 
@@ -76,11 +78,20 @@ def test_sorted_reverse_empty_and_singleton():
         assert sort([7], compare_ints) == [7]
 
 
-def test_large_sorted_input_stays_fast():
+def test_quick_sort_stays_n_log_n_on_ordered_input():
     values = list(range(20000))
+    budget = 3 * len(values) * math.log2(len(values))
 
-    assert quick_sort(values, compare_ints) == values
-    assert quick_sort(values[::-1], compare_ints) == values
+    for ordered in (values, values[::-1]):
+        counters = Counters()
+        assert quick_sort(ordered, compare_ints, counters=counters) == values
+        assert counters.get("compare") < budget
+
+
+def test_quick_sort_is_deterministic_for_a_seed():
+    values = [5, 1, 4, 1, 5, 9, 2, 6]
+
+    assert quick_sort(values, compare_ints, rng=random.Random(3)) == sorted(values)
 
 
 def test_racer_id_breaks_full_tie():
