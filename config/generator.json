@@ -1,0 +1,43 @@
+{
+  "area": {"width": 1600, "height": 1000, "margin": 80},
+  "points": {"count": 34, "min_distance": 130, "max_tries": 4000},
+  "candidates": {"k_nearest": 4},
+  "extras": {"min_fraction": 0.2, "max_fraction": 0.3, "max_degree": 4},
+  "shortcuts": {"count": 2, "min_graph_gap": 3, "max_length": 420, "difficulty": 4},
+  "one_way": {"fraction": 0.1},
+  "roads": {
+    "length_factor_min": 1.0,
+    "length_factor_max": 1.25,
+    "speed_by_difficulty": [32.0, 28.0, 24.0, 20.0, 16.0],
+    "difficulty_weights": [3, 4, 3, 2, 1],
+    "fuel_per_distance": 0.025,
+    "obstacle_penalty_min": 0.3,
+    "obstacle_penalty_max": 0.6
+  },
+  "placement": {
+    "checkpoint_count": 12,
+    "checkpoint_min_gap": 2,
+    "checkpoint_max_gap": 4,
+    "max_fuel_gap_legs": 3,
+    "nitro_count": 1,
+    "obstacle_count": 2,
+    "reserved_dead_ends": 2,
+    "max_steps": 20000
+  },
+  "retries": 25,
+  "validator": {
+    "min_checkpoints": 10,
+    "min_shortcuts": 2,
+    "min_alternative_routes": 2,
+    "min_cycles": 1,
+    "min_dead_ends": 1,
+    "min_intersections": 2,
+    "min_fuel_stations": 1,
+    "min_nitro_pickups": 1,
+    "min_obstacles": 1,
+    "min_difficulty_levels": 3,
+    "min_laps": 2,
+    "alternative_search_paths": 20,
+    "alternative_search_length": 40
+  }
+}
