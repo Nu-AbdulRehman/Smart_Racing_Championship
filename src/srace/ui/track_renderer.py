@@ -40,10 +40,10 @@ def world_bounds(graph: Graph, margin: float) -> tuple[float, float, float, floa
     return min(xs) - margin, min(ys) - margin, max(xs) + margin, max(ys) + margin
 
 
-def dots_along(points: list[Point], spacing: float) -> list[Point]:
-    """Evenly spaced points along a polyline, for the dotted route."""
+def dots_along(points: list[Point], spacing: float, offset: float = 0.0) -> list[Point]:
+    """Evenly spaced points along a polyline; a growing offset makes the dots travel."""
     dots = []
-    carried = 0.0
+    carried = offset % spacing
 
     for index in range(len(points) - 1):
         start, end = points[index], points[index + 1]

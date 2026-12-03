@@ -5,6 +5,8 @@ import pygame
 
 from srace.core.rules import load_rules
 from srace.core.track_io import load_track
+from srace.engine.bus import EventBus
+from srace.fx.sfx_director import SFXDirector
 from srace.ui.camera import Camera
 from srace.ui.lab import data_replay, graph_replay
 from srace.ui.lab.data_views import TableGrid, draw_bars, draw_greedy, draw_heap, draw_table
@@ -38,6 +40,8 @@ class AlgorithmLabScene(Scene):
 
         self.runs: list[LabRun] = []
         self.renderer: TrackRenderer | None = None
+        self.sounds = SFXDirector(EventBus(), app.sound)
+        self.path_offset = 0.0
         self.load()
 
     @property
@@ -74,7 +78,21 @@ class AlgorithmLabScene(Scene):
         self.load()
 
     def move_to(self, index: int) -> None:
+        previous = self.step_index
         self.step_index = max(0, min(self.total_steps, index))
+
+        if self.step_index > previous:
+            self.play_step_sound()
+
+    def play_step_sound(self) -> None:
+        progress = self.step_index / max(self.total_steps, 1)
+        if self.step_index == self.total_steps:
+            self.sounds.lab_step("done", progress)
+            return
+
+        step = self.last_step(self.runs[-1])
+        if step is not None:
+            self.sounds.lab_step(step.kind, progress)
 
     def handle_event(self, event: pygame.event.Event) -> None:
         if event.type != pygame.KEYDOWN:
@@ -134,7 +152,13 @@ class AlgorithmLabScene(Scene):
         last = len(self.lab["speeds"]) - 1
         self.speed_index = max(0, min(last, self.speed_index + offset))
 
+    def enter(self) -> None:
+        self.app.sound.play_music("menu")
+
     def update(self, dt: float) -> None:
+        if not self.app.settings["reduced_motion"]:
+            self.path_offset += dt * self.lab["path_dot_speed"]
+
         if not self.is_playing:
             return
 
@@ -180,7 +204,7 @@ class AlgorithmLabScene(Scene):
             camera.fit(*self.renderer.bounds)
             is_compact = len(self.runs) > 1
             state = graph_replay.graph_state(run, index, self.lab["flash_steps"], is_compact)
-            draw_graph_state(surface, self.renderer, camera, state)
+            draw_graph_state(surface, self.renderer, camera, state, self.path_offset)
         elif kind == "bars":
             replay = (
                 data_replay.merge_state

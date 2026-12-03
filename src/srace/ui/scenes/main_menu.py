@@ -32,7 +32,10 @@ class MainMenuScene(Scene):
             position = (menu["left"], top + index * menu["item_gap"])
             buttons.append(Button(app.theme, app.config["widgets"], position, text, action))
 
-        self.focus = FocusList(buttons)
+        self.focus = FocusList(buttons, app.play_ui)
+
+    def enter(self) -> None:
+        self.app.sound.play_music("menu")
 
     def open_championship(self) -> None:
         self.app.open_screen("championship", seed=self.app.settings["seed"])

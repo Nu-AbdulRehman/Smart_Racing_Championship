@@ -112,6 +112,7 @@
     "panel_left": 860,
     "flash_steps": 4,
     "min_zoom": 0.2,
-    "min_shade": 0.15
+    "min_shade": 0.15,
+    "path_dot_speed": 40
   }
 }
