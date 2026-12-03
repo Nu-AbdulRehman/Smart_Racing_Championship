@@ -103,3 +103,12 @@ def test_greedy_replay_takes_the_real_picks(inputs):
     state = final(run, data_replay.greedy_state)
 
     assert sorted(state.taken) == sorted(run.result[1])
+
+
+def test_quick_sort_pivot_marker_points_at_the_pivot(inputs):
+    run = run_algorithm("quick_sort", inputs)[0]
+
+    for index, step in enumerate(run.steps):
+        if step.kind == "pivot":
+            state = data_replay.quick_state(run, index + 1)
+            assert state.pivot == step.payload["low"]
