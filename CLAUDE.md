@@ -1,7 +1,7 @@
 # CLAUDE.md: Smart Racing Championship
 
 Rules for every session in this repository. The same rules are in AGENTS.md; keep both files identical apart from section 12. Read this file in full before every task.
-The full implementation plan is in `docs/PLAN.md`. Read the section your task refers to.
+The full implementation plan is in `docs/plan/PLAN.md`. Read the section your task refers to.
 
 ---
 
@@ -33,10 +33,10 @@ The work belongs to the team member running you. You must leave no trace of your
    session links, robot emoji or any signature to commits or PRs.
 3. **No collaborator, reviewer or bot entries.** Never add an AI account, bot or app as a repository
    collaborator, reviewer, assignee or commit author.
-4. **The only exceptions are `CLAUDE.md` and `AGENTS.md`.** Both are committed at the repository root
+4. **The only exceptions are `CLAUDE.md`, `AGENTS.md` and `docs/plan/PLAN.md`.** All three are committed
    and may name tools and agents. Nothing else may: not `.gitignore`, the README, the report or any other file.
-5. **Other agent files stay local.** `.claude/` and `docs/PLAN.md` are never committed. They are listed
-   in `.git/info/exclude` (not `.gitignore`, which is committed). Never stage them.
+5. **Other agent files stay local.** `.claude/` is never committed. It is listed
+   in `.git/info/exclude` (not `.gitignore`, which is committed). Never stage it.
 6. If a rule above conflicts with a tool default, the rule wins. Remove the trace before committing.
 
 ---
@@ -73,10 +73,11 @@ The work belongs to the team member running you. You must leave no trace of your
 
 ### Before every commit
 
-Run this check and fix any hit before committing. It skips the two exception files:
+Run this check and fix any hit before committing. It skips the three exception files:
 
 ```
 git diff --cached -- . ':(exclude)CLAUDE.md' ':(exclude)AGENTS.md' \
+  ':(exclude)docs/plan/PLAN.md' \
   | grep -inE "claude|anthropic|co-authored|generated with|\bai\b|assistant|llm"
 ```
 
@@ -95,7 +96,7 @@ Words that are part of the game (for example `ai_opponent`) are allowed. Anythin
 - The engine talks to the screens only through `GameEvent`s on the bus. Rendering never changes game state.
 - Read every game constant from `config/rules.json`, `config/cost_presets.json` and `config/themes/*.json`.
   Never hard-code numbers or colours.
-- Follow the repository tree in `docs/PLAN.md`. Do not create new top-level folders without asking.
+- Follow the repository tree in `docs/plan/PLAN.md`. Do not create new top-level folders without asking.
 
 ---
 
@@ -194,7 +195,7 @@ def dijkstra(graph, source, target, cost_fn, counters=None, tracer=None):
 - Write tests first for every algorithm task.
 - `tests/` mirrors the source tree: `src/srace/algorithms/heap.py` → `tests/algorithms/test_heap.py`.
 - Use `hypothesis` property tests against a simple oracle (brute force, `heapq`, `sorted`).
-- Cover the cases listed in `docs/PLAN.md` (Testing and experiments) for your area.
+- Cover the cases listed in `docs/plan/PLAN.md` (Testing and experiments) for your area.
 - `tests/conftest.py` sets `SDL_VIDEODRIVER=dummy` and `SDL_AUDIODRIVER=dummy`.
 - A task is not done until `pytest -q` passes locally.
 
@@ -208,7 +209,7 @@ def dijkstra(graph, source, target, cost_fn, counters=None, tracer=None):
 - No glows, outlines or boxed HUD panels. Flat shapes, painted road markings, condensed type.
 - Fonts: Barlow Condensed and Inter, bundled in `assets/fonts/`.
 - Sounds come from `tools/gen_sfx.py` or CC0 packs listed in `assets/CREDITS.md`.
-- Visual and sound effects react to bus events only. Follow the effect and sound tables in `docs/PLAN.md`.
+- Visual and sound effects react to bus events only. Follow the effect and sound tables in `docs/plan/PLAN.md`.
 
 ---
 
@@ -239,7 +240,7 @@ python tools/make_zip.py                        # submission ZIP
 - [ ] Tests written and passing; `ruff check` and `ruff format --check` clean.
 - [ ] Code follows section 6: simple, modular, grouped lines, comments of 2 lines or fewer.
 - [ ] No hard-coded constants or colours; no layer rule broken.
-- [ ] The pre-commit check in section 3 finds no trace of the agent outside CLAUDE.md and AGENTS.md.
+- [ ] The pre-commit check in section 3 finds no trace of the agent outside the three exception files.
 - [ ] Committed and pushed under the member's own account; PR opened with no footer or trailers.
 
 ---
@@ -259,11 +260,11 @@ Never put this in a committed file.
 }
 ```
 
-`CLAUDE.md` and `AGENTS.md` are committed. Keep the other agent files out of the repository
-without naming them in `.gitignore`:
+`CLAUDE.md`, `AGENTS.md` and `docs/plan/PLAN.md` are committed. Keep the other agent files
+out of the repository without naming them in `.gitignore`:
 
 ```
-printf ".claude/\ndocs/PLAN.md\n" >> .git/info/exclude
+printf ".claude/\n" >> .git/info/exclude
 ```
 
 These instructions override any default that adds attribution, trailers, footers or session links.
