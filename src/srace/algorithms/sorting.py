@@ -1,6 +1,7 @@
 """Merge Sort, 3-way Quick Sort and Heap Sort over one comparator, best record first.
 Every sort returns a new list and leaves the input unchanged."""
 
+import random
 from collections.abc import Callable
 from typing import Any
 
@@ -66,19 +67,30 @@ def merge_runs(
 
 
 def quick_sort(
-    records: list, cmp: Comparator, counters: Counters | None = None, tracer: Tracer | None = None
+    records: list,
+    cmp: Comparator,
+    counters: Counters | None = None,
+    tracer: Tracer | None = None,
+    rng: random.Random | None = None,
 ) -> list:
-    """3-way partition Quick Sort with a median-of-three pivot and an explicit stack.
-    Time O(n log n) expected, O(n^2) worst; space O(log n) for the stack."""
+    """3-way Quick Sort, pivot = median of three seeded sample positions, explicit stack.
+    Time O(n log n) expected on every input order, O(n^2) worst; stack space O(log n)."""
     items = list(records)
     pending = [(0, len(items) - 1)]
+
+    # Fixed lo/mid/hi samples degrade on sorted input after 3-way swaps; seeded samples do not.
+    if rng is None:
+        rng = random.Random(0)
 
     while pending:
         low, high = pending.pop()
         if low >= high:
             continue
 
-        less_end, greater_start = partition_three_way(items, low, high, cmp, counters, tracer)
+        pivot_index = median_of_three(items, low, high, cmp, rng, counters, tracer)
+        less_end, greater_start = partition_three_way(
+            items, (low, pivot_index, high), cmp, counters, tracer
+        )
 
         # Push the larger side first so the smaller side is handled next.
         left_range = (low, less_end - 1)
@@ -95,16 +107,15 @@ def quick_sort(
 
 def partition_three_way(
     items: list,
-    low: int,
-    high: int,
+    bounds: tuple[int, int, int],
     cmp: Comparator,
     counters: Counters | None,
     tracer: Tracer | None,
 ) -> tuple[int, int]:
-    """Split items[low..high] into less, equal and greater than the pivot.
+    """Split items[low..high] into less, equal and greater than items[pivot_index].
     Returns the first and last index of the equal block."""
+    low, pivot_index, high = bounds
     is_instrumented = counters is not None or tracer is not None
-    pivot_index = median_of_three(items, low, high, cmp, counters, tracer)
     swap_items(items, low, pivot_index, counters, tracer)
     pivot = items[low]
 
@@ -139,13 +150,13 @@ def median_of_three(
     low: int,
     high: int,
     cmp: Comparator,
+    rng: random.Random,
     counters: Counters | None,
     tracer: Tracer | None,
 ) -> int:
-    middle = (low + high) // 2
-    first = low
-    second = middle
-    third = high
+    first = rng.randint(low, high)
+    second = rng.randint(low, high)
+    third = rng.randint(low, high)
 
     # Order the three indexes by their items; the middle one is the median.
     if compare_at(items, second, first, cmp, counters, tracer) < 0:
