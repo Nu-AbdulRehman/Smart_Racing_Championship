@@ -21,7 +21,7 @@
 
 **Interpretation.**
 - The work counters are exactly linear on every input: both searches visit each reachable vertex once and examine each undirected edge twice (once from each end), so edges examined = 2E. That is the O(V + E) bound.
-- On the log-log chart, time follows a straight line of slope about 1.
+- On the log-log chart, the measured slope of time against V + E is 1.07–1.09 at degree 2 and 1.18–1.25 at degrees 4 and 8. A slope of 1 would be exactly linear; the excess comes from the cost per step rising, not the step count (see Limitations).
 - DFS costs about 1.5× BFS per element. Each DFS step builds a list of exits and a stack frame, while BFS only appends to a queue.
 - On every input up to V = 1,000, BFS matched a unit-weight Bellman-Ford oracle, DFS reached all V vertices, the component count was 1 (the generator joins everything), and `find_cycle` agreed with the test E > V − C.
 - The fewest-edges property (BFS takes S–T over the shorter-distance S–A–B–T) is covered by `tests/algorithms/test_traversal.py`.
