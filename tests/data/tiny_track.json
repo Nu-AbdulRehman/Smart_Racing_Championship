@@ -1,0 +1,26 @@
+{
+  "name": "Tiny Loop",
+  "seed": 1,
+  "laps": 2,
+  "start_vertex": 0,
+  "lap_boundary_vertex": 0,
+  "checkpoint_sequence": [1, 2],
+  "reference": {"distance": 141.5, "time": 14.2, "fuel": 4.0},
+  "vertices": [
+    {"id": 0, "x": 0, "y": 0, "type": "start"},
+    {"id": 1, "x": 100, "y": 0, "type": "checkpoint", "checkpoint_order": 1},
+    {"id": 2, "x": 100, "y": 100, "type": "checkpoint", "checkpoint_order": 2},
+    {"id": 3, "x": 0, "y": 100, "type": "fuel_station"},
+    {"id": 4, "x": -60, "y": 100, "type": "dead_end"}
+  ],
+  "edges": [
+    {"id": 0, "u": 0, "v": 1, "distance": 100, "base_time": 10, "fuel_cost": 3, "difficulty": 1},
+    {"id": 1, "u": 1, "v": 2, "distance": 110, "base_time": 11, "fuel_cost": 3.4, "difficulty": 2,
+     "polyline": [[100, 0], [110, 50], [100, 100]]},
+    {"id": 2, "u": 2, "v": 3, "distance": 100, "base_time": 10, "fuel_cost": 2.5, "difficulty": 3},
+    {"id": 3, "u": 3, "v": 0, "distance": 100, "base_time": 10, "fuel_cost": 3, "difficulty": 1},
+    {"id": 4, "u": 0, "v": 2, "distance": 141.5, "base_time": 12, "fuel_cost": 4,
+     "difficulty": 2, "is_shortcut": true, "directed": true, "obstacle_penalty": 0.3},
+    {"id": 5, "u": 3, "v": 4, "distance": 60, "base_time": 6, "fuel_cost": 2}
+  ]
+}
