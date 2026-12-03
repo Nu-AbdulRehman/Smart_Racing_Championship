@@ -51,8 +51,9 @@ def quick_state(run: LabRun, index: int) -> ArrayState:
         state.compared = []
         state.changed = []
 
+        # The pivot is swapped to `low` before its step is recorded.
         if step.kind == "pivot":
-            state.pivot = payload["index"]
+            state.pivot = payload["low"]
             state.region = (payload["low"], payload["high"])
         elif step.kind == "compare":
             state.compared = [payload["i"]]
