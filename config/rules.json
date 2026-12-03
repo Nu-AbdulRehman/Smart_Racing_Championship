@@ -1,0 +1,41 @@
+{
+  "fuel": {
+    "max_fuel": 100,
+    "start_fuel": 100,
+    "difficulty_factor": 0.1,
+    "nitro_multiplier": 2.0,
+    "max_purchase": 40,
+    "stop_time": 3.0,
+    "ai_refuel_threshold": 0.25
+  },
+  "nitro": {
+    "max_charges": 3,
+    "start_charges": 1,
+    "speed_multiplier": 1.5,
+    "duration": 4.0
+  },
+  "race": {
+    "laps": 3,
+    "min_laps": 1,
+    "max_laps": 3,
+    "tick_rate": 60,
+    "time_limit_factor": 2.0,
+    "time_limit_extra": 30.0,
+    "hard_time_cap": 600.0
+  },
+  "recovery": {
+    "max_wait": 60.0
+  },
+  "points": {
+    "table": [25, 18, 15, 12, 10, 8, 6, 4, 2, 1],
+    "fastest_lap_bonus": 1
+  },
+  "events": {
+    "road_blockage": {"priority": 1, "duration": null},
+    "shortcut_toggle": {"priority": 2, "duration": null},
+    "oil_spill": {"priority": 3, "duration": 20.0},
+    "speed_restriction": {"priority": 4, "duration": 15.0},
+    "station_availability": {"priority": 5, "duration": 30.0},
+    "nitro_booster": {"priority": 6, "duration": 25.0}
+  }
+}
