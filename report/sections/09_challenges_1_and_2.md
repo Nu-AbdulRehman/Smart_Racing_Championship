@@ -1,0 +1,36 @@
+## 9. Advanced challenges 1 and 2, limitations
+
+### Challenge 1: procedural track generation
+
+`tools/gen_track.py --seed N` runs this pipeline (`algorithms/track_generator.py`), using one seeded `random.Random`:
+
+1. **Points.** Dart-throwing Poisson-disc sampling: a random point is kept only if no kept point is closer than `min_distance`.
+2. **Candidate roads.** Each point is joined to its 4 nearest neighbours, found with the shared MinHeap. Any separate components are then joined by their shortest possible road.
+3. **Backbone.** Prim's MST over the candidates (section 5.6). A few tree leaves are reserved, so the circuit is guaranteed to have dead ends.
+4. **Cycles and shortcuts.** 20–30% extra roads from the unused candidates (max degree 4). Then 2 shortcuts: short roads between vertices at least 3 roads apart, with difficulty at least 4.
+5. **One-way roads.** About 10% of roads become one-way, never on a bridge or a shortcut. The validator rechecks reachability with directions.
+6. **Placement.** Backtracking places checkpoints, fuel stations, nitro and obstacles (section 5.7).
+7. **Validation.** `track_validator.validate_track` checks:
+   - checkpoints reachable in order, and the lap return
+   - a leg with at least 2 alternative routes
+   - at least one cycle and one dead end
+   - minimum counts (10 checkpoints, 2 shortcuts, 1 fuel station, 1 nitro pickup, 1 obstacle, 3 difficulty levels, 2 intersections)
+   - a feasible refuel plan from the refuelling DP over all laps
+
+   It runs every check and lists all the reasons.
+8. **Retry.** A rejected candidate is logged, and a new one is drawn from the same rng, up to 25 times.
+
+**Results.** All 50 test seeds produce a valid circuit, taking 110 attempts in total. The rejections were 40 placements that ran out of step budget, 18 infeasible refuel plans and 2 with no nitro pickup. The same seed always gives the same circuit, byte for byte. The rejection demo is `data/tracks/rejected_candidate.json`, seed 4, attempt 1: *"no feasible refuel plan: no fuel plan reaches stop 31"*. Attempt 2 of the same seed is the shipped `data/tracks/circuit_generated.json`.
+
+### Challenge 2: multi-objective route cost
+
+Each route is scored on distance, time, fuel, risk (difficulty) and obstacles, folded into one weighted sum (section 4.2). The Explorer compares the Dijkstra optimum under each of the four presets, plus one DFS alternative, using `routing.compare_routes`. For each route it shows raw distance, time, fuel, the hardest road and the five cost terms under every preset. The Custom preset (`PresetBook.custom`) takes weights from five sliders and replans live. On City Grid the four presets give four different laps; Speed takes the risky expressway and Safety the calm outer ring.
+
+**Limitation of one weighted sum.** A weighted sum can only find routes on the convex part of the Pareto front. A balanced route that is slightly worse on every objective, but never terrible on any, may never be chosen under any weights. The weights also mix units through the reference values, so changing the reference percentile changes which route wins. A Pareto search (keeping every non-dominated label per vertex) would show all the trade-offs. It costs far more than O((V + E) log V), so we kept the scalar cost and show the per-term breakdown instead.
+
+### Limitations (graph and routing)
+
+- k for A* is a single global bound for each circuit and preset. It is safe, but weak on winding circuits like Mountain Pass (Experiment 2).
+- Dead-end analysis assumes no U-turns on a road, which matches the game's movement rule.
+- The generator's Poisson sampling is dart-throwing: O(n²) per circuit. That's fine for about 34 points, but not for very large maps.
+- Backtracking is capped by a step budget. A capped search can reject a layout that has a valid placement, so the generator simply retries.

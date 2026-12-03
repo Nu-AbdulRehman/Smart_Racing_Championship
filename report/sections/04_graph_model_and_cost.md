@@ -1,0 +1,49 @@
+## 4. Graph model and cost normalization
+
+### 4.1 Graph model
+
+A circuit is a graph of vertices (junctions, checkpoints, fuel stations, nitro pickups, dead ends, start) and edges (roads). It lives in `src/srace/core/graph.py`.
+
+- **Vertex**: `id, x, y, type, checkpoint_order, active`. `active` lets a race event switch a fuel station or nitro pickup on and off.
+- **Edge**: `id, u, v, distance, base_time, fuel_cost, difficulty (1–5), status, is_shortcut, directed, polyline, obstacle_penalty`. An undirected road can be driven both ways; a one-way road only from `u` to `v`. `obstacle_penalty` (0 to 1) is a permanent obstacle placed by the track file or the generator.
+- **Graph**: `vertices` and `edges` are stored by id. `adj[v]` lists the edges that leave v, and `radj[v]` the edges that arrive at it. An undirected road appears at both ends. `neighbors(v)` skips Blocked edges unless asked not to.
+
+**Why adjacency lists.** Our circuits are sparse: each junction has at most 4 roads, so E is O(V). Adjacency lists use O(V + E) memory, and visiting a vertex's roads costs its degree. That is what makes BFS and DFS O(V + E) and Dijkstra O((V + E) log V). An adjacency matrix would need O(V²) memory, and scanning one row costs O(V). On a 10,000-vertex test graph that is 10⁸ cells to describe about 20,000 roads.
+
+**Dynamic changes.** The graph is built once when a track loads and never rebuilt during a race. Events only flip `status` or `active`, or push effects onto an edge. `graph.effective(edge)` returns the edge's state after effects (blocked, difficulty, speed cap, oil). The engine installs the effect resolver there.
+
+**Loading.** `core/track_io.py` checks every field and its type. It rounds fuel costs to whole units, so the refuel DP works in integers. It rejects any road shorter than the straight line between its ends, because that would break the A* heuristic (section 5.4).
+
+### 4.2 Route cost
+
+Every planner minimizes the same edge cost:
+
+cost(e) = w_d · D/D_ref + w_t · T_eff/T_ref + w_f · F_eff/F_ref + w_r · (diff_eff − 1)/4 + w_o · O(e)
+
+- T_eff = distance / min(normal speed, any active speed cap).
+- F_eff = fuel × (1 + 0.1 × (difficulty − 1)).
+- O(e) = static obstacle penalty, plus 0.5 while oil is down, capped at 1.
+
+The planner panel shows the five weighted terms, and they always add up to the total. A property test checks this on random graphs.
+
+**Normalization.** Raw distance is in pixels, time in seconds and fuel in units, so their sizes can't be added directly. Each one is divided by a reference value for its circuit: the 95th percentile of that attribute over the circuit's edges. That puts a typical edge's term between 0 and 1. A percentile is used rather than the maximum so that one long road doesn't squash every other value. Difficulty is already on a fixed 1–5 scale, and the obstacle term is already between 0 and 1.
+
+| Circuit | D_ref | T_ref (s) | F_ref |
+| --- | --- | --- | --- |
+| Harbor Loop | 282.3 | 14.12 | 4 |
+| Mountain Pass | 411.2 | 20.56 | 6 |
+| City Grid | 281.2 | 14.06 | 2 |
+| Generated (seed 4) | 340.0 | 18.00 | 8 |
+
+**Presets** (`config/cost_presets.json`):
+
+| Preset | w_d | w_t | w_f | w_r | w_o |
+| --- | --- | --- | --- | --- | --- |
+| Balanced | 0.20 | 0.25 | 0.20 | 0.20 | 0.15 |
+| Speed | 0.10 | 0.60 | 0.05 | 0.15 | 0.10 |
+| Economy | 0.15 | 0.10 | 0.60 | 0.10 | 0.05 |
+| Safety | 0.10 | 0.10 | 0.10 | 0.40 | 0.30 |
+
+Each preset's weights sum to 1, and each puts most of its weight on the goal it is named after. With these starting weights, City Grid already gives Speed and Safety different laps: the fast but risky row-2 expressway versus the calm outer ring. So the weights were frozen without further tuning.
+
+**A* lower bound.** k = min over edges of base_cost(e) / euclid(u, v), computed once per circuit and preset. Race effects only raise a cost, so k stays a lower bound for the whole race (section 5.4).
