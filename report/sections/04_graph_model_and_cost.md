@@ -44,6 +44,6 @@ The planner panel shows the five weighted terms, and they always add up to the t
 | Economy | 0.15 | 0.10 | 0.60 | 0.10 | 0.05 |
 | Safety | 0.10 | 0.10 | 0.10 | 0.40 | 0.30 |
 
-Each preset's weights sum to 1, and each puts most of its weight on the goal it is named after. With these starting weights, City Grid already gives Speed and Safety different laps: the fast but risky row-2 expressway versus the calm outer ring. So the weights were frozen without further tuning.
+Each preset's weights sum to 1, and each puts most of its weight on the goal it is named after. With these starting weights, City Grid already gives all four presets different laps, so the weights were frozen without further tuning. The difference between Speed and Safety is small but real. Both laps mostly follow the calm outer ring. Speed takes two blocks of the fast, risky (difficulty 4) row-2 expressway, Safety only one, and Safety's lap has the lower mean difficulty (1.46 against 1.50).
 
 **A* lower bound.** k = min over edges of base_cost(e) / euclid(u, v), computed once per circuit and preset. Race effects only raise a cost, so k stays a lower bound for the whole race (section 5.4).
