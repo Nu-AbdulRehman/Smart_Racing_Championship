@@ -1,0 +1,51 @@
+{
+  "window": {"width": 1280, "height": 720, "title": "Smart Racing Championship"},
+  "frame_rate": 60,
+  "simulation_rate": 60,
+  "max_steps_per_frame": 8,
+  "time_scales": [0, 1, 2, 4],
+  "scene_fade_seconds": 0.25,
+  "default_theme": "dark",
+  "fonts": {
+    "display": "assets/fonts/BarlowCondensed-SemiBold.ttf",
+    "display_bold": "assets/fonts/BarlowCondensed-Bold.ttf",
+    "body": "assets/fonts/Inter.ttf"
+  },
+  "text_cache_size": 512,
+  "camera": {
+    "follow_lerp": 0.12,
+    "look_ahead": 120,
+    "min_zoom": 0.5,
+    "max_zoom": 2.0,
+    "zoom_step": 1.1,
+    "zoom_cache_step": 0.1,
+    "pan_speed": 600,
+    "shake_max_offset": 6,
+    "shake_decay": 1.5
+  },
+  "track": {
+    "road_width": 18,
+    "side_road_width": 13,
+    "world_margin": 160,
+    "marker_radius": 7,
+    "gate_length": 26,
+    "label_size": 15,
+    "paint_size": 13,
+    "min_paint_size": 10,
+    "route_dot_spacing": 12,
+    "route_dot_radius": 2,
+    "hatch_spacing": 8,
+    "contour_count": 9,
+    "lamp_spacing": 360,
+    "lamp_pool_radius": 46,
+    "tree_cluster_count": 18
+  },
+  "widgets": {
+    "button_size": 30,
+    "label_size": 14,
+    "underline_grow_seconds": 0.15,
+    "toast_seconds": 3.0,
+    "slider_width": 220,
+    "row_height": 30
+  }
+}
