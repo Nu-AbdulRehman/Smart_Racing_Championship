@@ -1,16 +1,20 @@
 """Main loop: a stack of scenes, a fixed-step simulation accumulator and scene fades.
 Rendering runs at the frame rate; simulation steps at a fixed rate times the time scale."""
 
+from collections.abc import Callable
 from typing import Any
 
 import pygame
 
 from srace.ui.scenes.base import Scene
+from srace.ui.scenes.placeholder import PlaceholderScene
 from srace.ui.theme import Theme
+
+SceneFactory = Callable[..., Scene]
 
 
 class App:
-    def __init__(self, ui_config: dict[str, Any], theme_name: str | None = None) -> None:
+    def __init__(self, ui_config: dict[str, Any], settings: dict[str, Any] | None = None) -> None:
         self.config = ui_config
         self.frame_rate = ui_config["frame_rate"]
         self.step_seconds = 1.0 / ui_config["simulation_rate"]
@@ -21,11 +25,14 @@ class App:
         self.screen = pygame.display.set_mode((window["width"], window["height"]), pygame.RESIZABLE)
         pygame.display.set_caption(window["title"])
 
-        self.theme = Theme(theme_name or ui_config["default_theme"], ui_config)
+        self.settings = settings or dict(ui_config["settings_defaults"])
+        self.theme = Theme(self.settings["theme"], ui_config)
         self.clock = pygame.time.Clock()
-        self.scenes: list[Scene] = []
 
-        self.time_scale = 1.0
+        self.scenes: list[Scene] = []
+        self.screens: dict[str, SceneFactory] = {}
+
+        self.time_scale = float(self.settings["time_scale"])
         self.accumulator = 0.0
         self.is_running = True
 
@@ -133,3 +140,18 @@ class App:
 
     def switch_theme(self, name: str) -> None:
         self.theme.switch(name)
+        self.settings["theme"] = name
+
+    def register(self, name: str, factory: SceneFactory) -> None:
+        """Each screen owner registers their scene under a name the menus open."""
+        self.screens[name] = factory
+
+    def open_screen(self, name: str, **options: Any) -> None:
+        factory = self.screens.get(name)
+
+        # Screens still being built open a stand-in page instead of crashing.
+        if factory is None:
+            self.push(PlaceholderScene(self, name, options))
+            return
+
+        self.push(factory(self, **options))
