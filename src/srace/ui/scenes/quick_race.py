@@ -28,8 +28,12 @@ class QuickRaceScene(Scene):
         start_top = self.row_top(len(self.choices)) + app.config["menu"]["item_gap"]
         position = (app.config["menu"]["left"], start_top)
         widgets.append(Button(app.theme, app.config["widgets"], position, "Start", self.start))
+        explore_position = (position[0], start_top + 46)
         widgets.append(
-            Button(app.theme, app.config["widgets"], (position[0], start_top + 46), "Back", app.pop)
+            Button(app.theme, app.config["widgets"], explore_position, "Explore", self.explore)
+        )
+        widgets.append(
+            Button(app.theme, app.config["widgets"], (position[0], start_top + 92), "Back", app.pop)
         )
 
         self.focus = FocusList(widgets, app.play_ui)
@@ -62,7 +66,7 @@ class QuickRaceScene(Scene):
 
         return True
 
-    def start(self) -> None:
+    def open_with_choices(self, screen: str) -> None:
         if not self.is_ready():
             return
 
@@ -71,7 +75,14 @@ class QuickRaceScene(Scene):
         preset = self.choices["preset"][self.chosen["preset"]]
 
         seed = self.app.settings["seed"]
-        self.app.open_screen("racing", circuit=circuit, laps=laps, preset=preset, seed=seed)
+        self.app.open_screen(screen, circuit=circuit, laps=laps, preset=preset, seed=seed)
+
+    def start(self) -> None:
+        self.open_with_choices("racing")
+
+    def explore(self) -> None:
+        """The Track Explorer for the chosen circuit; Enter there starts the same race."""
+        self.open_with_choices("track_explorer")
 
     def handle_event(self, event: pygame.event.Event) -> None:
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
@@ -94,4 +105,4 @@ class QuickRaceScene(Scene):
 
         draw_title(surface, theme, menu, "Quick Race", subtitle)
         self.focus.draw(surface)
-        draw_hint(surface, theme, menu, "Left/Right change   Enter start   Esc back")
+        draw_hint(surface, theme, menu, "Left/Right change   Enter choose   Esc back")
