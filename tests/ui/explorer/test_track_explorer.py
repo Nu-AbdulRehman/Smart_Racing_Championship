@@ -152,6 +152,17 @@ def test_enter_starts_the_race_with_the_explored_choices(app):
     assert app.scene.options == expected
 
 
+def test_custom_preset_race_carries_its_weights(app):
+    scene = open_explorer(app, "city", preset="custom")
+    key(app, pygame.K_RIGHT)
+
+    key(app, pygame.K_RETURN)
+
+    weights = app.scene.options["custom_weights"]
+    assert app.scene.options["preset"] == "custom"
+    assert weights["distance"] == pytest.approx(scene.state.custom_weights.distance)
+
+
 def test_quick_race_explore_button_opens_the_explorer(app, monkeypatch):
     monkeypatch.setattr("srace.ui.scenes.quick_race.available_circuits", lambda: ["city", "harbor"])
     app.push(QuickRaceScene(app))

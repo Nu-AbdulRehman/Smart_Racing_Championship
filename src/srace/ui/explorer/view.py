@@ -17,17 +17,21 @@ def vertex_point(state: ExplorerState, camera: Camera, vertex_id: int) -> Point:
     return camera.world_to_screen(vertex.x, vertex.y)
 
 
-def draw_cross(surface: pygame.Surface, color: pygame.Color, center: Point, size: int) -> None:
+def draw_cross(
+    surface: pygame.Surface, color: pygame.Color, center: Point, size: int, width: int
+) -> None:
     x, y = center
-    pygame.draw.line(surface, color, (x - size, y - size), (x + size, y + size), 2)
-    pygame.draw.line(surface, color, (x - size, y + size), (x + size, y - size), 2)
+    pygame.draw.line(surface, color, (x - size, y - size), (x + size, y + size), width)
+    pygame.draw.line(surface, color, (x - size, y + size), (x + size, y - size), width)
 
 
 def draw_label(
-    surface: pygame.Surface, renderer: TrackRenderer, text: str, at: Point, token: str
+    surface: pygame.Surface, renderer: TrackRenderer, text: str, at: Point, token: str, marks: dict
 ) -> None:
+    """Labels sit up and to the right of their point, by the label_offset in config."""
     label = renderer.theme.text(text, "display_bold", renderer.config["label_size"], token)
-    surface.blit(label, (round(at[0]) + 10, round(at[1]) - label.get_height() - 4))
+    dx, dy = marks["label_offset"]
+    surface.blit(label, (round(at[0]) + dx, round(at[1]) - label.get_height() - dy))
 
 
 def draw_routes(
@@ -36,13 +40,16 @@ def draw_routes(
     """Other preset routes as thin neutral lines, the active preset's route as accent dots."""
     selected = state.selected_option()
     theme = renderer.theme
+    marks = state.config["marks"]
 
     for option in state.options:
         if option is not selected:
-            draw_edges(surface, theme, renderer, camera, option.path_edges, "text.muted", 2)
+            width = marks["line_width"]
+            draw_edges(surface, theme, renderer, camera, option.path_edges, "text.muted", width)
 
     if selected is not None:
-        draw_edges(surface, theme, renderer, camera, selected.path_edges, "accent", 3)
+        width = marks["route_width"]
+        draw_edges(surface, theme, renderer, camera, selected.path_edges, "accent", width)
         renderer.draw_route(surface, camera, selected.path_edges)
 
 
@@ -52,12 +59,15 @@ def draw_cycle(
     if not state.cycle_edges:
         return
 
-    draw_edges(surface, renderer.theme, renderer, camera, state.cycle_edges, "text", 1)
+    marks = state.config["marks"]
+    draw_edges(
+        surface, renderer.theme, renderer, camera, state.cycle_edges, "text", marks["cycle_width"]
+    )
 
     # Label the middle road of the cycle, away from the start where FROM usually sits.
     middle = state.graph.edges[state.cycle_edges[len(state.cycle_edges) // 2]]
     at = camera.world_to_screen(*midpoint(edge_points(state.graph, middle)))
-    draw_label(surface, renderer, "CYCLE", at, "text")
+    draw_label(surface, renderer, "CYCLE", at, "text", marks)
 
 
 def draw_vertices(
@@ -66,19 +76,20 @@ def draw_vertices(
     """Reached vertices are dots, cut-off ones are crosses, dead ends get a hollow square."""
     theme = renderer.theme
     size = renderer.config["marker_radius"]
+    marks = state.config["marks"]
 
     for vertex_id in state.graph.vertices:
         center = vertex_point(state, camera, vertex_id)
 
         if vertex_id not in state.reachable:
-            draw_cross(surface, theme["text.muted"], center, size // 2)
+            draw_cross(surface, theme["text.muted"], center, size // 2, marks["line_width"])
         else:
-            pygame.draw.circle(surface, theme["text.muted"], center, 3)
+            pygame.draw.circle(surface, theme["text.muted"], center, marks["dot_radius"])
 
         if vertex_id in state.dead_ends:
             square = pygame.Rect(0, 0, size * 2, size * 2)
             square.center = (round(center[0]), round(center[1]))
-            pygame.draw.rect(surface, theme["text"], square, 2)
+            pygame.draw.rect(surface, theme["text"], square, marks["line_width"])
 
 
 def draw_endpoints(
@@ -86,18 +97,20 @@ def draw_endpoints(
 ) -> None:
     """FROM is a solid disc; TO is an accent ring, crossed out when it cannot be reached."""
     theme = renderer.theme
+    marks = state.config["marks"]
     size = renderer.config["marker_radius"]
+    ring = size + marks["ring_gap"]
 
     source = vertex_point(state, camera, state.source)
     pygame.draw.circle(surface, theme["text"], source, size)
-    draw_label(surface, renderer, "FROM", source, "text")
+    draw_label(surface, renderer, "FROM", source, "text", marks)
 
     target = vertex_point(state, camera, state.target)
-    pygame.draw.circle(surface, theme["accent"], target, size + 3, 3)
-    draw_label(surface, renderer, "TO", target, "accent.text")
+    pygame.draw.circle(surface, theme["accent"], target, ring, marks["route_width"])
+    draw_label(surface, renderer, "TO", target, "accent.text", marks)
 
     if not state.is_target_reachable():
-        draw_cross(surface, theme["accent"], target, size + 3)
+        draw_cross(surface, theme["accent"], target, ring, marks["route_width"])
 
 
 def fuel_labels(state: ExplorerState) -> dict[int, str]:
@@ -120,7 +133,7 @@ def draw_fuel_stops(
 
     for vertex_id, text in fuel_labels(state).items():
         at = vertex_point(state, camera, vertex_id)
-        draw_label(surface, renderer, text, (at[0], at[1] + offset), "text")
+        draw_label(surface, renderer, text, (at[0], at[1] + offset), "text", state.config["marks"])
 
 
 def draw_map(

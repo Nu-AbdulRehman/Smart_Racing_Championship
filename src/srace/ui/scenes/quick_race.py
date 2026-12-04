@@ -25,16 +25,13 @@ class QuickRaceScene(Scene):
             if self.choices[name]:
                 widgets.append(self.make_selector(row, name))
 
-        start_top = self.row_top(len(self.choices)) + app.config["menu"]["item_gap"]
-        position = (app.config["menu"]["left"], start_top)
-        widgets.append(Button(app.theme, app.config["widgets"], position, "Start", self.start))
-        explore_position = (position[0], start_top + 46)
-        widgets.append(
-            Button(app.theme, app.config["widgets"], explore_position, "Explore", self.explore)
-        )
-        widgets.append(
-            Button(app.theme, app.config["widgets"], (position[0], start_top + 92), "Back", app.pop)
-        )
+        menu = app.config["menu"]
+        start_top = self.row_top(len(self.choices)) + menu["item_gap"]
+        buttons = [("Start", self.start), ("Explore", self.explore), ("Back", app.pop)]
+
+        for index, (label, action) in enumerate(buttons):
+            position = (menu["left"], start_top + index * menu["item_gap"])
+            widgets.append(Button(app.theme, app.config["widgets"], position, label, action))
 
         self.focus = FocusList(widgets, app.play_ui)
 

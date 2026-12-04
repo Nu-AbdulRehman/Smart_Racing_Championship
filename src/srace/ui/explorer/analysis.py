@@ -50,20 +50,24 @@ def search_counts(graph: Graph, source: int, target: int, model: CostModel) -> S
     return SearchCounts(guided.expanded, plain.expanded, guided.cost, plain.cost)
 
 
-def distinct_routes(track: Track, target: int, models: dict[str, CostModel]) -> int:
-    options = compare_routes(track.graph, track.start_vertex, target, models)
+def distinct_routes(
+    track: Track, target: int, models: dict[str, CostModel], max_steps: int | None
+) -> int:
+    options = compare_routes(track.graph, track.start_vertex, target, models, max_steps=max_steps)
 
     return len(options)
 
 
-def most_contested_target(track: Track, models: dict[str, CostModel]) -> int:
+def most_contested_target(
+    track: Track, models: dict[str, CostModel], max_steps: int | None = None
+) -> int:
     """The checkpoint whose route from the start differs most between presets.
     The first one wins a tie, so the choice is the same every time."""
     best_target = track.checkpoint_sequence[0]
     best_count = -1
 
     for target in track.checkpoint_sequence:
-        count = distinct_routes(track, target, models)
+        count = distinct_routes(track, target, models, max_steps)
         if count > best_count:
             best_target = target
             best_count = count

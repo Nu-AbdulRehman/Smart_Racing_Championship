@@ -390,9 +390,10 @@ def bounded_simple_paths(
     max_len: int = 40,
     counters: Counters | None = None,
     tracer: Tracer | None = None,
+    max_steps: int | None = None,
 ) -> list[list[int]]:
     """Up to max_paths simple s-to-t paths (edge ids) of at most max_len edges, in DFS order.
-    The caps keep this exponential enumeration bounded: time O(max_paths * max_len * deg)."""
+    Exponential in the worst case; max_steps caps the edges examined, giving time O(max_steps)."""
     if s == t:
         return [[]]
 
@@ -400,8 +401,12 @@ def bounded_simple_paths(
     path_edges: list[int] = []
     on_path = {s}
     stack = [DFSFrame(s, None, list(g.neighbors(s)))]
+    steps = 0
 
     while stack and len(paths) < max_paths:
+        if max_steps is not None and steps == max_steps:
+            break
+
         frame = stack[-1]
 
         if frame.next_index == len(frame.exits):
@@ -414,6 +419,7 @@ def bounded_simple_paths(
         edge, other = frame.exits[frame.next_index]
         frame.next_index += 1
         count_edge(counters)
+        steps += 1
 
         if other in on_path or len(path_edges) + 1 > max_len:
             continue

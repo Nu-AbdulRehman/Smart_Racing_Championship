@@ -119,3 +119,15 @@ def test_compare_routes_merges_equal_optima_and_adds_an_alternative():
     assert set(BOOK.presets) <= set(labels)
     assert "alternative" in labels
     assert len({tuple(option.path_edges) for option in options}) == len(options)
+
+
+def test_compare_routes_step_budget_bounds_the_alternative_search():
+    track = load_track(
+        Path(__file__).resolve().parents[2] / "data" / "tracks" / "circuit_city.json"
+    )
+    reference = reference_from_dict(track.reference)
+    presets = {"balanced": BOOK.model("balanced", reference, 0.1)}
+
+    options = compare_routes(track.graph, 5, 31, presets, max_steps=10_000)
+
+    assert options[0].labels == ["balanced"]
