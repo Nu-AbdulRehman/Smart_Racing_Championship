@@ -1,6 +1,7 @@
 """Refuel stops, the low-fuel warning, nitro and nitro pickups during a race.
 The engine calls these at fixed points of a tick; each one publishes its own bus event."""
 
+import math
 from collections.abc import Callable
 
 from srace.core.effects import EffectKind, EffectResolver
@@ -81,6 +82,33 @@ class PitCrew:
         slot.is_nitro_on = True
 
         self.publish(GameEventType.NITRO_START, racer.racer_id, charges=racer.nitro_charges)
+
+    def request_nitro(self, slot: RacerSlot, now: float) -> bool:
+        """Starts nitro at once. On a road, the rest of that road costs the nitro rate."""
+        racer = slot.racer
+        if racer.status != RacerStatus.RACING or not resources.can_use_nitro(racer, now):
+            return False
+
+        extra = self.nitro_surcharge(slot)
+        if racer.fuel < slot.entry_fuel + extra:
+            return False
+
+        slot.entry_fuel += extra
+        self.start_nitro(slot, now)
+
+        return True
+
+    def nitro_surcharge(self, slot: RacerSlot) -> int:
+        racer = slot.racer
+        if racer.edge_id is None:
+            return 0
+
+        edge = self.graph.edges[racer.edge_id]
+        state = self.graph.effective(edge)
+        normal = resources.edge_fuel(edge, state, self.rules, False)
+        boosted = resources.edge_fuel(edge, state, self.rules, True)
+
+        return math.ceil((boosted - normal) * (1.0 - racer.edge_progress))
 
     def check_nitro_end(self, slot: RacerSlot, now: float) -> None:
         if slot.is_nitro_on and now >= slot.racer.nitro_active_until:
