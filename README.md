@@ -80,11 +80,17 @@ python -m experiments.exp5_sorting         # Merge, Quick, Heap Sort and top-k
 ## Submission ZIP
 
 ```
+pip install -r requirements-build.txt
+python tools/build_exe.py
 python tools/make_zip.py
 ```
 
-Builds `dist/<roll numbers>_<section>.zip` from the last commit. Roll numbers and section come from
-`config/team.json`.
+`build_exe.py` builds the Windows game in `dist/SmartRacingChampionship/`. `make_zip.py` then builds
+`dist/<roll numbers>_<section>.zip` from the last commit and adds that folder as
+`executable/SmartRacingChampionship/`. Roll numbers and section come from `config/team.json`.
+
+To play from the ZIP, open `executable/SmartRacingChampionship/` and run
+`SmartRacingChampionship.exe`. Keep the files next to it; the game reads its data from there.
 
 ## Algorithms
 
