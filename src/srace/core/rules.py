@@ -47,6 +47,14 @@ class RecoveryRules:
 
 
 @dataclass(slots=True, frozen=True)
+class PickupRules:
+    """Knapsack pickup planner: seconds of detour allowed, and the seconds per cost unit."""
+
+    detour_budget: float
+    cost_unit: float
+
+
+@dataclass(slots=True, frozen=True)
 class PointsRules:
     table: tuple[int, ...]
     fastest_lap_bonus: int
@@ -68,6 +76,7 @@ class Rules:
     nitro: NitroRules
     race: RaceRules
     recovery: RecoveryRules
+    pickups: PickupRules
     points: PointsRules
     events: MappingProxyType
 
@@ -93,6 +102,7 @@ def rules_from_dict(raw: dict[str, Any]) -> Rules:
         nitro=NitroRules(**raw["nitro"]),
         race=RaceRules(**raw["race"]),
         recovery=RecoveryRules(**raw["recovery"]),
+        pickups=PickupRules(**raw["pickups"]),
         points=points_rules,
         events=build_events(raw["events"]),
     )

@@ -28,7 +28,7 @@ from srace.ui.scenes.base import Scene
 from srace.ui.scenes.racing_input import PLAYER_ID, RacingInput
 from srace.ui.track_renderer import TrackRenderer
 
-HINT = "Space nitro  R refuel  P preset  1-4 exit  Tab routes  K top-k  L lab  T theme  Esc pause"
+HINT = "Space nitro  R refuel  P preset  1-4 exit  Tab routes  G pickups  K top-k  L lab  Esc pause"
 
 
 def track_file(circuit: str, tracks_dir: Path = TRACKS_DIR) -> Path:
@@ -268,6 +268,8 @@ class RacingScene(RacingInput, Scene):
     def draw_panel(self, surface: pygame.Surface) -> None:
         if self.panel == "planner":
             self.overlays.planner(surface, self.panel_data, self.player.preset)
+        elif self.panel == "pickups":
+            self.overlays.pickups(surface, self.panel_data, self.rules.pickups.cost_unit)
         elif self.panel == "top_k":
             k = len(self.engine.slots)
             entries = projected_rows(self.engine, k, self.championship)
