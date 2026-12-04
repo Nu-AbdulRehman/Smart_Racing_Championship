@@ -38,10 +38,10 @@ All four cars use one `Driver` interface: choose the next edge, react to changes
 
 - **Player** (`PlayerDriver`): the autopilot on the chosen preset (A\* with the five-term cost), plus the player's orders. Keys 1–4 or a click pick the exit at the next junction; P changes the preset and re-plans; Space fires nitro at once; R accepts the refuel amount the refuelling DP suggests, adjustable with Left and Right; F follows the knapsack pickup plan.
 - **Opponent 1, fixed route:** the circuit's stored main route each lap; the stored detour around a closed road, otherwise it waits.
-- **Opponent 2, shortcut taker:** the same route, but it takes any open shortcut that skips no checkpoint and does not cross the lap line.
+- **Opponent 2, shortcut taker:** the same route, but it takes any open shortcut that skips no checkpoint and does not cross the lap line. With more than one, it takes the one that rejoins the route furthest ahead, ties to the lower edge id. This is a deliberate choice over one fixed shortcut, so the car still has a shortcut when one is closed (section 4.4).
 - **Opponent 3, shortest distance:** Dijkstra with a distance-only cost on every leg, planned again after every event; when low on fuel with no station in reach on its route, it turns off to the nearest one.
 
-All three opponents fill up below 25% fuel. Above that, they still buy what the refuelling DP says the rest of the route needs. If a preset's route cannot be refuelled at all, any route follower falls back to the shortest-distance route, which the validator guarantees can be.
+All three opponents fill up below 25% fuel. Above that, they still buy what the refuelling DP says the rest of the route needs. This top-up goes beyond the spec's "first station below 25%" on purpose: without it, a car above 25% can pass the last station before a long stretch and run dry (section 4.4). If a preset's route cannot be refuelled at all, any route follower falls back to the shortest-distance route, which the validator guarantees can be.
 
 ### 6.4 Algorithm Lab on live data
 
