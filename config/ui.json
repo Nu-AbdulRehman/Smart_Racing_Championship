@@ -1,11 +1,19 @@
 {
-  "window": {"width": 1280, "height": 720, "title": "Smart Racing Championship"},
+  "window": {
+    "width": 1280,
+    "height": 720,
+    "title": "Smart Racing Championship"
+  },
   "frame_rate": 60,
   "simulation_rate": 60,
   "max_steps_per_frame": 8,
-  "time_scales": [0, 1, 2, 4],
+  "time_scales": [
+    0,
+    1,
+    2,
+    4
+  ],
   "scene_fade_seconds": 0.25,
-  "default_theme": "dark",
   "fonts": {
     "display": "assets/fonts/BarlowCondensed-SemiBold.ttf",
     "display_bold": "assets/fonts/BarlowCondensed-Bold.ttf",
@@ -47,5 +55,36 @@
     "toast_seconds": 3.0,
     "slider_width": 220,
     "row_height": 30
+  },
+  "settings_file": "settings.json",
+  "settings_defaults": {
+    "theme": "dark",
+    "master_volume": 1.0,
+    "music_volume": 0.7,
+    "sfx_volume": 0.8,
+    "ui_volume": 0.8,
+    "vfx_quality": "high",
+    "reduced_motion": false,
+    "time_scale": 1,
+    "seed": 7
+  },
+  "vfx_qualities": [
+    "high",
+    "low"
+  ],
+  "seed_range": [
+    0,
+    9999
+  ],
+  "menu": {
+    "title_size": 72,
+    "subtitle_size": 18,
+    "left": 96,
+    "top": 96,
+    "item_gap": 46,
+    "hint_size": 13,
+    "body_size": 16,
+    "line_gap": 26,
+    "row_gap": 40
   }
 }
