@@ -1,7 +1,7 @@
 """The player's driver: preset autopilot plus the choices the Racing screen passes in.
 Exit picks, preset changes and refuel amounts are queued here and used at the next vertex."""
 
-from srace.core.cost import PresetBook, Reference
+from srace.core.cost import CUSTOM_PRESET, CostModel, CostWeights, PresetBook, Reference
 from srace.core.graph import Graph
 from srace.core.models import Racer
 from srace.engine.autopilot import DISTANCE_ONLY, RouteFollower
@@ -42,13 +42,21 @@ def decision_vertex(graph: Graph, racer: Racer) -> int:
 
 
 class PlayerDriver(RouteFollower):
-    def __init__(self, book: PresetBook, reference: Reference, fuel_factor: float, preset: str):
+    def __init__(
+        self,
+        book: PresetBook,
+        reference: Reference,
+        fuel_factor: float,
+        preset: str,
+        custom: CostWeights | None = None,
+    ):
         self.book = book
         self.reference = reference
         self.fuel_factor = fuel_factor
+        self.custom = custom
 
         fallback = book.custom(DISTANCE_ONLY, reference, fuel_factor)
-        super().__init__(book.model(preset, reference, fuel_factor), fallback)
+        super().__init__(self.model_for(preset), fallback)
         self.preset = preset
 
         self.chosen_exit: int | None = None
@@ -56,9 +64,23 @@ class PlayerDriver(RouteFollower):
         self.planned_stops: list[int] = []
         self.has_new_order = False
 
+    def preset_names(self) -> list[str]:
+        """The named presets, plus Custom when the race was started with custom weights."""
+        names = list(self.book.presets)
+        if self.custom is not None:
+            names.append(CUSTOM_PRESET)
+
+        return names
+
+    def model_for(self, preset: str) -> CostModel:
+        if preset == CUSTOM_PRESET and self.custom is not None:
+            return self.book.custom(self.custom, self.reference, self.fuel_factor)
+
+        return self.book.model(preset, self.reference, self.fuel_factor)
+
     def set_preset(self, race: RaceView, racer: Racer, preset: str) -> None:
         self.preset = preset
-        self.model = self.book.model(preset, self.reference, self.fuel_factor)
+        self.model = self.model_for(preset)
 
         self.replan(race, racer)
         self.has_new_order = True

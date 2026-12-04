@@ -146,6 +146,21 @@ def test_restart_from_the_pause_menu_starts_a_fresh_race(app):
     assert not scene.is_paused
 
 
+CUSTOM_WEIGHTS = {"distance": 1.0, "time": 0.0, "fuel": 0.0, "risk": 0.0, "obstacle": 0.0}
+
+
+def test_custom_weights_start_the_race_and_join_the_preset_cycle(app):
+    scene = open_tiny(app, preset="custom", custom_weights=CUSTOM_WEIGHTS)
+    assert scene.player.model.name == "custom"
+
+    names = scene.player.preset_names()
+    for _ in names:
+        press(scene, pygame.K_p)
+
+    assert scene.player.preset == "custom"
+    assert scene.player.model.weights.distance == 1.0
+
+
 def test_pickup_panel_shows_the_plan_and_f_follows_it(app):
     scene = open_tiny(app)
     past_countdown(app)
@@ -157,3 +172,16 @@ def test_pickup_panel_shows_the_plan_and_f_follows_it(app):
     press(scene, pygame.K_f)
     assert scene.panel is None
     assert scene.player.route == scene.panel_data.route_edges
+
+
+def test_f_plans_again_from_where_the_car_is_now(app):
+    scene = open_tiny(app)
+    past_countdown(app)
+
+    press(scene, pygame.K_g)
+    first_edge = scene.panel_data.route_edges[0]
+    while scene.player_racer().edge_id == first_edge:
+        app.frame(1 / 60)
+
+    press(scene, pygame.K_f)
+    assert scene.player.route[0] == scene.player_racer().edge_id

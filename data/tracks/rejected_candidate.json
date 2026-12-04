@@ -958,6 +958,10 @@
   },
   "event_script": [],
   "rejection_reasons": [
-    "no feasible refuel plan: no fuel plan reaches stop 31"
+    "no feasible refuel plan: no fuel plan reaches stop 31",
+    "no feasible refuel plan on the balanced route: no fuel plan reaches stop 37",
+    "no feasible refuel plan on the speed route: no fuel plan reaches stop 37",
+    "no feasible refuel plan on the economy route: no fuel plan reaches stop 39",
+    "no feasible refuel plan on the safety route: no fuel plan reaches stop 37"
   ]
 }

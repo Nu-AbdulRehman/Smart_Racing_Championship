@@ -5,7 +5,7 @@ import math
 
 import pygame
 
-from srace.engine.pickup_planner import PickupPlanner
+from srace.engine.pickup_planner import PickupPlan, PickupPlanner
 from srace.ui.race_overlays import planner_rows
 
 PLAYER_ID = 0
@@ -104,7 +104,7 @@ class RacingInput:
         self.app.switch_theme(self.app.theme.toggled_name())
 
     def cycle_preset(self) -> None:
-        names = list(self.book.presets)
+        names = self.player.preset_names()
         following = names[(names.index(self.player.preset) + 1) % len(names)]
         self.player.set_preset(self.engine, self.player_racer(), following)
 
@@ -122,8 +122,13 @@ class RacingInput:
 
     def follow_pickups(self) -> None:
         """Drives the DP's pickup plan while the pickup panel shows it."""
-        plan = self.panel_data
-        if self.panel != "pickups" or not plan.is_feasible:
+        if self.panel != "pickups":
+            return
+
+        # The race kept moving while the panel was open, so plan again from where the car is now.
+        plan = self.plan_pickups()
+        self.panel_data = plan
+        if not plan.is_feasible:
             return
 
         self.player.follow(plan.route_edges, plan.stop_vertices)
@@ -139,8 +144,12 @@ class RacingInput:
         if name == "planner":
             self.panel_data = planner_rows(self.engine, racer, self.book)
         elif name == "pickups":
-            planner = PickupPlanner(self.engine, racer, self.player.route, self.player.model)
-            self.panel_data = planner.plan()
+            self.panel_data = self.plan_pickups()
+
+    def plan_pickups(self) -> PickupPlan:
+        racer = self.player_racer()
+        planner = PickupPlanner(self.engine, racer, self.player.route, self.player.model)
+        return planner.plan()
 
     def open_lab(self) -> None:
         self.app.open_screen("algorithm_lab", race=self.engine)

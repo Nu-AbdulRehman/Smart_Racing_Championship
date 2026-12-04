@@ -1,6 +1,6 @@
 from dataclasses import replace
 
-from srace.core.cost import load_presets, reference_from_dict
+from srace.core.cost import CostWeights, load_presets, reference_from_dict
 from srace.engine.player import PlayerDriver, decision_vertex, exits_from
 from tests.engine.race_helpers import RULES, one_racer, run, tiny_track
 
@@ -84,3 +84,22 @@ def test_nitro_request_starts_mid_road_and_charges_the_rest_of_it():
     assert engine.request_nitro(0)
     assert engine.slots[0].entry_fuel == 3 + 2
     assert not engine.request_nitro(0)
+
+
+def test_custom_weights_drive_the_custom_preset():
+    track = tiny_track()
+    reference = reference_from_dict(track.reference)
+    weights = CostWeights(1.0, 0.0, 0.0, 0.0, 0.0)
+    driver = PlayerDriver(
+        load_presets(), reference, RULES.fuel.difficulty_factor, "custom", weights
+    )
+
+    assert driver.model.name == "custom"
+    assert driver.model.weights == weights
+    assert driver.preset_names()[-1] == "custom"
+
+
+def test_custom_is_offered_only_when_weights_were_given():
+    driver = player_driver(tiny_track())
+
+    assert driver.preset_names() == list(load_presets().presets)

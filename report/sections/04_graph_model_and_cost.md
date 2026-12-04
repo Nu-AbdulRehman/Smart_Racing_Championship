@@ -33,7 +33,7 @@ The planner panel shows the five weighted terms, and they always add up to the t
 | Harbor Loop | 282.3 | 14.12 | 4 |
 | Mountain Pass | 411.2 | 20.56 | 6 |
 | City Grid | 281.2 | 14.06 | 2 |
-| Generated (seed 4) | 340.0 | 18.00 | 8 |
+| Generated (seed 4) | 350.6 | 18.84 | 9 |
 
 **Presets** (`config/cost_presets.json`):
 
@@ -47,3 +47,13 @@ The planner panel shows the five weighted terms, and they always add up to the t
 Each preset's weights sum to 1, and each puts most of its weight on the goal it is named after. With these starting weights, City Grid already gives all four presets different laps, so the weights were frozen without further tuning. The difference between Speed and Safety is small but real. Both laps mostly follow the calm outer ring. Speed takes two blocks of the fast, risky (difficulty 4) row-2 expressway, Safety only one, and Safety's lap has the lower mean difficulty (1.46 against 1.50).
 
 **A* lower bound.** k = min over edges of base_cost(e) / euclid(u, v), computed once per circuit and preset. Race effects only raise a cost, so k stays a lower bound for the whole race (section 5.4).
+
+### 4.3 Pickup items for the resource planner
+
+The Track Explorer's resource panel treats each optional pickup near the planned race route as a 0/1 knapsack item (`engine/pickups.py`). The DP and the greedy pick then choose among them.
+
+- **Cost** is the extra time to collect the pickup, in whole tenths of a second, rounded up. It is the cheapest out-and-back trip from any vertex on the route, plus the 3 s stop time at a fuel station. A pickup on the route itself costs only that stop time (nothing, for nitro).
+- **Benefit** is in seconds. One nitro boost lasts 4 s at 1.5× speed, which covers 6 s of normal driving, so it saves 4 × (1 − 1/1.5) ≈ 1.33 s. Fuel does not make a car faster; it only lowers the risk of a forced stop. A fuel station is therefore valued as its purchase cap (40 units) times 0.05 s per unit, a 2 s safety margin.
+- **Budget** is 8 s (80 tenths) of extra time per race.
+
+Cost and benefit are both in seconds, the unit a race is scored in, so the knapsack picks the pickups that are worth the most time within a fixed time allowance. The nitro value comes straight from the rules. The fuel value (`fuel_seconds_per_unit` in `config/ui.json`) is a judgement. It is set so that a full purchase (2 s) is worth less than the stop it costs (3 s), so fuel detours compete fairly with nitro instead of always winning. Two limitations: the out-and-back trip overestimates a detour when a car could rejoin the route further on, and each pickup is priced alone, even when two sit side by side.
