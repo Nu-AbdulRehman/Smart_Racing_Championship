@@ -50,6 +50,29 @@ def stored_routes(track: Track) -> tuple[list[int], dict[int, list[int]]]:
     return list(routes.get("main", [])), detours
 
 
+def is_drivable_from(graph: Graph, edge_ids: list[int], here: int) -> bool:
+    for edge_id in edge_ids:
+        edge = graph.edges[edge_id]
+        if not leaves_from(edge, here):
+            return False
+
+        here = edge.other(here)
+
+    return True
+
+
+def detour_from(graph: Graph, detour: list[int], here: int) -> list[int] | None:
+    """The stored detour, driven backwards when the route crosses its road the other way."""
+    if is_drivable_from(graph, detour, here):
+        return detour
+
+    backwards = list(reversed(detour))
+    if is_drivable_from(graph, backwards, here):
+        return backwards
+
+    return None
+
+
 class FixedRouteAI(Driver):
     """Opponent 1: the stored main route every lap; the stored detour round a blocked road,
     otherwise it waits for the road to clear."""
@@ -70,13 +93,17 @@ class FixedRouteAI(Driver):
             return None
 
         is_blocked = race.graph.is_blocked(race.graph.edges[self.route[0]])
-        if is_blocked and not self.take_detour(race.graph):
+        if is_blocked and not self.take_detour(race.graph, racer.current_vertex):
             return None
 
         return self.route[0]
 
-    def take_detour(self, graph: Graph) -> bool:
+    def take_detour(self, graph: Graph, here: int) -> bool:
         detour = self.detours.get(self.route[0])
+        if detour is None:
+            return False
+
+        detour = detour_from(graph, detour, here)
         if detour is None:
             return False
 
@@ -132,10 +159,27 @@ class ShortcutAI(FixedRouteAI):
     """Opponent 2: the main route, but it takes any open shortcut that rejoins the route
     without skipping a checkpoint or the lap line. A closed shortcut is simply not taken."""
 
+    def __init__(self, main_route: list[int], detours: dict[int, list[int]]) -> None:
+        super().__init__(main_route, detours)
+        self.skipped: list[int] = []
+
     def choose_next_edge(self, race: RaceView, racer: Racer) -> int | None:
+        self.restore_if_closed(race.graph)
         self.take_shortcut(race, racer.current_vertex)
 
         return super().choose_next_edge(race, racer)
+
+    def on_arrival(self, race: RaceView, racer: Racer, edge_id: int) -> None:
+        super().on_arrival(race, racer, edge_id)
+        self.skipped = []
+
+    def restore_if_closed(self, graph: Graph) -> None:
+        """Back onto the main route when the planned shortcut closes before the car is on it."""
+        if not self.skipped or not graph.is_blocked(graph.edges[self.route[0]]):
+            return
+
+        self.route = self.skipped + self.route[1:]
+        self.skipped = []
 
     def must_visit(self, track: Track) -> set[int]:
         return set(track.checkpoint_sequence) | {track.lap_boundary_vertex}
@@ -157,6 +201,7 @@ class ShortcutAI(FixedRouteAI):
                 best_index, best_edge = index, shortcut.id
 
         if best_edge is not None:
+            self.skipped = self.route[: best_index + 1]
             self.route = [best_edge] + self.route[best_index + 1 :]
 
 
@@ -178,8 +223,9 @@ class ShortestDistanceAI(RouteFollower):
 
     def choose_next_edge(self, race: RaceView, racer: Racer) -> int | None:
         is_low = is_fuel_low(racer, race.rules)
+        is_short = needs_fuel_for_route(race.graph, racer, self.route, race.rules)
 
-        if is_low and not self.has_station_in_reach(race, racer):
+        if is_low and is_short and not self.has_station_in_reach(race, racer):
             self.head_for_station(race, racer)
 
         return super().choose_next_edge(race, racer)

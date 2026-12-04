@@ -28,7 +28,10 @@ from srace.ui.scenes.base import Scene
 from srace.ui.scenes.racing_input import PLAYER_ID, RacingInput
 from srace.ui.track_renderer import TrackRenderer
 
-HINT = "Space nitro  R refuel  P preset  1-4 exit  Tab routes  G pickups  K top-k  L lab  Esc pause"
+HINT = (
+    "Space nitro  R refuel  P preset  1-4 exit  Tab routes  G pickups  F follow  K top-k  "
+    "L lab  T theme  Esc pause"
+)
 
 
 def track_file(circuit: str, tracks_dir: Path = TRACKS_DIR) -> Path:
@@ -227,7 +230,7 @@ class RacingScene(RacingInput, Scene):
         self.draw_screen(surface)
 
     def draw_world(self, surface: pygame.Surface) -> None:
-        self.renderer.draw(surface, self.camera)
+        self.renderer.draw(surface, self.camera, self.vfx.hatch_fractions())
         self.renderer.draw_route(surface, self.camera, self.player.route)
         self.draw_next_gate(surface)
 

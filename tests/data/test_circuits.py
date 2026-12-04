@@ -7,6 +7,7 @@ from srace.algorithms.routing import RouteRequest, plan_route
 from srace.algorithms.track_validator import validate_track
 from srace.core.cost import load_presets, reference_from_dict
 from srace.core.track_io import load_track
+from srace.engine.headless import run_race
 from tests.algorithms.generator_inputs import LIMITS, RULES
 
 TRACKS = Path(__file__).resolve().parents[2] / "data" / "tracks"
@@ -65,6 +66,30 @@ def test_main_route_and_detours_are_drivable(file_name):
         assert detour
 
 
+def first_entries(track) -> dict[int, int]:
+    """The vertex where the main route first enters each of its edges."""
+    entries = {}
+    here = track.start_vertex
+
+    for edge_id in track.opponent_routes["main"]:
+        entries.setdefault(edge_id, here)
+        here = track.graph.edges[edge_id].other(here)
+
+    return entries
+
+
+@pytest.mark.parametrize("file_name", HAND_MADE)
+def test_each_detour_joins_the_ends_of_its_blocked_road(file_name):
+    track = load_track(TRACKS / file_name)
+    entries = first_entries(track)
+
+    for blocked, detour in track.opponent_routes["detours"].items():
+        start = entries[int(blocked)]
+        end = track.graph.edges[int(blocked)].other(start)
+
+        assert drive(track, start, detour)[-1] == end
+
+
 @pytest.mark.parametrize("file_name", HAND_MADE)
 def test_event_script_targets_exist_and_kinds_match_rules(file_name):
     track = load_track(TRACKS / file_name)
@@ -92,3 +117,14 @@ def test_committed_files_match_the_author_script(tmp_path, monkeypatch):
         fresh = json.loads((tmp_path / file_name).read_text(encoding="utf-8"))
         committed = json.loads((TRACKS / file_name).read_text(encoding="utf-8"))
         assert fresh == committed
+
+
+@pytest.mark.parametrize("file_name", HAND_MADE)
+def test_every_car_finishes_before_the_hard_time_cap(file_name):
+    engine = run_race(load_track(TRACKS / file_name), RULES)
+    leader_time = engine.results[0].finish_time
+
+    # The cap ends a race that nobody has finished, so the leader must beat it.
+    assert leader_time is not None and leader_time < RULES.race.hard_time_cap
+    for result in engine.results:
+        assert result.laps_done == RULES.race.laps

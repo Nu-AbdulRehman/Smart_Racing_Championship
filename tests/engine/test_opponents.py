@@ -3,7 +3,9 @@ from dataclasses import replace
 import pytest
 
 from srace.core.cost import load_presets
-from srace.core.track_io import Track
+from srace.core.graph import EdgeStatus
+from srace.core.track_io import Track, load_track
+from srace.engine.championship import TRACKS_DIR
 from srace.engine.driver import Driver
 from srace.engine.headless import distance_model
 from srace.engine.opponents import FixedRouteAI, ShortcutAI, ShortestDistanceAI, stored_routes
@@ -110,3 +112,41 @@ def test_distance_opponent_heads_for_the_nearest_station_when_low():
     # Its shortest lap uses the bypass and skips the station, so it must turn off to refuel.
     assert refuel_vertices(engine)[:1] == ["vertex_id=3"]
     assert engine.results[0].laps_done == track.laps
+
+
+def test_distance_opponent_skips_the_station_when_its_fuel_covers_the_race():
+    track = tiny_track(has_bypass=True)
+    engine = run(one_racer(track, make_driver("distance", track), rules_with_start_fuel(24)))
+
+    # Two bypass laps cost 12 each: under the threshold, but enough to finish.
+    assert refuel_vertices(engine) == []
+    assert engine.results[0].laps_done == track.laps
+
+
+def test_shortcut_opponent_falls_back_to_the_main_route_when_its_shortcut_closes():
+    track = tiny_track(has_bypass=True)
+    engine = one_racer(track, make_driver("shortcut", track))
+    engine.start()
+    driver = engine.slots[0].driver
+    racer = engine.slots[0].racer
+
+    # At checkpoint 2 on the first lap, it plans the bypass 2 -> 0, which then closes.
+    racer.current_vertex = 2
+    driver.route = [2, 3, 0, 1, 2, 3]
+    assert driver.choose_next_edge(engine, racer) == 6
+
+    track.graph.set_edge_status(6, EdgeStatus.BLOCKED)
+    assert driver.choose_next_edge(engine, racer) == 2
+
+
+def test_detour_is_driven_backwards_when_the_road_is_crossed_the_other_way():
+    track = load_track(TRACKS_DIR / "circuit_city.json")
+    main_route, detours = stored_routes(track)
+    driver = FixedRouteAI(main_route, detours)
+
+    # The City lap crosses road 16 from vertex 14 first, then back from vertex 8.
+    track.graph.set_edge_status(16, EdgeStatus.BLOCKED)
+    driver.route = [16]
+
+    assert driver.take_detour(track.graph, 8)
+    assert driver.route == list(reversed(detours[16]))

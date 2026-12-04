@@ -43,7 +43,8 @@ def build_edge(graph: Graph, edge_id: int, road: tuple, spec: dict, roads_config
 
     # Round up so a road is never shorter than its straight line.
     distance = math.ceil(straight * options.get("curve", 1.05) * 10) / 10
-    speed = options.get("speed", roads_config["speed_by_difficulty"][difficulty - 1])
+    base_speed = options.get("speed", roads_config["speed_by_difficulty"][difficulty - 1])
+    speed = base_speed * spec.get("speed_factor", 1.0)
     fuel_rate = roads_config["fuel_per_distance"] * spec.get("fuel_factor", 1.0)
 
     return Edge(
@@ -77,13 +78,18 @@ def main_route(graph: Graph, start: int, checkpoints: list[int]) -> list[int]:
 
 
 def detours(graph: Graph, start: int, route: list[int]) -> dict[str, list[int]]:
-    """For each route edge, the shortest way round it if it is blocked."""
+    """For each route edge, the shortest way round it if it is blocked, from where the route
+    first enters the edge. A later crossing the other way drives the detour backwards."""
     found = {}
     here = start
 
     for edge_id in route:
         edge = graph.edges[edge_id]
         target = edge.other(here)
+
+        if str(edge_id) in found:
+            here = target
+            continue
 
         graph.set_edge_status(edge_id, EdgeStatus.BLOCKED)
         around = dijkstra(graph, here, target, distance_cost)

@@ -107,38 +107,51 @@ class TrackRenderer:
 
         return surface
 
-    def draw(self, surface: pygame.Surface, camera: Camera) -> None:
+    def draw(
+        self, surface: pygame.Surface, camera: Camera, hatch: dict[int, float] | None = None
+    ) -> None:
+        """hatch maps a road id to the share of its hatch shown, for roads mid-wipe."""
         static = self.static_surface(camera.zoom)
         origin = camera.world_to_screen(self.bounds[0], self.bounds[1])
 
         surface.fill(self.theme["bg.base"])
         surface.blit(static, (round(origin[0]), round(origin[1])))
 
-        self.draw_blocked(surface, camera)
+        self.draw_blocked(surface, camera, hatch or {})
 
-    def draw_blocked(self, surface: pygame.Surface, camera: Camera) -> None:
-        blocked = []
+    def draw_blocked(
+        self, surface: pygame.Surface, camera: Camera, hatch: dict[int, float]
+    ) -> None:
+        hatched = []
+        closed = []
         for edge in self.graph.edges.values():
-            if edge.status == EdgeStatus.BLOCKED:
-                blocked.append(edge_points(self.graph, edge))
+            is_blocked = edge.status == EdgeStatus.BLOCKED
+            fraction = hatch.get(edge.id, 1.0 if is_blocked else 0.0)
 
-        if not blocked:
-            return
+            if fraction > 0.0:
+                hatched.append((edge_points(self.graph, edge), fraction))
+            if is_blocked:
+                closed.append(edge_points(self.graph, edge))
 
         # One shared alpha layer per frame keeps the hatch cheap with several closures.
-        overlay = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
-        for points in blocked:
-            self.draw_hatch(overlay, camera, points)
+        if hatched:
+            overlay = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
+            for points, fraction in hatched:
+                self.draw_hatch(overlay, camera, points, fraction)
+            surface.blit(overlay, (0, 0))
 
-        surface.blit(overlay, (0, 0))
-        for points in blocked:
+        for points in closed:
             self.draw_world_label(surface, camera, "CLOSED", midpoint(points), "road.paint")
 
-    def draw_hatch(self, overlay: pygame.Surface, camera: Camera, points: list[Point]) -> None:
-        """Diagonal accent strokes along a closed road."""
+    def draw_hatch(
+        self, overlay: pygame.Surface, camera: Camera, points: list[Point], fraction: float = 1.0
+    ) -> None:
+        """Diagonal accent strokes along a closed road, from its start up to fraction of it."""
         width = self.config["road_width"] * camera.zoom
+        dots = dots_along(points, self.config["hatch_spacing"])
+        shown = math.ceil(len(dots) * fraction)
 
-        for x, y in dots_along(points, self.config["hatch_spacing"]):
+        for x, y in dots[:shown]:
             center = camera.world_to_screen(x, y)
             start = (center[0] - width / 2, center[1] + width / 2)
             end = (center[0] + width / 2, center[1] - width / 2)
