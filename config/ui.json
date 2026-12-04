@@ -114,5 +114,22 @@
     "min_zoom": 0.2,
     "min_shade": 0.15,
     "path_dot_speed": 40
+  },
+  "dashboard": {
+    "default_k": 3,
+    "top": 150,
+    "left": 48,
+    "standings_left": 470,
+    "controls_top": 470,
+    "section_size": 15,
+    "podium_left": 900,
+    "podium_width": 100,
+    "podium_heights": [
+      150,
+      110,
+      80
+    ],
+    "podium_floor": 600,
+    "name_size": 16
   }
 }

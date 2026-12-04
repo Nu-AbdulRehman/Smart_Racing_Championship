@@ -7,6 +7,7 @@ from pathlib import Path
 from srace.core.track_io import load_track
 from srace.ui.app import App
 from srace.ui.scenes.algorithm_lab import AlgorithmLabScene
+from srace.ui.scenes.dashboard import DashboardScene
 from srace.ui.scenes.main_menu import MainMenuScene
 from srace.ui.scenes.track_preview import TrackPreviewScene
 from srace.ui.scenes.vfx_debug import VFXDebugScene
@@ -47,6 +48,7 @@ def main() -> None:
 
     app = App(ui_config, settings)
     app.register("algorithm_lab", AlgorithmLabScene)
+    app.register("championship", DashboardScene)
     app.push(MainMenuScene(app))
 
     if arguments.track is not None:
