@@ -119,7 +119,7 @@ def test_committed_files_match_the_author_script(tmp_path, monkeypatch):
         assert fresh == committed
 
 
-@pytest.mark.parametrize("file_name", HAND_MADE)
+@pytest.mark.parametrize("file_name", HAND_MADE + ["circuit_generated.json"])
 def test_every_car_finishes_before_the_hard_time_cap(file_name):
     engine = run_race(load_track(TRACKS / file_name), RULES)
     leader_time = engine.results[0].finish_time
