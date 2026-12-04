@@ -18,20 +18,22 @@ V = 100, 300, 1,000, 3,000, 10,000 and 20,000, at average degree 2, 4 and 8. The
 
 ### Procedure
 
-`experiments/harness.py`: 1 warm-up run, then 7 timed runs using `perf_counter_ns`, with the garbage collector off. Counters come from a separate run that isn't timed. Both searches start at vertex 0. Building the graph is never timed.
+`experiments/harness.py`: 1 warm-up run, then 7 timed runs using `perf_counter_ns`, with the garbage collector off. Counters come from a separate run that isn't timed. Both searches start at vertex 0. Timing does not include data-structure initialisation: the graph is built once, before the timer starts, and each timed run covers only the search, including the visited map, queue or stack that the search itself allocates.
 
 ### Metrics
 
-Time in ns, vertices visited and edges examined.
+Time in ns (median and mean of the 7 runs, with the standard deviation in `exp1_summary.csv`), vertices visited and edges examined.
 
 ### Results
 
-Raw data: `experiments/results/raw/exp1_traversal.csv`. Medians: `experiments/results/raw/exp1_summary.csv`. Correctness checks: `experiments/results/raw/exp1_checks.csv`. Chart: `experiments/results/charts/exp1_traversal.png`.
+Raw data: `experiments/results/raw/exp1_traversal.csv`. Medians, means and standard deviations: `experiments/results/raw/exp1_summary.csv`. Correctness checks: `experiments/results/raw/exp1_checks.csv`. Chart: `experiments/results/charts/exp1_traversal.png`.
 
-| V + E (degree 8) | BFS median | DFS median | Visited | Edges examined |
-| --- | --- | --- | --- | --- |
-| 500 | 0.13 ms | 0.24 ms | 100 | 800 |
-| 100,000 | 97.7 ms | 139.2 ms | 20,000 | 160,000 |
+| V + E (degree 8) | BFS median | BFS mean | DFS median | DFS mean | Visited | Edges examined |
+| --- | --- | --- | --- | --- | --- | --- |
+| 500 | 0.13 ms | 0.13 ms | 0.24 ms | 0.25 ms | 100 | 800 |
+| 100,000 | 97.7 ms | 99.5 ms | 139.2 ms | 141.7 ms | 20,000 | 160,000 |
+
+![Experiment 1: BFS and DFS time and work against V + E](../experiments/results/charts/exp1_traversal.png)
 
 ### Interpretation
 
@@ -71,26 +73,28 @@ The edge cost is the game's `cost(e)` under the Balanced preset, using each grap
 
 ### Procedure
 
-Same harness as Experiment 1. One timed run solves all 20 queries, and the table below divides by 20. A separate untimed pass records each query's cost and counters in `experiments/results/raw/exp2_queries.csv`.
+Same harness as Experiment 1. One timed run solves all 20 queries, and the table below divides by 20. Timing does not include data-structure initialisation: the graph, the cost function, the A* ratio k and the query list are built before the timer starts. Each timed run does include what every search sets up for itself per query: its distance map and heap, and for A* the heuristic for that target. A separate untimed pass records each query's cost and counters in `experiments/results/raw/exp2_queries.csv`.
 
 ### Metrics
 
-Time in ns, vertices expanded, edges relaxed, heap pushes and pops, route cost.
+Time in ns (median and mean of the 7 runs, with the standard deviation in `exp2_summary.csv`), vertices expanded, edges relaxed, heap pushes and pops, route cost.
 
 ### Results
 
 `experiments/results/raw/exp2_shortest_path.csv`, `experiments/results/raw/exp2_summary.csv`, `experiments/results/raw/exp2_queries.csv`, `experiments/results/charts/exp2_shortest_path.png`.
 
-| Input | V | Dijkstra expanded | A* expanded | A* / Dijkstra | Time per query (Dijkstra → A*) |
-| --- | --- | --- | --- | --- | --- |
-| grid | 10,000 | 116,325 | 43,015 | 0.37 | 59.0 → 25.4 ms |
-| geometric | 10,000 | 99,438 | 49,085 | 0.49 | 88.0 → 48.7 ms |
-| City Grid | 32 | 335 | 155 | 0.46 | 118 → 68 µs |
-| Generated | 34 | 370 | 220 | 0.59 | 186 → 250 µs* |
-| Harbor Loop | 21 | 239 | 161 | 0.67 | 61 → 43 µs |
-| Mountain Pass | 20 | 196 | 176 | 0.90 | 41 → 39 µs |
+| Input | V | Dijkstra expanded | A* expanded | A* / Dijkstra | Median per query (Dijkstra → A*) | Mean per query (Dijkstra → A*) |
+| --- | --- | --- | --- | --- | --- | --- |
+| grid | 10,000 | 116,325 | 43,015 | 0.37 | 59.0 → 25.4 ms | 59.6 → 25.7 ms |
+| geometric | 10,000 | 99,438 | 49,085 | 0.49 | 88.0 → 48.7 ms | 89.1 → 48.7 ms |
+| City Grid | 32 | 335 | 155 | 0.46 | 118 → 68 µs | 118 → 68 µs |
+| Generated | 34 | 370 | 220 | 0.59 | 186 → 250 µs* | 190 → 248 µs* |
+| Harbor Loop | 21 | 239 | 161 | 0.67 | 61 → 43 µs | 64 → 45 µs |
+| Mountain Pass | 20 | 196 | 176 | 0.90 | 41 → 39 µs | 42 → 40 µs |
 
 Expanded counts are totals over the 20 queries.
+
+![Experiment 2: Dijkstra and A* time per query and vertices expanded](../experiments/results/charts/exp2_shortest_path.png)
 
 \* The Generated circuit was regenerated on 2026-12-04, when the validator began checking the estimated race time (section 9). Only its rows were re-measured, on a busier machine, so its times are not comparable with the other rows; A* being slower there is load noise. Expansion counts are deterministic and unaffected. Mountain Pass's road times were scaled by 1/1.2 the same day, so a race fits the time cap. Its layout is unchanged, and so are its expansion counts, so its timings stand.
 

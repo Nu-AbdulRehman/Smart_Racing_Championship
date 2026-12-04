@@ -33,11 +33,13 @@ For every (n, kind) the script first asserts that all three sorts return the sam
 both top-k variants equal the first k records of that list. Then, through `experiments/harness.py`,
 each algorithm gets 1 warm-up run and 7 timed runs with `time.perf_counter_ns`, a fresh copy of the
 input per run, and one extra untimed run that collects counters. No tracer, file I/O or printing
-happens inside the timed region.
+happens inside the timed region. Timing does not include data-structure initialisation of the input:
+the records and the fresh list copy for each run are made before the timer starts. Each timed run
+includes the sort's own buffers, the top-k heap and a new comparator object.
 
 ### Metrics
 
-Median wall time in ms (with standard deviation over the 7 runs), comparator calls (`compare`) and
+Median and mean wall time in ms (with standard deviation over the 7 runs), comparator calls (`compare`) and
 element moves (`swap`, plus `write` for merge sort).
 
 ### Results
@@ -53,14 +55,35 @@ Full sort, median ms (comparisons in brackets):
 | 100,000 | reverse | 614.8 (815,024) | 1,135.9 (1,902,839) | 1,797.2 (3,112,517) |
 | 100,000 | duplicates | 1,081.1 (1,562,104) | 1,554.2 (1,938,079) | 2,245.8 (3,018,681) |
 
-Top-k against a full Merge Sort, n = 100,000, random input, median ms:
+The same runs, mean ms ± standard deviation:
+
+| n | input | Merge Sort | Quick Sort (3-way) | Heap Sort |
+| --- | --- | --- | --- | --- |
+| 1,000 | random | 4.14 ± 0.19 | 6.55 ± 0.28 | 9.84 ± 0.63 |
+| 10,000 | random | 55.5 ± 0.7 | 82.7 ± 2.3 | 135.2 ± 1.7 |
+| 100,000 | random | 814.2 ± 17.5 | 1,146.2 ± 25.6 | 1,916.3 ± 16.6 |
+| 100,000 | sorted | 623.4 ± 11.5 | 1,189.0 ± 46.7 | 1,759.1 ± 38.9 |
+| 100,000 | reverse | 614.1 ± 25.6 | 1,141.9 ± 32.4 | 1,797.6 ± 5.8 |
+| 100,000 | duplicates | 1,080.2 ± 10.1 | 1,553.3 ± 6.9 | 2,263.1 ± 32.2 |
+
+Top-k against a full Merge Sort, n = 100,000, random input, median ms (mean in brackets):
 
 | k | size-k heap | heapify + extract | full Merge Sort |
 | --- | --- | --- | --- |
-| 1 | 46.2 | 151.2 | 815.6 |
-| 10 | 46.6 | 145.3 | 815.6 |
-| 50,000 | 1,685.2 | 1,067.6 | 815.6 |
-| 99,999 | 2,075.9 | 1,953.9 | 815.6 |
+| 1 | 46.2 (46.5) | 151.2 (152.4) | 815.6 (814.2) |
+| 10 | 46.6 (47.1) | 145.3 (147.9) | 815.6 (814.2) |
+| 50,000 | 1,685.2 (1,720.8) | 1,067.6 (1,073.0) | 815.6 (814.2) |
+| 99,999 | 2,075.9 (2,086.3) | 1,953.9 (1,945.1) | 815.6 (814.2) |
+
+All medians and means, with standard deviations: `experiments/results/raw/exp5_summary.md`.
+
+![Experiment 5: sort time against n](../experiments/results/charts/exp5_sort_time.png)
+
+![Experiment 5: comparisons against n, with an n log2 n overlay](../experiments/results/charts/exp5_sort_compares.png)
+
+![Experiment 5: Quick Sort time by input kind](../experiments/results/charts/exp5_quick_kinds.png)
+
+![Experiment 5: top-10 selection against a full sort](../experiments/results/charts/exp5_topk_k10.png)
 
 Charts: `experiments/results/charts/exp5_sort_time.png` (time against n), `experiments/results/charts/exp5_sort_compares.png`
 (comparisons with an n log2 n overlay), `experiments/results/charts/exp5_quick_kinds.png` (Quick Sort by input kind),

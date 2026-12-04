@@ -13,6 +13,8 @@ TEMPLATE = PROJECT_ROOT / "report" / "template.typ"
 REPORT_MD = PROJECT_ROOT / "report" / "report.md"
 REPORT_PDF = PROJECT_ROOT / "report" / "report.pdf"
 TEAM_FILE = PROJECT_ROOT / "config" / "team.json"
+# Sections link charts as ../experiments/results/charts/*.png, relative to report/report.md.
+CHARTS_DIR = PROJECT_ROOT / "experiments" / "results" / "charts"
 
 TITLE = "Smart Racing Championship"
 SUBTITLE = "Design and Analysis of Algorithms: course project report"
@@ -69,8 +71,12 @@ def find_pandoc() -> str | None:
 
 
 def write_typst(pandoc: str, body: str, team: dict, folder: Path) -> Path:
-    """Converts the body to Typst with the black-and-white template.
-    The title page comes from the metadata, not the body."""
+    """Converts the body to Typst in folder/report, with the charts copied beside it so
+    the image links resolve. The title page comes from the metadata, not the body."""
+    shutil.copytree(CHARTS_DIR, folder / CHARTS_DIR.relative_to(PROJECT_ROOT))
+    folder = folder / "report"
+    folder.mkdir()
+
     body_file = folder / "body.md"
     body_file.write_text(body, encoding="utf-8")
 
@@ -100,7 +106,7 @@ def export_pdf(body: str, team: dict) -> None:
 
     with tempfile.TemporaryDirectory() as folder:
         typst_file = write_typst(pandoc, body, team, Path(folder))
-        typst.compile(str(typst_file), output=str(REPORT_PDF))
+        typst.compile(str(typst_file), output=str(REPORT_PDF), root=folder)
 
     print(REPORT_PDF)
 
