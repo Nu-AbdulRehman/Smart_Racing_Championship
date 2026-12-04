@@ -41,7 +41,6 @@ EXPECTED = [
     (PlaceholderScene, "championship"),
     (QuickRaceScene, None),
     (PlaceholderScene, "algorithm_lab"),
-    (PlaceholderScene, "generate_track"),
     (InstructionsScene, None),
     (SettingsScene, None),
 ]
@@ -106,7 +105,7 @@ def test_quick_race_without_data_does_not_start(app, monkeypatch):
 
 
 def test_settings_apply_and_save_on_leave(app, ui_config, tmp_path):
-    choose_menu_item(app, 5)
+    choose_menu_item(app, 4)
     key(app, pygame.K_LEFT)
 
     for _ in range(4):
@@ -141,12 +140,12 @@ def test_load_settings_survives_broken_file(ui_config, tmp_path):
 def test_menu_data_reads_files(tmp_path):
     (tmp_path / "circuit_city.json").write_text("{}", encoding="utf-8")
     (tmp_path / "circuit_harbor.json").write_text("{}", encoding="utf-8")
-    (tmp_path / "rules.json").write_text(json.dumps({"race": {"min_laps": 1, "max_laps": 3}}))
+    (tmp_path / "rules.json").write_text(json.dumps({"race": {"min_laps": 2, "max_laps": 3}}))
     (tmp_path / "cost_presets.json").write_text(
         json.dumps({"presets": {"balanced": {}, "speed": {}}})
     )
 
     assert menu_data.available_circuits(tmp_path) == ["city", "harbor"]
-    assert menu_data.lap_choices(tmp_path) == ["1", "2", "3"]
+    assert menu_data.lap_choices(tmp_path) == ["2", "3"]
     assert menu_data.preset_names(tmp_path) == ["balanced", "speed"]
     assert menu_data.preset_names(tmp_path / "missing") == []

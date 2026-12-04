@@ -5,6 +5,11 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from enum import Enum
 
+from srace.core.rules import load_rules
+
+# A road loaded as restricted keeps the speed restriction event's default cap for good.
+RESTRICTED_SPEED_CAP = load_rules().event("speed_restriction").default_value
+
 
 class VertexType(Enum):
     START = "start"
@@ -81,7 +86,13 @@ EffectResolver = Callable[[Edge], EffectiveEdge]
 def base_effective(edge: Edge) -> EffectiveEdge:
     is_blocked = edge.status == EdgeStatus.BLOCKED
 
-    return EffectiveEdge(is_blocked, float(edge.difficulty), None, False, edge.obstacle_penalty)
+    speed_cap = None
+    if edge.status == EdgeStatus.RESTRICTED:
+        speed_cap = RESTRICTED_SPEED_CAP
+
+    return EffectiveEdge(
+        is_blocked, float(edge.difficulty), speed_cap, False, edge.obstacle_penalty
+    )
 
 
 class Graph:

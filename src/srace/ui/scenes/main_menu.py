@@ -20,7 +20,6 @@ class MainMenuScene(Scene):
             ("Championship", self.open_championship),
             ("Quick Race", self.open_quick_race),
             ("Algorithm Lab", self.open_lab),
-            ("Generate Track", self.open_generator),
             ("Instructions", self.open_instructions),
             ("Settings", self.open_settings),
             ("Quit", app.quit),
@@ -45,9 +44,6 @@ class MainMenuScene(Scene):
 
     def open_lab(self) -> None:
         self.app.open_screen("algorithm_lab")
-
-    def open_generator(self) -> None:
-        self.app.open_screen("generate_track", seed=self.app.settings["seed"])
 
     def open_instructions(self) -> None:
         self.app.push(InstructionsScene(self.app))

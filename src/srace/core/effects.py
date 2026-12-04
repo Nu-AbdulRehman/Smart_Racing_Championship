@@ -4,7 +4,7 @@ Removing one effect recomputes from the rest, so overlapping effects never erase
 from dataclasses import dataclass
 from enum import Enum
 
-from srace.core.graph import Edge, EdgeStatus, EffectiveEdge, Graph
+from srace.core.graph import Edge, EdgeStatus, EffectiveEdge, Graph, base_effective
 
 Target = tuple[str, int]
 
@@ -85,11 +85,20 @@ def values_of(effects: list[ActiveEffect], kind: EffectKind) -> list[float]:
     return values
 
 
-def resolve_edge(edge: Edge, is_base_blocked: bool, effects: list[ActiveEffect]) -> EffectiveEdge:
-    """Fixed order: any block wins, then the largest oil penalty, then the smallest speed cap."""
+def resolve_edge(
+    edge: Edge,
+    is_base_blocked: bool,
+    effects: list[ActiveEffect],
+    base_speed_cap: float | None = None,
+) -> EffectiveEdge:
+    """Fixed order: any block wins, then the largest oil penalty, then the smallest speed cap.
+    base_speed_cap is the cap of a road loaded as restricted."""
     is_blocked = is_base_blocked or len(values_of(effects, EffectKind.BLOCK)) > 0
     oil_penalties = values_of(effects, EffectKind.OIL)
+
     speed_caps = values_of(effects, EffectKind.SPEED_CAP)
+    if base_speed_cap is not None:
+        speed_caps.append(base_speed_cap)
 
     difficulty = float(edge.difficulty)
     if oil_penalties:
@@ -131,8 +140,10 @@ class EffectResolver:
         self.store = EffectStore()
 
         self.base_blocked: dict[int, bool] = {}
+        self.base_speed_cap: dict[int, float | None] = {}
         for edge_id, edge in graph.edges.items():
             self.base_blocked[edge_id] = edge.status == EdgeStatus.BLOCKED
+            self.base_speed_cap[edge_id] = base_effective(edge).speed_cap
 
         self.base_active: dict[int, bool] = {}
         for vertex_id, vertex in graph.vertices.items():
@@ -142,7 +153,9 @@ class EffectResolver:
 
     def effective(self, edge: Edge) -> EffectiveEdge:
         effects = self.store.active(("edge", edge.id))
-        return resolve_edge(edge, self.base_blocked[edge.id], effects)
+        base_speed_cap = self.base_speed_cap[edge.id]
+
+        return resolve_edge(edge, self.base_blocked[edge.id], effects, base_speed_cap)
 
     def is_vertex_active(self, vertex_id: int) -> bool:
         effects = self.store.active(("vertex", vertex_id))

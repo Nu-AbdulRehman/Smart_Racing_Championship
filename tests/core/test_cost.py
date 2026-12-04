@@ -15,7 +15,14 @@ from srace.core.cost import (
     reference_values,
     straight_line,
 )
-from srace.core.graph import Edge, EffectiveEdge, Graph, Vertex
+from srace.core.graph import (
+    RESTRICTED_SPEED_CAP,
+    Edge,
+    EdgeStatus,
+    EffectiveEdge,
+    Graph,
+    Vertex,
+)
 from srace.core.track_io import load_track
 from tests.algorithms.graph_helpers import random_graph
 
@@ -73,6 +80,24 @@ def test_oil_and_speed_cap_raise_the_cost():
     assert stormy.time == pytest.approx(0.25 * 2.0)
     assert stormy.obstacle == pytest.approx(0.15 * 1.0)
     assert stormy.total > calm.total
+
+
+def test_road_loaded_as_restricted_is_slower_and_costs_more():
+    graph = Graph()
+    graph.add_vertex(Vertex(0, 0.0, 0.0))
+    graph.add_vertex(Vertex(1, 300.0, 0.0))
+
+    graph.add_edge(Edge(0, 0, 1, 300.0, 10.0, 8))
+    graph.add_edge(Edge(1, 0, 1, 300.0, 10.0, 8, status=EdgeStatus.RESTRICTED))
+    open_road = model().breakdown(graph, graph.edges[0])
+    restricted = model().breakdown(graph, graph.edges[1])
+
+    state = graph.resolver(graph.edges[1])
+    assert state.speed_cap == RESTRICTED_SPEED_CAP
+    assert model().effective_time(graph.edges[1], state) == pytest.approx(300.0 / state.speed_cap)
+
+    assert restricted.time > open_road.time
+    assert restricted.total > open_road.total
 
 
 def test_zero_reference_turns_the_term_off():
