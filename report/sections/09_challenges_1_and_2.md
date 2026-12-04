@@ -21,7 +21,7 @@
    It runs every check and lists all the reasons.
 8. **Retry.** A rejected candidate is logged, and a new one is drawn from the same rng, up to 25 times.
 
-**Settings.** The map is 1120 × 700 with points at least 91 apart, and 10 checkpoints each 2–3 roads after the last. With the first settings (a 1600 × 1000 map and 12 checkpoints 2–4 roads apart), a 3-lap race took 900–1,350 s, so no car could finish inside the cap.
+**Settings.** The map is 1120 × 700 with points at least 91 apart, and 10 checkpoints each 2–3 roads after the last. With the first settings (a 1600 × 1000 map and 12 checkpoints 2–4 roads apart), a 3-lap race took an estimated 890–1,350 s, so no car could finish inside the cap.
 
 **Results.** All 50 test seeds produce a valid circuit, taking 231 attempts in total. The rejections were 105 placements that ran out of step budget, 69 candidates over the race-time limit, 10 with no nitro pickup, and 1 whose preset routes run dry. The same seed always gives the same circuit, byte for byte. The rejection demo is `data/tracks/rejected_candidate.json`, seed 4, attempt 1: *"estimated race time 609 s, over the 560 s limit"*. Attempt 2 is rejected the same way (633 s), and attempt 3 is the shipped `data/tracks/circuit_generated.json`. Its estimate is 548 s, and in a headless race the leader finishes in 547.6 s. Its 3-lap race needs about 400 fuel units and 8 refuel stops on every preset route.
 

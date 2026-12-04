@@ -28,7 +28,7 @@ The edge cost is the game's `cost(e)` under the Balanced preset, using each grap
 
 Expanded counts are totals over the 20 queries.
 
-\* The Generated circuit was regenerated on 2026-12-04, when the validator began checking the estimated race time (section 9). Only its rows were re-measured, on a busier machine, so its times are not comparable with the other rows; A* being slower there is load noise. Expansion counts are deterministic and unaffected. Mountain Pass's roads were sped up the same day (section 4.2). Its layout is unchanged, and so are its expansion counts, so its timings stand.
+\* The Generated circuit was regenerated on 2026-12-04, when the validator began checking the estimated race time (section 9). Only its rows were re-measured, on a busier machine, so its times are not comparable with the other rows; A* being slower there is load noise. Expansion counts are deterministic and unaffected. Mountain Pass's road times were scaled by 1/1.2 the same day, so a race fits the time cap. Its layout is unchanged, and so are its expansion counts, so its timings stand.
 
 **Interpretation.**
 - **Equal costs.** All 320 queries return the same cost from both searches. The unit tests also check both against a Bellman-Ford oracle on 500 random graphs.
