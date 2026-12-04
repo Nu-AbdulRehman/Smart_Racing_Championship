@@ -53,6 +53,7 @@ class PlayerDriver(RouteFollower):
 
         self.chosen_exit: int | None = None
         self.refuel_request: int | None = None
+        self.planned_stops: list[int] = []
         self.has_new_order = False
 
     def set_preset(self, race: RaceView, racer: Racer, preset: str) -> None:
@@ -64,6 +65,12 @@ class PlayerDriver(RouteFollower):
 
     def choose_exit(self, edge_id: int) -> None:
         self.chosen_exit = edge_id
+        self.has_new_order = True
+
+    def follow(self, route_edges: list[int], stop_vertices: list[int]) -> None:
+        """Drive a given route, such as a pickup plan, and fill up at its planned stations."""
+        self.route = list(route_edges)
+        self.planned_stops = list(stop_vertices)
         self.has_new_order = True
 
     def request_refuel(self, amount: int) -> None:
@@ -88,6 +95,10 @@ class PlayerDriver(RouteFollower):
         return super().choose_next_edge(race, racer)
 
     def want_refuel(self, race: RaceView, racer: Racer) -> int:
+        if self.refuel_request is None and racer.current_vertex in self.planned_stops:
+            self.planned_stops.remove(racer.current_vertex)
+            return fill_amount(racer, race.rules)
+
         if self.refuel_request is None:
             return super().want_refuel(race, racer)
 

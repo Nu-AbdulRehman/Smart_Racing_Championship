@@ -27,6 +27,10 @@
   "recovery": {
     "max_wait": 60.0
   },
+  "pickups": {
+    "detour_budget": 30.0,
+    "cost_unit": 0.1
+  },
   "points": {
     "table": [25, 18, 15, 12, 10, 8, 6, 4, 2, 1],
     "fastest_lap_bonus": 1

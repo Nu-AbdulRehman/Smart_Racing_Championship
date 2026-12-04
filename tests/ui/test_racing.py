@@ -144,3 +144,16 @@ def test_restart_from_the_pause_menu_starts_a_fresh_race(app):
 
     assert scene.engine is not first_engine and scene.engine.time == 0.0
     assert not scene.is_paused
+
+
+def test_pickup_panel_shows_the_plan_and_f_follows_it(app):
+    scene = open_tiny(app)
+    past_countdown(app)
+
+    press(scene, pygame.K_g)
+    assert scene.panel == "pickups" and scene.panel_data.is_feasible
+    app.frame(1 / 60)
+
+    press(scene, pygame.K_f)
+    assert scene.panel is None
+    assert scene.player.route == scene.panel_data.route_edges

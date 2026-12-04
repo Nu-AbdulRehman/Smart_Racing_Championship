@@ -12,6 +12,7 @@ from srace.core.cost import PresetBook, reference_from_dict
 from srace.core.models import ChampionshipEntry, Racer, RaceResult
 from srace.engine.autopilot import route_time
 from srace.engine.championship import Championship, projected_top_k
+from srace.engine.pickup_planner import PickupOption, PickupPlan
 from srace.engine.progress import positions
 from srace.engine.race import RaceEngine
 from srace.engine.resources import route_fuel
@@ -129,6 +130,29 @@ class Overlays:
         for column, cell in enumerate(cells):
             self.line(surface, cell, (left + column * width, top), token)
 
+    def pickups(self, surface, plan: PickupPlan, cost_unit: float) -> None:
+        """The knapsack items with the DP's and greedy's picks side by side, in seconds."""
+        left = self.layout["hud"]["margin"]
+        top = self.layout["hud"]["standings_top"]
+        gap = self.layout["panel_row_gap"]
+        width = self.layout["panel_column_width"]
+
+        title = f"PICKUP PLAN  DETOUR BUDGET {plan.budget * cost_unit:.0f} S"
+        self.line(surface, title, (left, top), "text.muted")
+        headers = ["PICKUP", "DETOUR", "GAIN", "DP", "GREEDY"]
+        self.row(surface, headers, left, top + gap, width, "text.muted")
+
+        for index, option in enumerate(plan.options, start=2):
+            cells = pickup_cells(option, plan, cost_unit)
+            self.row(surface, cells, left, top + gap * index, width, "text")
+
+        dp_gain = plan.dp_value * cost_unit
+        greedy_gain = plan.greedy_value * cost_unit
+        action = "F FOLLOW DP" if plan.is_feasible else plan.reason.upper()
+
+        footer = f"DP GAINS {dp_gain:.1f} S   GREEDY {greedy_gain:.1f} S   {action}"
+        self.line(surface, footer, (left, top + gap * (len(plan.options) + 2)), "accent")
+
     def top_k(self, surface, entries: list[ChampionshipEntry], is_in_championship: bool):
         left = self.layout["hud"]["margin"]
         top = self.layout["hud"]["standings_top"]
@@ -167,6 +191,16 @@ class Overlays:
 
         hint = "ENTER CONTINUE"
         self.line(surface, hint, (left, top + gap * (len(results) + 3)), "text.muted")
+
+
+def pickup_cells(option: PickupOption, plan: PickupPlan, cost_unit: float) -> list[str]:
+    dp_mark = "TAKE" if option.item_id in plan.dp_chosen else "-"
+    greedy_mark = "TAKE" if option.item_id in plan.greedy_chosen else "-"
+    name = f"{option.kind.upper()} V{option.vertex_id}"
+
+    detour = f"+{option.cost * cost_unit:.1f} S"
+    gain = f"{option.benefit * cost_unit:.1f} S"
+    return [name, detour, gain, dp_mark, greedy_mark]
 
 
 def planner_cells(row: PlannerRow) -> list[str]:
