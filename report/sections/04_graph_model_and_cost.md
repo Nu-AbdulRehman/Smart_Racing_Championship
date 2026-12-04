@@ -33,7 +33,7 @@ The planner panel shows the five weighted terms, and they always add up to the t
 | Harbor Loop | 282.3 | 14.12 | 4 |
 | Mountain Pass | 411.2 | 20.56 | 6 |
 | City Grid | 281.2 | 14.06 | 2 |
-| Generated (seed 4) | 340.0 | 18.00 | 8 |
+| Generated (seed 4) | 350.6 | 18.84 | 9 |
 
 **Presets** (`config/cost_presets.json`):
 
