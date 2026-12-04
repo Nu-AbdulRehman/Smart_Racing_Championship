@@ -38,6 +38,7 @@ class RaceRules:
     time_limit_factor: float
     time_limit_extra: float
     hard_time_cap: float
+    oil_speed_factor: float
 
 
 @dataclass(slots=True, frozen=True)
