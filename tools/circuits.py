@@ -150,6 +150,9 @@ def mountain() -> dict:
         "checkpoints": checkpoints,
         "events": events,
         "fuel_factor": 0.55,
+        # At plain speeds a 3-lap race needs about 610 s, over the 600 s cap for a race
+        # nobody has finished yet; 1.2 leaves the leader about 80 s to spare.
+        "speed_factor": 1.2,
     }
 
 

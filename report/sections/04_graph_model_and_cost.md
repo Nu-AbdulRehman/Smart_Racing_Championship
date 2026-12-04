@@ -31,7 +31,7 @@ The planner panel shows the five weighted terms, and they always add up to the t
 | Circuit | D_ref | T_ref (s) | F_ref |
 | --- | --- | --- | --- |
 | Harbor Loop | 282.3 | 14.12 | 4 |
-| Mountain Pass | 411.2 | 20.56 | 6 |
+| Mountain Pass | 411.2 | 17.13 | 6 |
 | City Grid | 281.2 | 14.06 | 2 |
 | Generated (seed 4) | 350.6 | 18.84 | 9 |
 
