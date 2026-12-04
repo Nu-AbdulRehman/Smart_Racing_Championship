@@ -1,0 +1,253 @@
+experiment,algorithm,n,m_or_k,input_kind,seed,includes_init,run_index,ns,counters,python_version,cpu,os
+exp1,bfs,100,100,geometric_deg2,2002,False,0,100708,"{""edges_examined"": 200, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,100,geometric_deg2,2002,False,1,79681,"{""edges_examined"": 200, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,100,geometric_deg2,2002,False,2,76971,"{""edges_examined"": 200, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,100,geometric_deg2,2002,False,3,76958,"{""edges_examined"": 200, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,100,geometric_deg2,2002,False,4,76196,"{""edges_examined"": 200, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,100,geometric_deg2,2002,False,5,75919,"{""edges_examined"": 200, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,100,geometric_deg2,2002,False,6,75908,"{""edges_examined"": 200, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,100,geometric_deg2,2002,False,0,168932,"{""edges_examined"": 200, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,100,geometric_deg2,2002,False,1,97834,"{""edges_examined"": 200, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,100,geometric_deg2,2002,False,2,90608,"{""edges_examined"": 200, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,100,geometric_deg2,2002,False,3,89719,"{""edges_examined"": 200, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,100,geometric_deg2,2002,False,4,102164,"{""edges_examined"": 200, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,100,geometric_deg2,2002,False,5,113142,"{""edges_examined"": 200, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,100,geometric_deg2,2002,False,6,128632,"{""edges_examined"": 200, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,200,geometric_deg4,2004,False,0,99401,"{""edges_examined"": 400, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,200,geometric_deg4,2004,False,1,81840,"{""edges_examined"": 400, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,200,geometric_deg4,2004,False,2,72569,"{""edges_examined"": 400, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,200,geometric_deg4,2004,False,3,69163,"{""edges_examined"": 400, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,200,geometric_deg4,2004,False,4,68726,"{""edges_examined"": 400, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,200,geometric_deg4,2004,False,5,68933,"{""edges_examined"": 400, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,200,geometric_deg4,2004,False,6,68923,"{""edges_examined"": 400, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,200,geometric_deg4,2004,False,0,143387,"{""edges_examined"": 400, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,200,geometric_deg4,2004,False,1,132597,"{""edges_examined"": 400, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,200,geometric_deg4,2004,False,2,136833,"{""edges_examined"": 400, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,200,geometric_deg4,2004,False,3,137689,"{""edges_examined"": 400, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,200,geometric_deg4,2004,False,4,136476,"{""edges_examined"": 400, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,200,geometric_deg4,2004,False,5,138131,"{""edges_examined"": 400, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,200,geometric_deg4,2004,False,6,136248,"{""edges_examined"": 400, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,400,geometric_deg8,2008,False,0,131774,"{""edges_examined"": 800, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,400,geometric_deg8,2008,False,1,126934,"{""edges_examined"": 800, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,400,geometric_deg8,2008,False,2,125413,"{""edges_examined"": 800, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,400,geometric_deg8,2008,False,3,115344,"{""edges_examined"": 800, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,400,geometric_deg8,2008,False,4,117488,"{""edges_examined"": 800, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,400,geometric_deg8,2008,False,5,131743,"{""edges_examined"": 800, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,100,400,geometric_deg8,2008,False,6,137481,"{""edges_examined"": 800, ""enqueue"": 100, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,400,geometric_deg8,2008,False,0,278223,"{""edges_examined"": 800, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,400,geometric_deg8,2008,False,1,299601,"{""edges_examined"": 800, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,400,geometric_deg8,2008,False,2,239986,"{""edges_examined"": 800, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,400,geometric_deg8,2008,False,3,231129,"{""edges_examined"": 800, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,400,geometric_deg8,2008,False,4,240346,"{""edges_examined"": 800, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,400,geometric_deg8,2008,False,5,248846,"{""edges_examined"": 800, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,100,400,geometric_deg8,2008,False,6,237214,"{""edges_examined"": 800, ""visit"": 100}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,300,geometric_deg2,4002,False,0,204514,"{""edges_examined"": 600, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,300,geometric_deg2,4002,False,1,203253,"{""edges_examined"": 600, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,300,geometric_deg2,4002,False,2,161229,"{""edges_examined"": 600, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,300,geometric_deg2,4002,False,3,158770,"{""edges_examined"": 600, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,300,geometric_deg2,4002,False,4,158297,"{""edges_examined"": 600, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,300,geometric_deg2,4002,False,5,174676,"{""edges_examined"": 600, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,300,geometric_deg2,4002,False,6,161411,"{""edges_examined"": 600, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,300,geometric_deg2,4002,False,0,322143,"{""edges_examined"": 600, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,300,geometric_deg2,4002,False,1,291514,"{""edges_examined"": 600, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,300,geometric_deg2,4002,False,2,284900,"{""edges_examined"": 600, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,300,geometric_deg2,4002,False,3,286431,"{""edges_examined"": 600, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,300,geometric_deg2,4002,False,4,270336,"{""edges_examined"": 600, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,300,geometric_deg2,4002,False,5,270606,"{""edges_examined"": 600, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,300,geometric_deg2,4002,False,6,354568,"{""edges_examined"": 600, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,600,geometric_deg4,4004,False,0,300922,"{""edges_examined"": 1200, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,600,geometric_deg4,4004,False,1,268997,"{""edges_examined"": 1200, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,600,geometric_deg4,4004,False,2,265083,"{""edges_examined"": 1200, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,600,geometric_deg4,4004,False,3,302188,"{""edges_examined"": 1200, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,600,geometric_deg4,4004,False,4,274313,"{""edges_examined"": 1200, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,600,geometric_deg4,4004,False,5,264035,"{""edges_examined"": 1200, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,600,geometric_deg4,4004,False,6,273181,"{""edges_examined"": 1200, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,600,geometric_deg4,4004,False,0,515681,"{""edges_examined"": 1200, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,600,geometric_deg4,4004,False,1,469955,"{""edges_examined"": 1200, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,600,geometric_deg4,4004,False,2,528954,"{""edges_examined"": 1200, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,600,geometric_deg4,4004,False,3,518901,"{""edges_examined"": 1200, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,600,geometric_deg4,4004,False,4,493862,"{""edges_examined"": 1200, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,600,geometric_deg4,4004,False,5,498801,"{""edges_examined"": 1200, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,600,geometric_deg4,4004,False,6,467729,"{""edges_examined"": 1200, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,1200,geometric_deg8,4008,False,0,465067,"{""edges_examined"": 2400, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,1200,geometric_deg8,4008,False,1,442694,"{""edges_examined"": 2400, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,1200,geometric_deg8,4008,False,2,427489,"{""edges_examined"": 2400, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,1200,geometric_deg8,4008,False,3,424059,"{""edges_examined"": 2400, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,1200,geometric_deg8,4008,False,4,432279,"{""edges_examined"": 2400, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,1200,geometric_deg8,4008,False,5,558646,"{""edges_examined"": 2400, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,300,1200,geometric_deg8,4008,False,6,444333,"{""edges_examined"": 2400, ""enqueue"": 300, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,1200,geometric_deg8,4008,False,0,888086,"{""edges_examined"": 2400, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,1200,geometric_deg8,4008,False,1,854581,"{""edges_examined"": 2400, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,1200,geometric_deg8,4008,False,2,808063,"{""edges_examined"": 2400, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,1200,geometric_deg8,4008,False,3,790057,"{""edges_examined"": 2400, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,1200,geometric_deg8,4008,False,4,767056,"{""edges_examined"": 2400, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,1200,geometric_deg8,4008,False,5,759876,"{""edges_examined"": 2400, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,300,1200,geometric_deg8,4008,False,6,776169,"{""edges_examined"": 2400, ""visit"": 300}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,1000,geometric_deg2,11002,False,0,674408,"{""edges_examined"": 2000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,1000,geometric_deg2,11002,False,1,623166,"{""edges_examined"": 2000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,1000,geometric_deg2,11002,False,2,608938,"{""edges_examined"": 2000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,1000,geometric_deg2,11002,False,3,587793,"{""edges_examined"": 2000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,1000,geometric_deg2,11002,False,4,595666,"{""edges_examined"": 2000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,1000,geometric_deg2,11002,False,5,618493,"{""edges_examined"": 2000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,1000,geometric_deg2,11002,False,6,681060,"{""edges_examined"": 2000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,1000,geometric_deg2,11002,False,0,1063866,"{""edges_examined"": 2000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,1000,geometric_deg2,11002,False,1,1034177,"{""edges_examined"": 2000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,1000,geometric_deg2,11002,False,2,1032687,"{""edges_examined"": 2000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,1000,geometric_deg2,11002,False,3,1041734,"{""edges_examined"": 2000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,1000,geometric_deg2,11002,False,4,1032777,"{""edges_examined"": 2000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,1000,geometric_deg2,11002,False,5,1134462,"{""edges_examined"": 2000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,1000,geometric_deg2,11002,False,6,1046151,"{""edges_examined"": 2000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,2000,geometric_deg4,11004,False,0,1062607,"{""edges_examined"": 4000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,2000,geometric_deg4,11004,False,1,958515,"{""edges_examined"": 4000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,2000,geometric_deg4,11004,False,2,936446,"{""edges_examined"": 4000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,2000,geometric_deg4,11004,False,3,912348,"{""edges_examined"": 4000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,2000,geometric_deg4,11004,False,4,946139,"{""edges_examined"": 4000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,2000,geometric_deg4,11004,False,5,942709,"{""edges_examined"": 4000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,2000,geometric_deg4,11004,False,6,940287,"{""edges_examined"": 4000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,2000,geometric_deg4,11004,False,0,1753314,"{""edges_examined"": 4000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,2000,geometric_deg4,11004,False,1,1804037,"{""edges_examined"": 4000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,2000,geometric_deg4,11004,False,2,1713649,"{""edges_examined"": 4000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,2000,geometric_deg4,11004,False,3,1676284,"{""edges_examined"": 4000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,2000,geometric_deg4,11004,False,4,1830693,"{""edges_examined"": 4000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,2000,geometric_deg4,11004,False,5,1750865,"{""edges_examined"": 4000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,2000,geometric_deg4,11004,False,6,1723318,"{""edges_examined"": 4000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,4000,geometric_deg8,11008,False,0,1705960,"{""edges_examined"": 8000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,4000,geometric_deg8,11008,False,1,1550168,"{""edges_examined"": 8000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,4000,geometric_deg8,11008,False,2,1594518,"{""edges_examined"": 8000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,4000,geometric_deg8,11008,False,3,1573908,"{""edges_examined"": 8000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,4000,geometric_deg8,11008,False,4,1547982,"{""edges_examined"": 8000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,4000,geometric_deg8,11008,False,5,2201131,"{""edges_examined"": 8000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,1000,4000,geometric_deg8,11008,False,6,2758081,"{""edges_examined"": 8000, ""enqueue"": 1000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,4000,geometric_deg8,11008,False,0,2860849,"{""edges_examined"": 8000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,4000,geometric_deg8,11008,False,1,2893676,"{""edges_examined"": 8000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,4000,geometric_deg8,11008,False,2,3126974,"{""edges_examined"": 8000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,4000,geometric_deg8,11008,False,3,3115979,"{""edges_examined"": 8000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,4000,geometric_deg8,11008,False,4,3296857,"{""edges_examined"": 8000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,4000,geometric_deg8,11008,False,5,3132685,"{""edges_examined"": 8000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,1000,4000,geometric_deg8,11008,False,6,2982852,"{""edges_examined"": 8000, ""visit"": 1000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,3000,geometric_deg2,31002,False,0,2114319,"{""edges_examined"": 6000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,3000,geometric_deg2,31002,False,1,2038584,"{""edges_examined"": 6000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,3000,geometric_deg2,31002,False,2,1981012,"{""edges_examined"": 6000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,3000,geometric_deg2,31002,False,3,1923277,"{""edges_examined"": 6000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,3000,geometric_deg2,31002,False,4,2130076,"{""edges_examined"": 6000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,3000,geometric_deg2,31002,False,5,2144207,"{""edges_examined"": 6000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,3000,geometric_deg2,31002,False,6,2469236,"{""edges_examined"": 6000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,3000,geometric_deg2,31002,False,0,3536122,"{""edges_examined"": 6000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,3000,geometric_deg2,31002,False,1,3444544,"{""edges_examined"": 6000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,3000,geometric_deg2,31002,False,2,3420024,"{""edges_examined"": 6000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,3000,geometric_deg2,31002,False,3,3545939,"{""edges_examined"": 6000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,3000,geometric_deg2,31002,False,4,3362093,"{""edges_examined"": 6000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,3000,geometric_deg2,31002,False,5,3500886,"{""edges_examined"": 6000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,3000,geometric_deg2,31002,False,6,3536303,"{""edges_examined"": 6000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,6000,geometric_deg4,31004,False,0,3157644,"{""edges_examined"": 12000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,6000,geometric_deg4,31004,False,1,3153290,"{""edges_examined"": 12000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,6000,geometric_deg4,31004,False,2,3379618,"{""edges_examined"": 12000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,6000,geometric_deg4,31004,False,3,3233049,"{""edges_examined"": 12000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,6000,geometric_deg4,31004,False,4,3445118,"{""edges_examined"": 12000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,6000,geometric_deg4,31004,False,5,3679156,"{""edges_examined"": 12000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,6000,geometric_deg4,31004,False,6,3530292,"{""edges_examined"": 12000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,6000,geometric_deg4,31004,False,0,5905513,"{""edges_examined"": 12000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,6000,geometric_deg4,31004,False,1,5651307,"{""edges_examined"": 12000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,6000,geometric_deg4,31004,False,2,5808213,"{""edges_examined"": 12000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,6000,geometric_deg4,31004,False,3,5920206,"{""edges_examined"": 12000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,6000,geometric_deg4,31004,False,4,5740288,"{""edges_examined"": 12000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,6000,geometric_deg4,31004,False,5,5785642,"{""edges_examined"": 12000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,6000,geometric_deg4,31004,False,6,5788451,"{""edges_examined"": 12000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,12000,geometric_deg8,31008,False,0,6796391,"{""edges_examined"": 24000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,12000,geometric_deg8,31008,False,1,5487688,"{""edges_examined"": 24000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,12000,geometric_deg8,31008,False,2,5792491,"{""edges_examined"": 24000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,12000,geometric_deg8,31008,False,3,5629277,"{""edges_examined"": 24000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,12000,geometric_deg8,31008,False,4,6063216,"{""edges_examined"": 24000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,12000,geometric_deg8,31008,False,5,5818031,"{""edges_examined"": 24000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,3000,12000,geometric_deg8,31008,False,6,5693806,"{""edges_examined"": 24000, ""enqueue"": 3000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,12000,geometric_deg8,31008,False,0,10484736,"{""edges_examined"": 24000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,12000,geometric_deg8,31008,False,1,15103974,"{""edges_examined"": 24000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,12000,geometric_deg8,31008,False,2,14679785,"{""edges_examined"": 24000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,12000,geometric_deg8,31008,False,3,14478558,"{""edges_examined"": 24000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,12000,geometric_deg8,31008,False,4,14754724,"{""edges_examined"": 24000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,12000,geometric_deg8,31008,False,5,14259643,"{""edges_examined"": 24000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,3000,12000,geometric_deg8,31008,False,6,10386656,"{""edges_examined"": 24000, ""visit"": 3000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,10000,geometric_deg2,101002,False,0,7516894,"{""edges_examined"": 20000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,10000,geometric_deg2,101002,False,1,7183452,"{""edges_examined"": 20000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,10000,geometric_deg2,101002,False,2,10398940,"{""edges_examined"": 20000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,10000,geometric_deg2,101002,False,3,9989146,"{""edges_examined"": 20000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,10000,geometric_deg2,101002,False,4,9589025,"{""edges_examined"": 20000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,10000,geometric_deg2,101002,False,5,9114131,"{""edges_examined"": 20000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,10000,geometric_deg2,101002,False,6,7259612,"{""edges_examined"": 20000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,10000,geometric_deg2,101002,False,0,12360830,"{""edges_examined"": 20000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,10000,geometric_deg2,101002,False,1,11454250,"{""edges_examined"": 20000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,10000,geometric_deg2,101002,False,2,11422271,"{""edges_examined"": 20000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,10000,geometric_deg2,101002,False,3,11855346,"{""edges_examined"": 20000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,10000,geometric_deg2,101002,False,4,11503060,"{""edges_examined"": 20000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,10000,geometric_deg2,101002,False,5,11324919,"{""edges_examined"": 20000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,10000,geometric_deg2,101002,False,6,11288908,"{""edges_examined"": 20000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,20000,geometric_deg4,101004,False,0,24681094,"{""edges_examined"": 40000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,20000,geometric_deg4,101004,False,1,25958869,"{""edges_examined"": 40000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,20000,geometric_deg4,101004,False,2,18381799,"{""edges_examined"": 40000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,20000,geometric_deg4,101004,False,3,22508920,"{""edges_examined"": 40000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,20000,geometric_deg4,101004,False,4,15189513,"{""edges_examined"": 40000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,20000,geometric_deg4,101004,False,5,17661310,"{""edges_examined"": 40000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,20000,geometric_deg4,101004,False,6,16662625,"{""edges_examined"": 40000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,20000,geometric_deg4,101004,False,0,26903721,"{""edges_examined"": 40000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,20000,geometric_deg4,101004,False,1,41124561,"{""edges_examined"": 40000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,20000,geometric_deg4,101004,False,2,37939374,"{""edges_examined"": 40000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,20000,geometric_deg4,101004,False,3,28673577,"{""edges_examined"": 40000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,20000,geometric_deg4,101004,False,4,29684366,"{""edges_examined"": 40000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,20000,geometric_deg4,101004,False,5,29779008,"{""edges_examined"": 40000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,20000,geometric_deg4,101004,False,6,27872536,"{""edges_examined"": 40000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,40000,geometric_deg8,101008,False,0,41952918,"{""edges_examined"": 80000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,40000,geometric_deg8,101008,False,1,39767963,"{""edges_examined"": 80000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,40000,geometric_deg8,101008,False,2,35363803,"{""edges_examined"": 80000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,40000,geometric_deg8,101008,False,3,46362682,"{""edges_examined"": 80000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,40000,geometric_deg8,101008,False,4,35335278,"{""edges_examined"": 80000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,40000,geometric_deg8,101008,False,5,34154911,"{""edges_examined"": 80000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,10000,40000,geometric_deg8,101008,False,6,37382261,"{""edges_examined"": 80000, ""enqueue"": 10000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,40000,geometric_deg8,101008,False,0,76773711,"{""edges_examined"": 80000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,40000,geometric_deg8,101008,False,1,71323053,"{""edges_examined"": 80000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,40000,geometric_deg8,101008,False,2,63600256,"{""edges_examined"": 80000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,40000,geometric_deg8,101008,False,3,59725010,"{""edges_examined"": 80000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,40000,geometric_deg8,101008,False,4,73876227,"{""edges_examined"": 80000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,40000,geometric_deg8,101008,False,5,79099977,"{""edges_examined"": 80000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,10000,40000,geometric_deg8,101008,False,6,54292418,"{""edges_examined"": 80000, ""visit"": 10000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,20000,geometric_deg2,201002,False,0,29325791,"{""edges_examined"": 40000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,20000,geometric_deg2,201002,False,1,25149929,"{""edges_examined"": 40000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,20000,geometric_deg2,201002,False,2,21098344,"{""edges_examined"": 40000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,20000,geometric_deg2,201002,False,3,21917962,"{""edges_examined"": 40000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,20000,geometric_deg2,201002,False,4,21232945,"{""edges_examined"": 40000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,20000,geometric_deg2,201002,False,5,22806904,"{""edges_examined"": 40000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,20000,geometric_deg2,201002,False,6,24780500,"{""edges_examined"": 40000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,20000,geometric_deg2,201002,False,0,38287008,"{""edges_examined"": 40000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,20000,geometric_deg2,201002,False,1,36139630,"{""edges_examined"": 40000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,20000,geometric_deg2,201002,False,2,33843777,"{""edges_examined"": 40000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,20000,geometric_deg2,201002,False,3,33478134,"{""edges_examined"": 40000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,20000,geometric_deg2,201002,False,4,32915541,"{""edges_examined"": 40000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,20000,geometric_deg2,201002,False,5,32994275,"{""edges_examined"": 40000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,20000,geometric_deg2,201002,False,6,33185841,"{""edges_examined"": 40000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,40000,geometric_deg4,201004,False,0,55208782,"{""edges_examined"": 80000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,40000,geometric_deg4,201004,False,1,51301948,"{""edges_examined"": 80000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,40000,geometric_deg4,201004,False,2,48471685,"{""edges_examined"": 80000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,40000,geometric_deg4,201004,False,3,49508912,"{""edges_examined"": 80000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,40000,geometric_deg4,201004,False,4,45758195,"{""edges_examined"": 80000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,40000,geometric_deg4,201004,False,5,47654373,"{""edges_examined"": 80000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,40000,geometric_deg4,201004,False,6,48045540,"{""edges_examined"": 80000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,40000,geometric_deg4,201004,False,0,74657731,"{""edges_examined"": 80000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,40000,geometric_deg4,201004,False,1,68029573,"{""edges_examined"": 80000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,40000,geometric_deg4,201004,False,2,66582722,"{""edges_examined"": 80000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,40000,geometric_deg4,201004,False,3,72209918,"{""edges_examined"": 80000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,40000,geometric_deg4,201004,False,4,78520257,"{""edges_examined"": 80000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,40000,geometric_deg4,201004,False,5,70779131,"{""edges_examined"": 80000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,40000,geometric_deg4,201004,False,6,69721558,"{""edges_examined"": 80000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,80000,geometric_deg8,201008,False,0,100786740,"{""edges_examined"": 160000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,80000,geometric_deg8,201008,False,1,95541623,"{""edges_examined"": 160000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,80000,geometric_deg8,201008,False,2,92376021,"{""edges_examined"": 160000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,80000,geometric_deg8,201008,False,3,97701022,"{""edges_examined"": 160000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,80000,geometric_deg8,201008,False,4,95572386,"{""edges_examined"": 160000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,80000,geometric_deg8,201008,False,5,102344049,"{""edges_examined"": 160000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,bfs,20000,80000,geometric_deg8,201008,False,6,112314638,"{""edges_examined"": 160000, ""enqueue"": 20000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,80000,geometric_deg8,201008,False,0,139221292,"{""edges_examined"": 160000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,80000,geometric_deg8,201008,False,1,136025954,"{""edges_examined"": 160000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,80000,geometric_deg8,201008,False,2,137295977,"{""edges_examined"": 160000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,80000,geometric_deg8,201008,False,3,137576863,"{""edges_examined"": 160000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,80000,geometric_deg8,201008,False,4,140056448,"{""edges_examined"": 160000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,80000,geometric_deg8,201008,False,5,139221415,"{""edges_examined"": 160000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
+exp1,dfs,20000,80000,geometric_deg8,201008,False,6,162422174,"{""edges_examined"": 160000, ""visit"": 20000}",3.13.5,x86_64,Linux-6.12.107+deb13-amd64-x86_64-with-glibc2.41
