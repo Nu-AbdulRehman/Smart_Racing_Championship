@@ -142,6 +142,18 @@
     "drag_threshold": 6,
     "max_alternatives": 4,
     "alternative_max_len": 40,
+    "alternative_step_budget": 10000,
+    "marks": {
+      "line_width": 2,
+      "route_width": 3,
+      "cycle_width": 1,
+      "dot_radius": 3,
+      "ring_gap": 3,
+      "label_offset": [
+        10,
+        4
+      ]
+    },
     "weight_range": [
       0.0,
       1.0,

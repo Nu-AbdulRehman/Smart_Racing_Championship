@@ -84,7 +84,8 @@ class ExplorerState:
         self.report = validate_track(track, limits, self.rules.fuel)
 
         self.source = track.start_vertex
-        self.target = most_contested_target(track, self.models())
+        budget = config["alternative_step_budget"]
+        self.target = most_contested_target(track, self.models(), budget)
         self.refresh_all()
 
     def models(self) -> dict[str, CostModel]:
@@ -108,21 +109,36 @@ class ExplorerState:
         self.refresh_race()
 
     def refresh_pair(self) -> None:
-        """Reachability, the preset comparison, alternatives and search effort for the pair."""
+        """Reachability and the DFS alternatives for the pair, then the weighted comparison.
+        The DFS searches stop at the step budget, so a pick never freezes the screen."""
         self.reachable = reachable_from(self.graph, self.source)
-        self.options: list[RouteOption] = []
         self.alternatives: list[list[int]] = []
-        self.search_counts = None
 
+        if self.is_target_reachable():
+            config = self.config
+            most, longest = config["max_alternatives"], config["alternative_max_len"]
+            self.alternatives = bounded_simple_paths(
+                self.graph,
+                self.source,
+                self.target,
+                most,
+                longest,
+                max_steps=config["alternative_step_budget"],
+            )
+
+        self.refresh_options()
+
+    def refresh_options(self) -> None:
+        """The parts that depend on the weights: the preset comparison and search effort."""
+        self.options: list[RouteOption] = []
+        self.search_counts = None
         if not self.is_target_reachable():
             return
 
         graph, source, target = self.graph, self.source, self.target
-        self.options = compare_routes(graph, source, target, self.models())
+        budget = self.config["alternative_step_budget"]
+        self.options = compare_routes(graph, source, target, self.models(), max_steps=budget)
         self.search_counts = search_counts(graph, source, target, self.model())
-
-        most, longest = self.config["max_alternatives"], self.config["alternative_max_len"]
-        self.alternatives = bounded_simple_paths(graph, source, target, most, longest)
 
     def refresh_race(self) -> None:
         """The full-race plan for the active preset and the resource advice along it."""
@@ -158,7 +174,7 @@ class ExplorerState:
         values[name] = value
         self.custom_weights = CostWeights(**values)
 
-        self.refresh_pair()
+        self.refresh_options()
         if self.preset == CUSTOM:
             self.refresh_race()
 
@@ -166,7 +182,7 @@ class ExplorerState:
         index = self.preset_names.index(self.preset)
         self.preset = self.preset_names[(index + 1) % len(self.preset_names)]
 
-        self.refresh_pair()
+        self.refresh_options()
         self.refresh_race()
 
     def toggle_road(self, edge_id: int) -> None:

@@ -1,3 +1,5 @@
+import time
+
 import pytest
 
 from srace.algorithms.shortest_path import dijkstra
@@ -34,7 +36,7 @@ def test_every_feature_has_data_on_every_circuit(name):
     assert state.selected_option() is not None
 
 
-@pytest.mark.parametrize("name", HAND_MADE)
+@pytest.mark.parametrize("name", CIRCUITS)
 def test_race_plan_and_resource_advice_are_feasible(name):
     state = explorer(name)
     advice = state.advice
@@ -52,11 +54,11 @@ def test_race_plan_and_resource_advice_are_feasible(name):
     assert spent <= advice.budget
 
 
-def test_generated_circuit_reports_why_its_refuel_plan_fails():
-    advice = explorer("generated").advice
+@pytest.mark.parametrize("preset", ["balanced", "speed", "economy", "safety"])
+def test_generated_circuit_refuels_on_every_preset(preset):
+    advice = explorer("generated", preset=preset).advice
 
-    assert advice.refuel.is_feasible or advice.refuel.reason
-    assert advice.optimal_value >= advice.quick_value
+    assert advice.refuel.is_feasible, advice.refuel.reason
 
 
 def test_city_default_pair_shows_speed_and_safety_on_different_routes():
@@ -99,6 +101,33 @@ def test_custom_weights_replan_live():
     shortest = dijkstra(state.graph, state.source, state.target, distance)
     assert state.option_for("custom").path_edges == shortest.path_edges
     assert state.race_plan.is_feasible
+
+
+def test_slider_moves_skip_the_dfs_alternatives(monkeypatch):
+    state = explorer("city", preset="custom")
+    calls = []
+
+    def counting_search(*args, **kwargs):
+        calls.append(args)
+        return []
+
+    monkeypatch.setattr("srace.ui.explorer.state.bounded_simple_paths", counting_search)
+    state.set_weight("distance", 0.5)
+
+    assert calls == []
+    assert state.option_for("custom") is not None
+
+
+def test_the_slowest_city_pair_answers_within_a_second():
+    state = explorer("city")
+    started = time.perf_counter()
+
+    state.select_source(5)
+    state.select_target(31)
+
+    assert time.perf_counter() - started < 1.0
+    assert state.options
+    assert len(state.alternatives) <= CONFIG["max_alternatives"]
 
 
 def test_cycling_presets_moves_the_highlighted_row():

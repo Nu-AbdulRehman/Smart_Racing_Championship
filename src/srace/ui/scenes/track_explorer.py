@@ -2,6 +2,7 @@
 Left click picks FROM, right click picks TO, B closes or reopens the road under the mouse."""
 
 import random
+from dataclasses import asdict
 
 import pygame
 
@@ -10,7 +11,7 @@ from srace.ui.camera import Camera
 from srace.ui.explorer.analysis import nearest_edge, nearest_vertex
 from srace.ui.explorer.effects import ExplorerEffects
 from srace.ui.explorer.panels import band_title, draw_lines, panel_lines, vertex_name
-from srace.ui.explorer.state import WEIGHT_NAMES, load_explorer_state
+from srace.ui.explorer.state import CUSTOM, WEIGHT_NAMES, load_explorer_state
 from srace.ui.explorer.view import draw_map
 from srace.ui.menu_data import available_circuits
 from srace.ui.scenes.base import Scene
@@ -236,10 +237,13 @@ class TrackExplorerScene(Scene):
             self.app.play_ui("ui_back")
             return
 
+        # The Custom preset has no entry in the preset book, so its weights travel with it.
         state = self.state
-        self.app.open_screen(
-            "racing", circuit=self.circuit, laps=state.laps, preset=state.preset, seed=self.seed
-        )
+        options = {"circuit": self.circuit, "laps": state.laps, "preset": state.preset}
+        if state.preset == CUSTOM:
+            options["custom_weights"] = asdict(state.custom_weights)
+
+        self.app.open_screen("racing", seed=self.seed, **options)
 
     def update(self, dt: float) -> None:
         pressed = pygame.key.get_pressed()

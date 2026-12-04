@@ -3,7 +3,7 @@ import math
 from srace.algorithms.track_generator import generate_track
 from srace.algorithms.track_validator import validate_track
 from srace.core.track_io import track_from_dict, track_to_dict
-from tests.algorithms.generator_inputs import LIMITS, RULES, generator_inputs
+from tests.algorithms.generator_inputs import LIMITS, PRESETS, RULES, generator_inputs
 
 INPUTS = generator_inputs()
 
@@ -19,7 +19,7 @@ def test_fifty_seeds_give_valid_tracks_or_documented_rejections():
 
         if result.track is not None:
             valid += 1
-            assert validate_track(result.track, LIMITS, RULES.fuel).ok
+            assert validate_track(result.track, LIMITS, RULES.fuel, presets=PRESETS).ok
 
     assert valid >= 45
 
