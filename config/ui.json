@@ -86,5 +86,32 @@
     "body_size": 16,
     "line_gap": 26,
     "row_gap": 40
+  },
+  "lab": {
+    "preset": "balanced",
+    "knapsack_items": 8,
+    "knapsack_max_cost": 9,
+    "knapsack_max_benefit": 20,
+    "knapsack_budget": 24,
+    "refuel_start_fraction": 0.3,
+    "records": 12,
+    "record_max_points": 60,
+    "heap_values": 10,
+    "top_k": 4,
+    "speeds": [
+      1,
+      3,
+      8,
+      20,
+      60,
+      200
+    ],
+    "default_speed_index": 2,
+    "code_size": 15,
+    "counter_size": 15,
+    "panel_left": 860,
+    "flash_steps": 4,
+    "min_zoom": 0.2,
+    "min_shade": 0.15
   }
 }
