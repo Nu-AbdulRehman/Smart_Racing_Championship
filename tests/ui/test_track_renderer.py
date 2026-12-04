@@ -49,3 +49,14 @@ def test_blocked_road_route_and_ring_draw(ui_config, tiny_track, display):
     renderer.draw(display, camera)
     renderer.draw_route(display, camera, [1, 2])
     renderer.draw_ring(display, camera, 1, pulse=0.5)
+
+
+def test_partial_hatch_draws_on_an_open_road_mid_wipe(ui_config, tiny_track, display):
+    renderer = make_renderer(ui_config, tiny_track)
+    camera = Camera(ui_config["camera"], display.get_size())
+    camera.fit(*renderer.bounds)
+
+    renderer.draw(display, camera, {0: 0.5})
+    renderer.draw(display, camera, {0: 0.0})
+
+    assert tiny_track.graph.edges[0].status == EdgeStatus.OPEN

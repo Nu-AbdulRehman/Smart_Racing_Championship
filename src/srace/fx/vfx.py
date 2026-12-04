@@ -238,6 +238,20 @@ class VFXDirector:
 
         return found
 
+    def hatch_fractions(self) -> dict[int, float]:
+        """Share of each wiping road's hatch on show; reduced motion skips the wipe."""
+        fractions: dict[int, float] = {}
+        if self.is_reduced_motion:
+            return fractions
+
+        for effect in self.effects:
+            if effect.name == "hatch_wipe_in":
+                fractions[effect.event.payload["edge_id"]] = effect.progress
+            elif effect.name == "hatch_wipe_out":
+                fractions[effect.event.payload["edge_id"]] = 1.0 - effect.progress
+
+        return fractions
+
     def draw_world(self, surface: pygame.Surface, camera: Camera) -> None:
         self.world_particles.draw(surface, self.theme, camera.world_to_screen, camera.zoom)
 

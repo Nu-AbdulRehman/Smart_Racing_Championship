@@ -230,7 +230,7 @@ class RacingScene(RacingInput, Scene):
         self.draw_screen(surface)
 
     def draw_world(self, surface: pygame.Surface) -> None:
-        self.renderer.draw(surface, self.camera)
+        self.renderer.draw(surface, self.camera, self.vfx.hatch_fractions())
         self.renderer.draw_route(surface, self.camera, self.player.route)
         self.draw_next_gate(surface)
 
