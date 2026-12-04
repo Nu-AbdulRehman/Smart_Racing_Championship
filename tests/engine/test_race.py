@@ -97,6 +97,29 @@ def test_car_without_fuel_away_from_a_station_retires():
     assert engine.slots[0].racer.status == RacerStatus.DNF
 
 
+def test_car_short_for_its_road_waits_when_a_station_is_in_reach():
+    # The shortcut costs 5 but the station is one road of 3 away, so the car is not out yet.
+    engine = run(one_racer(tiny_track(), FixedRoute([4]), low_fuel_rules(3)), seconds=5.0)
+
+    assert labels(engine) == ["RACER_WAITING"]
+    assert engine.slots[0].racer.status == RacerStatus.WAITING
+
+
+def test_car_still_short_of_fuel_at_the_wait_limit_runs_out():
+    # A fixed route never turns off for the station, so the wait ends at max_wait.
+    engine = run(one_racer(tiny_track(), FixedRoute([4]), low_fuel_rules(3)))
+
+    assert labels(engine) == ["RACER_WAITING", "OUT_OF_FUEL", "DNF"]
+    assert engine.time == pytest.approx(RULES.recovery.max_wait, abs=0.05)
+
+
+def test_car_drops_nitro_it_cannot_afford_instead_of_retiring():
+    engine = run(one_racer(tiny_track(), FixedRoute([0], nitro=True), low_fuel_rules(5)), 12.0)
+
+    assert labels(engine)[:2] == ["FUEL_LOW", "CHECKPOINT_PASSED"]
+    assert engine.slots[0].racer.fuel == 2
+
+
 def test_autopilot_stops_at_the_station_when_the_tank_is_short():
     engine = run(full_field(tiny_track(), low_fuel_rules(12)))
     refuel_lines = []
