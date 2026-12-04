@@ -9,7 +9,7 @@ The heap is a **data structure**, not one of the algorithms the game is graded o
 - **Heapify.** `heapify(items)` sifts down from the last parent to the root. It is O(n) rather than O(n log n), because most entries sit near the bottom and sift only a short way.
 - **Lazy cancel.** `push` returns a handle; `cancel(handle)` only marks it, in O(1). A cancelled entry stays in the array until it reaches the root, where `pop` and `peek` throw it away. Pop is therefore O(log n) amortized: each cancelled entry is thrown away once.
 
-**Lazy deletion trade-off.** It is simple and cancel is O(1), but cancelled entries keep their memory and are still sifted until they surface. Experiment 4 measures this: with half the events cancelled, comparisons per live operation rise from 12.0 to 16.1 at n = 10,000 (section 8.4). The alternative, an index map with true removal, would make every sift update positions. Cancels are rare in a race (a cancelled event, or an effect ended early), so lazy deletion is the better fit.
+**Lazy deletion trade-off.** It is simple and cancel is O(1), but cancelled entries keep their memory and are still sifted until they surface. Experiment 4 measures this: with half the events cancelled, comparisons per live pop double, from 21.7 to 44.1 at n = 10,000, while total pop time barely changes (section 8.4). The alternative, an index map with true removal, would make every sift update positions. Cancels are rare in a race (a cancelled event, or an effect ended early), so lazy deletion is the better fit.
 
 ### 5.9 Event scheduler (`engine/scheduler.EventScheduler`)
 
