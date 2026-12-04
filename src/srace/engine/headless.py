@@ -1,20 +1,17 @@
 """Run a whole race with no window: for tests, replays and `main.py --headless`.
 Racer 0 is the player on autopilot; racers 1-3 are the three opponent strategies."""
 
-from srace.core.cost import CostModel, CostWeights, PresetBook, load_presets, reference_from_dict
+from srace.core.cost import CostModel, PresetBook, load_presets, reference_from_dict
 from srace.core.models import Racer
 from srace.core.rules import Rules
 from srace.core.track_io import Track
-from srace.engine.autopilot import RouteFollower
+from srace.engine.autopilot import DISTANCE_ONLY, RouteFollower
 from srace.engine.bus import EventBus
 from srace.engine.driver import Driver
 from srace.engine.opponents import FixedRouteAI, ShortcutAI, ShortestDistanceAI, stored_routes
 from srace.engine.race import RaceEngine
 
 PLAYER_PRESET = "balanced"
-
-# Shortest distance: the route the track validator proves can be refuelled.
-DISTANCE_ONLY = CostWeights(distance=1.0, time=0.0, fuel=0.0, risk=0.0, obstacle=0.0)
 
 
 def distance_model(track: Track, rules: Rules, book: PresetBook) -> CostModel:
@@ -40,10 +37,15 @@ def opponent_drivers(track: Track, rules: Rules, book: PresetBook) -> list[Drive
     ]
 
 
-def default_entrants(track: Track, rules: Rules) -> list[tuple[Racer, Driver]]:
+def default_entrants(
+    track: Track, rules: Rules, player_driver: Driver | None = None
+) -> list[tuple[Racer, Driver]]:
+    """Racer 0 is the player (the Balanced autopilot unless a driver is given); 1-3 opponents."""
     book = load_presets()
-    player = Racer(0, "Player", is_player=True)
-    entrants = [(player, preset_driver(track, rules, book, PLAYER_PRESET))]
+    if player_driver is None:
+        player_driver = preset_driver(track, rules, book, PLAYER_PRESET)
+
+    entrants = [(Racer(0, "Player", is_player=True), player_driver)]
 
     for racer_id, driver in enumerate(opponent_drivers(track, rules, book), start=1):
         entrants.append((Racer(racer_id, f"Opponent {racer_id}"), driver))

@@ -43,3 +43,7 @@ class Driver:
 
     def wants_nitro(self, race: RaceView, racer: Racer) -> bool:
         return False
+
+    def wants_retry(self) -> bool:
+        """True once after a new order, so a waiting car tries again before the next event."""
+        return False

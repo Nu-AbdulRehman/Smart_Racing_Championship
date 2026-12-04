@@ -2,7 +2,7 @@
 Used for the player's autopilot and as the base the opponents build on."""
 
 from srace.algorithms.routing import RoutePlan, needs_replan, plan_route
-from srace.core.cost import CostModel
+from srace.core.cost import CostModel, CostWeights
 from srace.core.graph import Graph
 from srace.core.models import Racer
 from srace.engine.driver import Driver, RaceView
@@ -14,6 +14,9 @@ from srace.engine.resources import (
     recommend_refuel,
 )
 from srace.engine.scheduler import AppliedBatch
+
+# Shortest distance: the route the track validator proves can be refuelled.
+DISTANCE_ONLY = CostWeights(distance=1.0, time=0.0, fuel=0.0, risk=0.0, obstacle=0.0)
 
 
 def route_time(graph: Graph, route_edges: list[int], model: CostModel) -> float:
