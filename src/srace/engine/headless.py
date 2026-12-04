@@ -1,43 +1,52 @@
 """Run a whole race with no window: for tests, replays and `main.py --headless`.
-Every racer gets a route-following driver until the opponent strategies take over."""
+Racer 0 is the player on autopilot; racers 1-3 are the three opponent strategies."""
 
-from srace.core.cost import CostWeights, PresetBook, load_presets, reference_from_dict
+from srace.core.cost import CostModel, CostWeights, PresetBook, load_presets, reference_from_dict
 from srace.core.models import Racer
 from srace.core.rules import Rules
 from srace.core.track_io import Track
 from srace.engine.autopilot import RouteFollower
 from srace.engine.bus import EventBus
 from srace.engine.driver import Driver
+from srace.engine.opponents import FixedRouteAI, ShortcutAI, ShortestDistanceAI, stored_routes
 from srace.engine.race import RaceEngine
 
-RACER_PRESETS = ("balanced", "speed", "economy", "safety")
-
+PLAYER_PRESET = "balanced"
 
 # Shortest distance: the route the track validator proves can be refuelled.
 DISTANCE_ONLY = CostWeights(distance=1.0, time=0.0, fuel=0.0, risk=0.0, obstacle=0.0)
 
 
+def distance_model(track: Track, rules: Rules, book: PresetBook) -> CostModel:
+    reference = reference_from_dict(track.reference)
+    return book.custom(DISTANCE_ONLY, reference, rules.fuel.difficulty_factor)
+
+
 def preset_driver(track: Track, rules: Rules, book: PresetBook, preset: str) -> RouteFollower:
     reference = reference_from_dict(track.reference)
-    factor = rules.fuel.difficulty_factor
+    model = book.model(preset, reference, rules.fuel.difficulty_factor)
 
-    model = book.model(preset, reference, factor)
-    fallback = book.custom(DISTANCE_ONLY, reference, factor)
+    return RouteFollower(model, distance_model(track, rules, book))
 
-    return RouteFollower(model, fallback)
+
+def opponent_drivers(track: Track, rules: Rules, book: PresetBook) -> list[Driver]:
+    """Opponents 1, 2 and 3 in order: stored route, shortcut taker, shortest distance."""
+    main_route, detours = stored_routes(track)
+
+    return [
+        FixedRouteAI(main_route, detours),
+        ShortcutAI(main_route, detours),
+        ShortestDistanceAI(distance_model(track, rules, book)),
+    ]
 
 
 def default_entrants(track: Track, rules: Rules) -> list[tuple[Racer, Driver]]:
-    """Racer 0 is the player on Balanced; racers 1-3 drive the other presets."""
     book = load_presets()
-    entrants = []
+    player = Racer(0, "Player", is_player=True)
+    entrants = [(player, preset_driver(track, rules, book, PLAYER_PRESET))]
 
-    for racer_id, preset in enumerate(RACER_PRESETS):
-        is_player = racer_id == 0
-        name = "Player" if is_player else f"Opponent {racer_id}"
-
-        racer = Racer(racer_id, name, is_player=is_player)
-        entrants.append((racer, preset_driver(track, rules, book, preset)))
+    for racer_id, driver in enumerate(opponent_drivers(track, rules, book), start=1):
+        entrants.append((Racer(racer_id, f"Opponent {racer_id}"), driver))
 
     return entrants
 

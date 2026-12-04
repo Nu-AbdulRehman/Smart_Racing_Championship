@@ -1,3 +1,0 @@
-case,budget,items,greedy_benefit,greedy_chosen,dp_benefit,dp_chosen
-best_ratio_wastes_budget,10,"[[6, 7], [5, 5], [5, 5]]",7,[0],10,"[1, 2]"
-small_item_blocks_large,50,"[[1, 2], [50, 60]]",2,[0],60,[1]
