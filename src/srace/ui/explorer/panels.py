@@ -78,6 +78,16 @@ def structure_lines(state: ExplorerState) -> list[Line]:
     return [(f"DEAD ENDS {names_of(state.dead_ends)}", "text.muted"), (cycle, "text.muted")]
 
 
+def band_title(state: ExplorerState) -> Line:
+    source = vertex_name(state.source)
+    target = vertex_name(state.target)
+
+    if not state.is_target_reachable():
+        return f"NO ROUTE: {target} CANNOT BE REACHED FROM {source}", "accent.text"
+
+    return f"ROUTES TO {target}, COST TERMS UNDER {state.preset.upper()}", "text"
+
+
 def path_length(state: ExplorerState, path_edges: list[int]) -> float:
     total = 0.0
     for edge_id in path_edges:

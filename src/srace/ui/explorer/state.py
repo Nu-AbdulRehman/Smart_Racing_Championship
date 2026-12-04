@@ -188,6 +188,13 @@ class ExplorerState:
     def selected_option(self) -> RouteOption | None:
         return self.option_for(self.preset)
 
+    def selected_path(self) -> list[int]:
+        option = self.selected_option()
+        if option is None:
+            return []
+
+        return option.path_edges
+
     def table_rows(self) -> tuple[list[list[str]], int | None]:
         """One row per distinct route, its cost split under the active preset."""
         rows = []
