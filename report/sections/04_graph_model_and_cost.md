@@ -8,7 +8,33 @@ A circuit is a graph of vertices (junctions, checkpoints, fuel stations, nitro p
 - **Edge**: `id, u, v, distance, base_time, fuel_cost, difficulty (1–5), status, is_shortcut, directed, polyline, obstacle_penalty`. An undirected road can be driven both ways; a one-way road only from `u` to `v`. `obstacle_penalty` (0 to 1) is a permanent obstacle placed by the track file or the generator.
 - **Graph**: `vertices` and `edges` are stored by id. `adj[v]` lists the edges that leave v, and `radj[v]` the edges that arrive at it. An undirected road appears at both ends. `neighbors(v)` skips Blocked edges unless asked not to.
 
-**Why adjacency lists.** Our circuits are sparse: each junction has at most 4 roads, so E is O(V). Adjacency lists use O(V + E) memory, and visiting a vertex's roads costs its degree. That is what makes BFS and DFS O(V + E) and Dijkstra O((V + E) log V). An adjacency matrix would need O(V²) memory, and scanning one row costs O(V). On a 10,000-vertex test graph that is 10⁸ cells to describe about 20,000 roads.
+**Start and finish.** Every circuit is a closed loop, so the start vertex is also the finish line. Each track file sets `lap_boundary_vertex` equal to `start_vertex`, and a lap counts when the car reaches that vertex after the last checkpoint. There is no separate Finish vertex. The `finish` vertex type exists in the code but no circuit uses it.
+
+**Spec records and our names.** The records in spec section 3 map to `core/graph.py` and `core/models.py` as follows.
+
+| Spec record | Spec field | Our field | Note |
+| --- | --- | --- | --- |
+| Vertex | id, x, y, type, checkpointOrder, active | `id`, `x`, `y`, `type`, `checkpoint_order`, `active` | |
+| Edge | id, from, to | `id`, `u`, `v` | |
+| Edge | distance, baseTime, fuelCost, difficulty | `distance`, `base_time`, `fuel_cost`, `difficulty` | |
+| Edge | status, isShortcut, directed | `status` (Open, Restricted, Blocked), `is_shortcut`, `directed` | Extra: `polyline`, `obstacle_penalty` |
+| Racer | id, name, isHuman | `racer_id`, `name`, `is_player` | |
+| Racer | strategyType | none | The strategy is the driver object paired with the racer (`engine/headless.py`, `engine/opponents.py`) |
+| Racer | currentVertex, fuel, nitroCharges | `current_vertex`, `fuel`, `nitro_charges` | |
+| Racer | lap, nextCheckpoint | `laps_done`, `checkpoints_done` | The next checkpoint follows from `checkpoints_done` (`engine/progress.next_target`) |
+| Racer | totalTime | `total_time` | |
+| RaceResult | raceId, racerId | `circuit`, `racer_id` | The circuit name identifies the race; a championship plays each circuit once |
+| RaceResult | finishPosition, finishTime, fastestLap | `position`, `finish_time`, `fastest_lap` | `finish_time` is empty for a car that did not finish |
+| RaceResult | bonusPoints, pointsAwarded | `points` | The fastest-lap bonus is added into `points`; there is no separate bonus field |
+| ChampionshipEntry | racerId, totalPoints, wins | `racer_id`, `points`, `wins` | |
+| ChampionshipEntry | sumOfFinishPositions, bestFastestLap | `position_sum`, `fastest_lap` | Extra: `name`, `races` |
+| Event | eventId, type, triggerTime, priority | `event_id`, `kind`, `trigger_time`, `priority` | |
+| Event | insertionSequence, targetEdgeOrVertex | `insertion_sequence`, `target` | `kind` says whether `target` is an edge or a vertex |
+| Event | duration, cancelled | `duration`, `is_cancelled` | Extra: `value`, `is_expiry` |
+
+RaceResult also stores `laps_done`, `checkpoints_done` and `is_dnf`, which rank the cars that did not finish (section 4.4).
+
+**Why adjacency lists.** Our circuits are sparse: no junction has more than 6 roads (4 on the generated circuit), so E is O(V). Adjacency lists use O(V + E) memory, and visiting a vertex's roads costs its degree. That is what makes BFS and DFS O(V + E) and Dijkstra O((V + E) log V). An adjacency matrix would need O(V²) memory, and scanning one row costs O(V). On a 10,000-vertex test graph that is 10⁸ cells to describe about 20,000 roads.
 
 **Dynamic changes.** The graph is built once when a track loads and never rebuilt during a race. Events only flip `status` or `active`, or push effects onto an edge. `graph.effective(edge)` returns the edge's state after effects (blocked, difficulty, speed cap, oil). The engine installs the effect resolver there.
 

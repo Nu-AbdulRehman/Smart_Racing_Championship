@@ -50,7 +50,9 @@ answer: least dp[m][f]; ties keep the most fuel left. Follow the stored choices 
 
 **Correctness.** The only thing the future depends on is where the car is and how much fuel it holds, so (j, f) is a complete state and any optimal plan is an optimal plan to some (j, f) followed by an optimal plan from it (optimal substructure). The lower purchase bound d[j] − f makes every transition leave the car able to drive the leg, so the tank never goes below 0. If no cell in the last row is finite, the plan is reported infeasible with the first stop no plan reaches.
 
-**Complexity.** O(m · C · P) time and O(m · C) space.
+**Complexity.** There are (m + 1)(C + 1) states. In the straightforward version, a state can try up to C + 1 purchase amounts, which gives the spec's bound of O(m · C²) time. Our rules cap one purchase at P = 40 units (`max_purchase`), so a state tries at most P + 1 amounts, and the time is O(m · C · P). With C = 100 and P = 40 that is about 2.5 times less work than the C² bound. Space is O(m · C) for the table and the stored choices.
+
+**Unreachable states.** Most cells are never reached. The car starts with one exact fuel level, and each leg only moves it down by d[j] or up by a purchase. A cell still at ∞ is unreachable, and the loop skips it without trying any purchase. So the real work is the number of reachable cells times the purchase choices, often well under the bound.
 
 **The fuel unit.** Fuel is counted in whole units, rounded up per edge (section 4.4), so C = 100 gives 101 states per stop. Counting in tenths would make C = 1,000 and P = 400: ten times the states and ten times the purchase choices per state, about 100× the work. Experiment 3 measures 39× to 94× (some states are unreachable): a 40-stop plan takes 6 ms in whole units and 0.48 s in tenths. Whole units keep the planner fast enough to run mid-race. Rounding each edge up costs at most one unit per edge, and always in the safe direction.
 
@@ -64,6 +66,20 @@ answer: least dp[m][f]; ties keep the most fuel left. Follow the stored choices 
 
 The rows are filled top to bottom. The trace-back walks up from T[n][B]: if T[i][w] ≠ T[i−1][w], item i was taken and w drops by cᵢ.
 
+```
+dp_knapsack(items, B):
+    T[0][w] = 0 for every w in 0 … B
+    for i in 1 … n:
+        for w in 0 … B:
+            T[i][w] = T[i−1][w]                                   # skip item i
+            if cᵢ <= w and T[i−1][w − cᵢ] + bᵢ > T[i][w]:
+                T[i][w] = T[i−1][w − cᵢ] + bᵢ                     # take item i
+    chosen = []; w = B
+    for i in n … 1:                                               # reconstruction
+        if T[i][w] != T[i−1][w]: chosen.add(item i); w = w − cᵢ
+    return T[n][B], chosen in input order
+```
+
 **Correctness.** By induction on i: an optimal subset of the first i items either leaves item i out, scoring T[i−1][w], or takes it and fills the rest of the budget optimally, scoring T[i−1][w − cᵢ] + bᵢ. The maximum of the two is therefore optimal. Tests check the DP against brute force over all 2ⁿ subsets for n ≤ 15, and Experiment 3 for n = 20.
 
 **Complexity.** O(n · B) time and space. This is **pseudo-polynomial**: B is a number in the input, written in log B digits, so the running time is exponential in the input's length. Experiment 3 shows each 10× in B costing about 10× time at fixed n.
@@ -73,6 +89,20 @@ The rows are filled top to bottom. The trace-back walks up from T[n][B]: if T[i]
 ### 5.12 Greedy pick (`knapsack.greedy_knapsack`)
 
 Greedy pushes every item with positive benefit into a MinHeap ordered by benefit/cost, best first. Free items come first, and ties go to the lower id. It then takes each item that still fits. The ratios are compared as exact fractions, so float rounding never reorders them. Time O(n log n).
+
+```
+greedy_knapsack(items, B):
+    heap = MinHeap ordered by key(item)
+    for item in items:
+        if item.benefit > 0: heap.push(item)          # zero-benefit items are dropped
+    left = B; taken = {}
+    while heap not empty:
+        item = heap.pop()
+        if item.cost <= left: taken.add(item); left = left − item.cost
+    return total benefit of taken, taken in input order
+key(item) = (0, 0, id) if cost = 0                    # free items first
+            (1, −benefit/cost, id) otherwise          # best ratio, then lower id
+```
 
 **It is not optimal.** Two team counterexamples:
 
