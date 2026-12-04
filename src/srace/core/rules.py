@@ -54,10 +54,11 @@ class PointsRules:
 @dataclass(slots=True, frozen=True)
 class EventRule:
     """Priority breaks ties between events at the same time (lower runs first).
-    A duration of None means the effect lasts until a matching reverse event."""
+    A duration of None lasts until a reverse event; default_value fills a script gap."""
 
     priority: int
     duration: float | None
+    default_value: float | None = None
 
 
 @dataclass(slots=True, frozen=True)
