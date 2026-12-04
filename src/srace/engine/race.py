@@ -152,7 +152,7 @@ class RaceEngine:
             self.retire(slot, "no route")
             return False
 
-        if not self.had_events:
+        if not self.had_events and not slot.driver.wants_retry():
             return False
 
         self.try_depart(slot)
@@ -213,6 +213,17 @@ class RaceEngine:
         racer.edge_id = edge_id
         racer.edge_progress = 0.0
         self.resume(slot)
+
+    def slot_of(self, racer_id: int) -> RacerSlot:
+        for slot in self.slots:
+            if slot.racer.racer_id == racer_id:
+                return slot
+
+        raise KeyError(f"no racer {racer_id}")
+
+    def request_nitro(self, racer_id: int) -> bool:
+        """Nitro now, for a player; False with no charge, nitro already on, or too little fuel."""
+        return self.pit.request_nitro(self.slot_of(racer_id), self.time)
 
     def wait(self, slot: RacerSlot, reason: str) -> None:
         racer = slot.racer
