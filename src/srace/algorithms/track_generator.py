@@ -18,7 +18,7 @@ from srace.algorithms.track_layout import (
 )
 from srace.algorithms.track_validator import ValidationReport, ValidatorLimits, validate_track
 from srace.algorithms.traversal import bridges
-from srace.core.cost import CostTerms, reference_values
+from srace.core.cost import CostTerms, PresetBook, reference_values
 from srace.core.graph import Edge, Graph, Vertex, VertexType
 from srace.core.instrumentation import Counters, Tracer
 from srace.core.rules import FuelRules
@@ -29,7 +29,8 @@ DEFAULT_GENERATOR_PATH = Path(__file__).resolve().parents[3] / "config" / "gener
 
 @dataclass(slots=True)
 class GeneratorInputs:
-    """Everything a generation run reads: generator.json, validator limits, rules, laps."""
+    """Everything a generation run reads: generator.json, validator limits, rules, laps.
+    With presets set, the validator also checks fuel along every preset's race route."""
 
     settings: dict
     limits: ValidatorLimits
@@ -37,6 +38,7 @@ class GeneratorInputs:
     cost_terms: CostTerms
     laps: int
     name: str = "Generated"
+    presets: PresetBook | None = None
 
 
 @dataclass(slots=True)
@@ -94,7 +96,7 @@ def check_candidate(track: Track | None, inputs: GeneratorInputs) -> ValidationR
         report.fail("backtracking found no placement within its step budget")
         return report
 
-    return validate_track(track, inputs.limits, inputs.fuel)
+    return validate_track(track, inputs.limits, inputs.fuel, presets=inputs.presets)
 
 
 def build_candidate(
