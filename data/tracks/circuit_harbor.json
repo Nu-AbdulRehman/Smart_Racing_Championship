@@ -1,0 +1,793 @@
+{
+  "name": "Harbor Loop",
+  "seed": 0,
+  "laps": 3,
+  "start_vertex": 0,
+  "lap_boundary_vertex": 0,
+  "checkpoint_sequence": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    8,
+    9,
+    11,
+    12,
+    14,
+    16,
+    18
+  ],
+  "reference": {
+    "distance": 282.3,
+    "time": 14.12,
+    "fuel": 4.0
+  },
+  "vertices": [
+    {
+      "id": 0,
+      "x": 800.0,
+      "y": 840.0,
+      "type": "start",
+      "checkpoint_order": null,
+      "active": true
+    },
+    {
+      "id": 1,
+      "x": 608.4,
+      "y": 823.4,
+      "type": "checkpoint",
+      "checkpoint_order": 1,
+      "active": true
+    },
+    {
+      "id": 2,
+      "x": 435.6,
+      "y": 775.1,
+      "type": "checkpoint",
+      "checkpoint_order": 2,
+      "active": true
+    },
+    {
+      "id": 3,
+      "x": 298.4,
+      "y": 699.8,
+      "type": "checkpoint",
+      "checkpoint_order": 3,
+      "active": true
+    },
+    {
+      "id": 4,
+      "x": 80.6,
+      "y": 628.2,
+      "type": "intersection",
+      "checkpoint_order": null,
+      "active": true
+    },
+    {
+      "id": 5,
+      "x": 180.0,
+      "y": 500.0,
+      "type": "checkpoint",
+      "checkpoint_order": 4,
+      "active": true
+    },
+    {
+      "id": 6,
+      "x": 210.3,
+      "y": 394.9,
+      "type": "checkpoint",
+      "checkpoint_order": 5,
+      "active": true
+    },
+    {
+      "id": 7,
+      "x": 298.4,
+      "y": 300.2,
+      "type": "fuel_station",
+      "checkpoint_order": null,
+      "active": true
+    },
+    {
+      "id": 8,
+      "x": 435.6,
+      "y": 224.9,
+      "type": "checkpoint",
+      "checkpoint_order": 6,
+      "active": true
+    },
+    {
+      "id": 9,
+      "x": 608.4,
+      "y": 176.6,
+      "type": "checkpoint",
+      "checkpoint_order": 7,
+      "active": true
+    },
+    {
+      "id": 10,
+      "x": 800.0,
+      "y": 160.0,
+      "type": "nitro_pickup",
+      "checkpoint_order": null,
+      "active": true
+    },
+    {
+      "id": 11,
+      "x": 991.6,
+      "y": 176.6,
+      "type": "checkpoint",
+      "checkpoint_order": 8,
+      "active": true
+    },
+    {
+      "id": 12,
+      "x": 1164.4,
+      "y": 224.9,
+      "type": "checkpoint",
+      "checkpoint_order": 9,
+      "active": true
+    },
+    {
+      "id": 13,
+      "x": 1411.9,
+      "y": 256.2,
+      "type": "intersection",
+      "checkpoint_order": null,
+      "active": true
+    },
+    {
+      "id": 14,
+      "x": 1389.7,
+      "y": 394.9,
+      "type": "checkpoint",
+      "checkpoint_order": 10,
+      "active": true
+    },
+    {
+      "id": 15,
+      "x": 1420.0,
+      "y": 500.0,
+      "type": "intersection",
+      "checkpoint_order": null,
+      "active": true
+    },
+    {
+      "id": 16,
+      "x": 1389.7,
+      "y": 605.1,
+      "type": "checkpoint",
+      "checkpoint_order": 11,
+      "active": true
+    },
+    {
+      "id": 17,
+      "x": 1301.6,
+      "y": 699.8,
+      "type": "fuel_station",
+      "checkpoint_order": null,
+      "active": true
+    },
+    {
+      "id": 18,
+      "x": 1164.4,
+      "y": 775.1,
+      "type": "checkpoint",
+      "checkpoint_order": 12,
+      "active": true
+    },
+    {
+      "id": 19,
+      "x": 991.6,
+      "y": 823.4,
+      "type": "intersection",
+      "checkpoint_order": null,
+      "active": true
+    },
+    {
+      "id": 20,
+      "x": 1180.0,
+      "y": 500.0,
+      "type": "dead_end",
+      "checkpoint_order": null,
+      "active": true
+    }
+  ],
+  "edges": [
+    {
+      "id": 0,
+      "u": 0,
+      "v": 1,
+      "distance": 202.0,
+      "base_time": 6.31,
+      "fuel_cost": 3,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 1,
+      "u": 1,
+      "v": 2,
+      "distance": 188.4,
+      "base_time": 5.89,
+      "fuel_cost": 3,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 2,
+      "u": 2,
+      "v": 3,
+      "distance": 164.4,
+      "base_time": 5.14,
+      "fuel_cost": 2,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 3,
+      "u": 3,
+      "v": 4,
+      "distance": 240.8,
+      "base_time": 7.53,
+      "fuel_cost": 4,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 4,
+      "u": 4,
+      "v": 5,
+      "distance": 170.4,
+      "base_time": 5.33,
+      "fuel_cost": 3,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 5,
+      "u": 5,
+      "v": 6,
+      "distance": 114.9,
+      "base_time": 4.1,
+      "fuel_cost": 2,
+      "difficulty": 2,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 6,
+      "u": 6,
+      "v": 7,
+      "distance": 135.9,
+      "base_time": 4.25,
+      "fuel_cost": 2,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 7,
+      "u": 7,
+      "v": 8,
+      "distance": 164.4,
+      "base_time": 5.14,
+      "fuel_cost": 2,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 8,
+      "u": 8,
+      "v": 9,
+      "distance": 188.4,
+      "base_time": 5.89,
+      "fuel_cost": 3,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.3
+    },
+    {
+      "id": 9,
+      "u": 9,
+      "v": 10,
+      "distance": 202.0,
+      "base_time": 7.21,
+      "fuel_cost": 3,
+      "difficulty": 2,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 10,
+      "u": 10,
+      "v": 11,
+      "distance": 202.0,
+      "base_time": 6.31,
+      "fuel_cost": 3,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 11,
+      "u": 11,
+      "v": 12,
+      "distance": 188.4,
+      "base_time": 5.89,
+      "fuel_cost": 3,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 12,
+      "u": 12,
+      "v": 13,
+      "distance": 262.0,
+      "base_time": 8.19,
+      "fuel_cost": 4,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 13,
+      "u": 13,
+      "v": 14,
+      "distance": 147.5,
+      "base_time": 4.61,
+      "fuel_cost": 2,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 14,
+      "u": 14,
+      "v": 15,
+      "distance": 114.9,
+      "base_time": 3.59,
+      "fuel_cost": 2,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 15,
+      "u": 15,
+      "v": 16,
+      "distance": 114.9,
+      "base_time": 3.59,
+      "fuel_cost": 2,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 16,
+      "u": 16,
+      "v": 17,
+      "distance": 135.9,
+      "base_time": 4.85,
+      "fuel_cost": 2,
+      "difficulty": 2,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 17,
+      "u": 17,
+      "v": 18,
+      "distance": 164.4,
+      "base_time": 5.14,
+      "fuel_cost": 2,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 18,
+      "u": 18,
+      "v": 19,
+      "distance": 188.4,
+      "base_time": 5.89,
+      "fuel_cost": 3,
+      "difficulty": 1,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 19,
+      "u": 19,
+      "v": 0,
+      "distance": 202.0,
+      "base_time": 7.21,
+      "fuel_cost": 3,
+      "difficulty": 2,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 20,
+      "u": 3,
+      "v": 5,
+      "distance": 232.3,
+      "base_time": 11.62,
+      "fuel_cost": 3,
+      "difficulty": 4,
+      "status": "open",
+      "is_shortcut": true,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 21,
+      "u": 12,
+      "v": 14,
+      "distance": 282.3,
+      "base_time": 14.12,
+      "fuel_cost": 4,
+      "difficulty": 4,
+      "status": "open",
+      "is_shortcut": true,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 22,
+      "u": 7,
+      "v": 17,
+      "distance": 1241.9,
+      "base_time": 51.75,
+      "fuel_cost": 19,
+      "difficulty": 3,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    },
+    {
+      "id": 23,
+      "u": 15,
+      "v": 20,
+      "distance": 252.0,
+      "base_time": 9.0,
+      "fuel_cost": 4,
+      "difficulty": 2,
+      "status": "open",
+      "is_shortcut": false,
+      "directed": false,
+      "polyline": [],
+      "obstacle_penalty": 0.0
+    }
+  ],
+  "opponent_routes": {
+    "main": [
+      0,
+      1,
+      2,
+      20,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      21,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "detours": {
+      "0": [
+        19,
+        18,
+        17,
+        22,
+        6,
+        5,
+        20,
+        2,
+        1
+      ],
+      "1": [
+        0,
+        19,
+        18,
+        17,
+        22,
+        6,
+        5,
+        20,
+        2
+      ],
+      "2": [
+        1,
+        0,
+        19,
+        18,
+        17,
+        22,
+        6,
+        5,
+        20
+      ],
+      "20": [
+        3,
+        4
+      ],
+      "5": [
+        20,
+        2,
+        1,
+        0,
+        19,
+        18,
+        17,
+        22,
+        6
+      ],
+      "6": [
+        5,
+        20,
+        2,
+        1,
+        0,
+        19,
+        18,
+        17,
+        22
+      ],
+      "7": [
+        22,
+        16,
+        15,
+        14,
+        21,
+        11,
+        10,
+        9,
+        8
+      ],
+      "8": [
+        7,
+        22,
+        16,
+        15,
+        14,
+        21,
+        11,
+        10,
+        9
+      ],
+      "9": [
+        8,
+        7,
+        22,
+        16,
+        15,
+        14,
+        21,
+        11,
+        10
+      ],
+      "10": [
+        9,
+        8,
+        7,
+        22,
+        16,
+        15,
+        14,
+        21,
+        11
+      ],
+      "11": [
+        10,
+        9,
+        8,
+        7,
+        22,
+        16,
+        15,
+        14,
+        21
+      ],
+      "21": [
+        12,
+        13
+      ],
+      "14": [
+        21,
+        11,
+        10,
+        9,
+        8,
+        7,
+        22,
+        16,
+        15
+      ],
+      "15": [
+        14,
+        21,
+        11,
+        10,
+        9,
+        8,
+        7,
+        22,
+        16
+      ],
+      "16": [
+        15,
+        14,
+        21,
+        11,
+        10,
+        9,
+        8,
+        7,
+        22
+      ],
+      "17": [
+        22,
+        6,
+        5,
+        20,
+        2,
+        1,
+        0,
+        19,
+        18
+      ],
+      "18": [
+        17,
+        22,
+        6,
+        5,
+        20,
+        2,
+        1,
+        0,
+        19
+      ],
+      "19": [
+        18,
+        17,
+        22,
+        6,
+        5,
+        20,
+        2,
+        1,
+        0
+      ]
+    }
+  },
+  "event_script": [
+    {
+      "time": 25.0,
+      "kind": "nitro_booster",
+      "target": 10,
+      "action": "spawn"
+    },
+    {
+      "time": 35.0,
+      "kind": "road_blockage",
+      "target": 6,
+      "action": "start"
+    },
+    {
+      "time": 80.0,
+      "kind": "road_blockage",
+      "target": 6,
+      "action": "end"
+    },
+    {
+      "time": 50.0,
+      "kind": "shortcut_toggle",
+      "target": 21,
+      "action": "close"
+    },
+    {
+      "time": 110.0,
+      "kind": "shortcut_toggle",
+      "target": 21,
+      "action": "open"
+    },
+    {
+      "time": 60.0,
+      "kind": "oil_spill",
+      "target": 9,
+      "action": "start"
+    },
+    {
+      "time": 70.0,
+      "kind": "speed_restriction",
+      "target": 16,
+      "action": "start",
+      "value": 12.0
+    },
+    {
+      "time": 90.0,
+      "kind": "station_availability",
+      "target": 7,
+      "action": "off"
+    }
+  ]
+}
