@@ -122,12 +122,12 @@ def main() -> None:
 
     rules = load_rules()
     roads_config = load_generator_settings()["roads"]
-    terms = load_presets().terms
+    presets = load_presets()
     limits = load_limits()
 
     for file_name, spec in CIRCUITS.items():
-        track = build_track(spec, rules.race.laps, roads_config, terms)
-        report = validate_track(track, limits, rules.fuel)
+        track = build_track(spec, rules.race.laps, roads_config, presets.terms)
+        report = validate_track(track, limits, rules.fuel, presets=presets)
         print(f"{file_name}: {'valid' if report.ok else 'INVALID ' + '; '.join(report.reasons)}")
 
         if report.ok and not args.check_only:

@@ -2,8 +2,9 @@ from pathlib import Path
 
 from srace.algorithms.track_generator import generate_track
 from srace.algorithms.track_validator import fuel_units, lap_legs, validate_track
-from srace.core.graph import EdgeStatus
-from srace.core.track_io import load_track
+from srace.core.cost import load_presets
+from srace.core.graph import Edge, EdgeStatus, Graph, Vertex, VertexType
+from srace.core.track_io import Track, load_track
 from tests.algorithms.generator_inputs import LIMITS, RULES, generator_inputs
 
 TINY_TRACK = Path(__file__).resolve().parents[1] / "data" / "tiny_track.json"
@@ -62,3 +63,34 @@ def test_fuel_units_round_up_with_difficulty():
 
     assert fuel_units(track.graph.edges[0], RULES.fuel) == 3
     assert fuel_units(track.graph.edges[2], RULES.fuel) == 4
+
+
+def detour_or_dry_road_track() -> Track:
+    """S-F-C passes fuel station F; the direct S-C road is quicker but has no station.
+    Two trips on the direct road burn 120 fuel, more than one full tank."""
+    graph = Graph()
+    graph.add_vertex(Vertex(0, 0.0, 0.0, VertexType.START))
+    graph.add_vertex(Vertex(1, 100.0, 50.0, VertexType.FUEL_STATION))
+    graph.add_vertex(Vertex(2, 200.0, 0.0, VertexType.CHECKPOINT, checkpoint_order=0))
+
+    graph.add_edge(Edge(0, 0, 1, 120.0, 20.0, 30))
+    graph.add_edge(Edge(1, 1, 2, 120.0, 20.0, 30))
+    graph.add_edge(Edge(2, 0, 2, 250.0, 5.0, 60))
+
+    return Track("Dry road", 0, graph, 1, 0, 0, [2])
+
+
+def test_preset_route_that_runs_dry_is_rejected():
+    track = detour_or_dry_road_track()
+
+    report = validate_track(track, LIMITS, RULES.fuel, presets=load_presets())
+
+    assert any(
+        reason.startswith("no feasible refuel plan on the speed route") for reason in report.reasons
+    )
+
+
+def test_without_presets_only_the_shortest_distance_route_is_checked():
+    report = validate_track(detour_or_dry_road_track(), LIMITS, RULES.fuel)
+
+    assert not any("refuel" in reason for reason in report.reasons)

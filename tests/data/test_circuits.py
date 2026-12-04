@@ -16,7 +16,7 @@ BOOK = load_presets()
 
 @pytest.mark.parametrize("file_name", HAND_MADE + ["circuit_generated.json"])
 def test_circuit_passes_the_validator(file_name):
-    report = validate_track(load_track(TRACKS / file_name), LIMITS, RULES.fuel)
+    report = validate_track(load_track(TRACKS / file_name), LIMITS, RULES.fuel, presets=BOOK)
 
     assert report.ok, report.reasons
 
