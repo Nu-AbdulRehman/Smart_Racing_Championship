@@ -39,7 +39,7 @@ So when one of two overlapping effects ends, the other stays in force. Shortcut 
 **Recovery policy.** It is the same for every racer, player or opponent:
 
 1. **No open way on.** The car waits (`RACER_WAITING`). It tries again whenever an event fires and, for the player, whenever they give a new order. After 60 s of waiting it retires (DNF, "no route").
-2. **Not enough fuel for the next edge.** At an open station the car refuels. At a closed station it waits for the station to reopen, under the same 60 s limit. Anywhere else it runs out (`OUT_OF_FUEL`) and retires.
+2. **Not enough fuel for the next edge.** A car short only for the nitro rate drops nitro and drives on. At an open station the car refuels. At a closed station it waits for the station to reopen, under the same 60 s limit. If another open station is in reach on the fuel left, the car waits, so a player can turn towards it; still short after 60 s, it runs out (`OUT_OF_FUEL`) and retires. Anywhere else it runs out at once.
 3. **A road on the planned route changes.** The car re-plans once in that tick, after all of the tick's events (section 6). The two stored-route opponents instead take their stored detour, or wait.
 
 **Pickup planner.** The knapsack pickup plan (section 6) may spend at most 30 s on detours, counted in tenths of a second.

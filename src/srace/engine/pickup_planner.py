@@ -1,6 +1,7 @@
 """Pickup planner: which optional pickups are worth a detour, by 0/1 knapsack DP and by greedy.
 Each item is an out-and-back detour from the player's route this lap; cost and benefit are time."""
 
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
 from srace.algorithms.knapsack import KnapsackItem, dp_knapsack, greedy_knapsack
@@ -13,6 +14,9 @@ from srace.engine.autopilot import route_time
 from srace.engine.driver import RaceView
 from srace.engine.progress import index_in_lap
 from srace.engine.resources import fill_amount, is_open_station, recommend_refuel, route_fuel
+
+RoutePoint = tuple[int, int]
+Distances = dict[int, float]
 
 
 @dataclass(slots=True, frozen=True)
@@ -43,14 +47,14 @@ class PickupPlan:
     reason: str = ""
 
 
-def time_cost(graph: Graph, model: CostModel):
+def time_cost(graph: Graph, model: CostModel) -> Callable[[Edge], float]:
     def edge_seconds(edge: Edge) -> float:
         return model.effective_time(edge, graph.effective(edge))
 
     return edge_seconds
 
 
-def lap_points(track: Track, racer: Racer, route_edges: list[int]) -> list[tuple[int, int]]:
+def lap_points(track: Track, racer: Racer, route_edges: list[int]) -> list[RoutePoint]:
     """(route index, vertex) for the rest of this lap; index i is reached after i route edges.
     A car part-way along a road starts at index 1, the end of that road."""
     graph = track.graph
@@ -71,7 +75,9 @@ def lap_points(track: Track, racer: Racer, route_edges: list[int]) -> list[tuple
     return points
 
 
-def candidate_vertices(graph: Graph, racer: Racer, max_charges: int, needs_fuel: bool) -> list:
+def candidate_vertices(
+    graph: Graph, racer: Racer, max_charges: int, needs_fuel: bool
+) -> list[tuple[int, str]]:
     """Active nitro pickups while a charge slot is free, and open stations while fuel is short."""
     found = []
 
@@ -87,7 +93,9 @@ def candidate_vertices(graph: Graph, racer: Racer, max_charges: int, needs_fuel:
     return found
 
 
-def cheapest_attach(points, from_route: dict, back: dict, vertex_id: int):
+def cheapest_attach(
+    points: list[RoutePoint], from_route: dict[int, Distances], back: Distances, vertex_id: int
+) -> tuple[int, float] | None:
     """The route point with the shortest round trip to vertex_id; ties go to the earlier point."""
     best = None
 
@@ -104,7 +112,9 @@ def cheapest_attach(points, from_route: dict, back: dict, vertex_id: int):
 
 
 class PickupPlanner:
-    def __init__(self, race: RaceView, racer: Racer, route_edges: list[int], model: CostModel):
+    def __init__(
+        self, race: RaceView, racer: Racer, route_edges: list[int], model: CostModel
+    ) -> None:
         self.race = race
         self.graph = race.graph
         self.rules = race.rules
@@ -137,7 +147,7 @@ class PickupPlanner:
             self.graph, self.racer, self.rules.nitro.max_charges, self.fuel_shortfall() > 0
         )
 
-        from_route = {}
+        from_route: dict[int, Distances] = {}
         for _index, route_vertex in points:
             from_route[route_vertex] = dijkstra(
                 self.graph, route_vertex, None, self.cost_fn
@@ -163,7 +173,13 @@ class PickupPlanner:
 
         return numbered
 
-    def option(self, vertex_id, kind, points, from_route) -> PickupOption | None:
+    def option(
+        self,
+        vertex_id: int,
+        kind: str,
+        points: list[RoutePoint],
+        from_route: dict[int, Distances],
+    ) -> PickupOption | None:
         back = dijkstra(self.graph, vertex_id, None, self.cost_fn).distances
         attach = cheapest_attach(points, from_route, back, vertex_id)
         benefit = self.units(self.benefit_seconds(kind))
@@ -189,8 +205,14 @@ class PickupPlanner:
         dp_value, dp_chosen, _table = dp_knapsack(items, budget)
         greedy_value, greedy_chosen = greedy_knapsack(items, budget)
 
-        plan = PickupPlan(options, budget, dp_value, sorted(dp_chosen), greedy_value,
-                          sorted(greedy_chosen))  # fmt: skip
+        plan = PickupPlan(
+            options=options,
+            budget=budget,
+            dp_value=dp_value,
+            dp_chosen=sorted(dp_chosen),
+            greedy_value=greedy_value,
+            greedy_chosen=sorted(greedy_chosen),
+        )
         self.attach_route(plan)
 
         return plan

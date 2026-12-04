@@ -4,7 +4,7 @@ dead ends, reachability and the planned fuel stops. State is shown by shape, not
 import pygame
 
 from srace.ui.camera import Camera
-from srace.ui.explorer.effects import route_part
+from srace.ui.explorer.effects import ExplorerEffects, route_part
 from srace.ui.explorer.state import ExplorerState
 from srace.ui.lab.graph_view import draw_edges
 from srace.ui.track_paint import edge_points
@@ -58,6 +58,20 @@ def draw_routes(
         width = marks["route_width"]
         draw_edges(surface, theme, renderer, camera, shown, "accent", width)
         renderer.draw_route(surface, camera, shown)
+
+
+def draw_old_route(
+    surface: pygame.Surface, renderer: TrackRenderer, camera: Camera, effects: ExplorerEffects
+) -> None:
+    """The route before a reroute, its dots fading out while the new one draws."""
+    fade = 1.0 - effects.redraw_fraction()
+    if fade <= 0.0 or not effects.old_route:
+        return
+
+    overlay = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
+    renderer.draw_route(overlay, camera, effects.old_route)
+    overlay.set_alpha(round(255 * fade))
+    surface.blit(overlay, (0, 0))
 
 
 def draw_cycle(
@@ -148,13 +162,14 @@ def draw_map(
     renderer: TrackRenderer,
     camera: Camera,
     state: ExplorerState,
-    route_fraction: float = 1.0,
+    effects: ExplorerEffects,
 ) -> None:
-    """Everything on the map, back to front. Reads the state; never changes it."""
-    renderer.draw(surface, camera)
+    """Everything on the map, back to front. Reads the state and effects; never changes them."""
+    renderer.draw(surface, camera, effects.vfx.hatch_fractions())
 
     draw_cycle(surface, renderer, camera, state)
-    draw_routes(surface, renderer, camera, state, route_fraction)
+    draw_old_route(surface, renderer, camera, effects)
+    draw_routes(surface, renderer, camera, state, effects.redraw_fraction())
     draw_vertices(surface, renderer, camera, state)
 
     draw_fuel_stops(surface, renderer, camera, state)

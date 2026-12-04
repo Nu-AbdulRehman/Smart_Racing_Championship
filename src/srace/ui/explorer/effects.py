@@ -33,6 +33,7 @@ class ExplorerEffects:
     def __init__(self, app: Any, graph: Graph, camera: Camera, seed: int) -> None:
         self.bus = EventBus()
         self.clock = 0.0
+        self.old_route: list[int] = []
 
         self.vfx = VFXDirector(
             self.bus, app.theme, camera, app.settings, random.Random(seed), edge_locator(graph)
@@ -47,6 +48,7 @@ class ExplorerEffects:
         if before == after:
             return False
 
+        self.old_route = before
         self.publish(GameEventType.REROUTE, {"label": label})
         return True
 

@@ -19,3 +19,17 @@ def test_zip_holds_committed_files_only(tmp_path):
     for name in names:
         assert "__pycache__" not in name
         assert ".venv/" not in name
+
+
+def test_zip_leaves_out_the_team_notes(tmp_path):
+    output = make_zip(tmp_path)
+
+    prefix = output.stem + "/"
+    root_markdown = []
+    for name in zipfile.ZipFile(output).namelist():
+        relative = name.removeprefix(prefix)
+        assert not relative.startswith("docs/plan/")
+        if relative.endswith(".md") and "/" not in relative:
+            root_markdown.append(relative)
+
+    assert root_markdown == ["README.md"]
