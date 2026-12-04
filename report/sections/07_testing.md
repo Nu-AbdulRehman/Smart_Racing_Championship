@@ -11,21 +11,21 @@ Correctness and timing are kept apart. `tests/` proves that each algorithm is ri
 
 ### 7.2 Coverage by area
 
-Test counts below are from `main` at the time of writing: 1,111 tests in total, all passing. Each `hypothesis` property test counts once, although it runs many generated cases; parametrized tests count once per case.
+Test counts below are from `main` at the time of writing: 1,119 tests in total, all passing. Each `hypothesis` property test counts once, although it runs many generated cases; parametrized tests count once per case.
 
 | Area | Files | Tests | Cases covered |
 | --- | --- | --- | --- |
-| Graph and track | `test_graph.py`, `test_track_io.py`, `test_models.py`, `test_circuits.py` | 41 | Directed and undirected roads, blocked edges, malformed track files, every circuit meets the spec minimums, every car finishes 3 laps inside the time cap |
+| Graph and track | `test_graph.py`, `test_track_io.py`, `test_models.py`, `test_circuits.py` | 42 | Directed and undirected roads, blocked edges, malformed track files, every circuit meets the spec minimums, every car finishes 3 laps inside the time cap |
 | Traversal | `test_traversal.py` | 22 | Single vertex, disconnected, cyclic, dead ends, BFS minimum edge count (S–T vs S–A–B–T), unreachable target |
-| Shortest paths and routing | `test_shortest_path.py`, `test_routing.py`, `test_cost.py` | 524 | Source = target, unreachable, blocked edge, equal-cost paths, zero weights, A* equals Dijkstra and Bellman-Ford, checkpoint order |
-| Resources | `test_knapsack.py`, `test_refuel.py` | 26 | Zero-cost items, capacity limit, full tank, no station, infeasible plan; DP equals brute force |
-| Generation | `test_mst.py`, `test_backtracking.py`, `test_track_generator.py`, `test_track_validator.py` | 27 | MST weight equals a brute-force check, pruning rules, valid seeds, rejected bad candidates |
-| Heap and events | `test_heap.py`, `test_scheduler.py`, `test_bus.py`, `test_effects.py` | 50 | Ties by sequence number, lazy cancellation, heap order equals `heapq`, overlapping effects |
+| Shortest paths and routing | `test_shortest_path.py`, `test_routing.py`, `test_cost.py` | 525 | Source = target, unreachable, blocked edge, equal-cost paths, zero weights, A* equals Dijkstra and Bellman-Ford, checkpoint order |
+| Resources | `test_knapsack.py`, `test_refuel.py` | 27 | Zero-cost items, capacity limit, full tank, no station, infeasible plan; DP equals brute force |
+| Generation | `test_mst.py`, `test_backtracking.py`, `test_track_generator.py`, `test_track_validator.py` | 28 | MST weight equals a brute-force check, pruning rules, valid seeds, rejected bad candidates |
+| Heap and events | `test_heap.py`, `test_scheduler.py`, `test_bus.py`, `test_effects.py` | 52 | Ties by sequence number, lazy cancellation, heap order equals `heapq`, overlapping effects |
 | Race engine | `test_rules.py` and the rest of `tests/engine/` (race, opponents, player, pickups, pickup planner, resources, championship, motion, progress, race log) | 77 | Checkpoint order, refuelling, waiting and DNF, opponent policies, deterministic race log, championship points |
 | Sorting and ranking | `test_sorting.py`, `test_topk.py`, `test_comparator.py` | 23 | Empty, single, random, sorted, reverse, duplicate-heavy; all sorts agree; top-k equals a full-sort prefix; racer id breaks the last tie |
 | Instrumentation and layers | `test_instrumentation.py`, `test_import_layers.py` | 11 | Counters and traces match; no-op hooks cost under 5%; layer and library rules |
-| Experiments and tools | `tests/experiments/`, `test_make_zip.py`, `test_build_report.py`, `test_main.py` | 35 | Warm-up and run counts, CSV fields, seeded inputs repeat exactly, each experiment runs at small sizes, ZIP holds committed files only and leaves out team notes, report covers every section, headless result labels |
-| Screens | `tests/ui/` (outside `lab/` and `explorer/`) | 66 | Scene stack, camera, themes, widgets, menus, settings saved and loaded, racing HUD, dashboard, sounds per action |
+| Experiments and tools | `tests/experiments/`, `test_make_zip.py`, `test_build_report.py`, `test_main.py` | 38 | Warm-up and run counts, CSV fields, seeded inputs repeat exactly, each experiment runs at small sizes, ZIP holds committed files only and leaves out team notes, report covers every section, headless result labels |
+| Screens | `tests/ui/` (outside `lab/` and `explorer/`) | 65 | Scene stack, camera, themes, widgets, menus, settings saved and loaded, racing HUD, dashboard, sounds per action |
 | Track Explorer | `tests/ui/explorer/` | 43 | Source and target picks, reachable set, route comparison, Custom preset, road closures |
 | Algorithm Lab | `tests/ui/lab/` | 102 | Every algorithm steps forward and back on every circuit; each replay ends at the function's real result |
 | Effects and sound | `tests/fx/`, `test_gen_sfx.py`, `test_vfx_debug.py` | 64 | Tweens, particle budget, event-to-effect mapping, reduced motion, cooldowns, ducking, generated files |

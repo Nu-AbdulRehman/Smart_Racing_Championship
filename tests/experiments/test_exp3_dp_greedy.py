@@ -30,10 +30,12 @@ def test_dp_matches_brute_force():
         assert row["matches"]
 
 
-def test_team_counterexamples_show_greedy_losing():
+def test_counterexamples_show_greedy_losing():
     rows = counterexample_rows()
 
-    assert len(rows) == 2
+    assert len(rows) == 3
+    assert rows[0]["case"] == "specification_example"
+    assert (rows[0]["greedy_benefit"], rows[0]["dp_benefit"]) == (30, 48)
     for row in rows:
         assert row["greedy_benefit"] < row["dp_benefit"]
 

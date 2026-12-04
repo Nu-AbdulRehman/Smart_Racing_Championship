@@ -7,7 +7,7 @@ from srace.core.effects import (
     resolve_vertex,
     status_of,
 )
-from srace.core.graph import EdgeStatus
+from srace.core.graph import RESTRICTED_SPEED_CAP, EdgeStatus
 from tests.engine.scheduler_helpers import small_graph
 
 EDGE = ("edge", 2)
@@ -120,6 +120,18 @@ def test_remove_by_source_only_touches_that_source():
 
     assert [effect.effect_id for effect in removed] == [1, 3]
     assert len(store.active(EDGE)) == 1
+
+
+def test_road_loaded_as_restricted_keeps_its_cap_after_effects_end():
+    graph = small_graph()
+    graph.edges[2].status = EdgeStatus.RESTRICTED
+    resolver = EffectResolver(graph)
+
+    resolver.add(EDGE, oil(1, 1.0))
+    resolver.remove(EDGE, 1)
+
+    assert resolver.effective(graph.edges[2]).speed_cap == RESTRICTED_SPEED_CAP
+    assert graph.edges[2].status == EdgeStatus.RESTRICTED
 
 
 def test_remove_missing_effect_returns_false():

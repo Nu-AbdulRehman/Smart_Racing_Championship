@@ -1,5 +1,5 @@
 """Experiment 4: the race event priority queue under growing load, cancellation and ties.
-Run: python -m experiments.exp4_event_pq [--quick]"""
+Insertion and extraction are timed separately. Run: python -m experiments.exp4_event_pq [--quick]"""
 
 import argparse
 import json
@@ -52,13 +52,57 @@ def run_heap(events: list[dict], counters=None) -> list[tuple]:
     return popped
 
 
+def run_push(events: list[dict], counters=None) -> MinHeap:
+    """Insertion phase: push every event into a fresh, empty heap."""
+    heap = MinHeap(key=event_key, counters=counters)
+
+    for event in events:
+        heap.push(event)
+
+    return heap
+
+
+def run_pop(heap: MinHeap, counters=None) -> int:
+    """Extraction phase: pop until empty; cancelled entries are thrown away on the way."""
+    if counters is not None:
+        heap.counters = counters
+        heap.is_instrumented = True
+
+    popped = 0
+    while not heap.is_empty():
+        heap.pop()
+        popped += 1
+
+    return popped
+
+
 def fixed_input(events: list[dict]):
-    """The heap run never changes its input, so every run can share one list."""
+    """The push run never changes its input, so every run can share one list."""
 
     def same_input() -> list[dict]:
         return events
 
     return same_input
+
+
+def filled_heap_input(events: list[dict]):
+    """A fresh heap per run with every event pushed and the flagged ones cancelled.
+    It is built before the timer starts, so only the pops are timed."""
+
+    def fresh_heap() -> MinHeap:
+        heap = MinHeap(key=event_key)
+
+        handles = []
+        for event in events:
+            handles.append(heap.push(event))
+
+        for event, handle in zip(events, handles, strict=True):
+            if event["cancelled"]:
+                heap.cancel(handle)
+
+        return heap
+
+    return fresh_heap
 
 
 def line_graph(road_count: int) -> Graph:
@@ -130,8 +174,11 @@ def timing_rows(heap_sizes: tuple, scheduler_sizes: tuple) -> list[dict]:
             events = race_events(n, fraction, is_tie_heavy, seed)
             kind = input_kind(fraction, is_tie_heavy)
 
-            case = Case("exp4", "min_heap", n, n, kind, seed)
-            rows.extend(measure(case, run_heap, fixed_input(events)))
+            case = Case("exp4", "heap_push", n, n, kind, seed)
+            rows.extend(measure(case, run_push, fixed_input(events)))
+
+            case = Case("exp4", "heap_pop", n, n, kind, seed)
+            rows.extend(measure(case, run_pop, filled_heap_input(events)))
 
             if n in scheduler_sizes:
                 case = Case("exp4", "event_scheduler", n, 2 * n, kind, seed)
@@ -163,7 +210,8 @@ def order_rows(heap_sizes: tuple) -> list[dict]:
 
 
 def operation_count(counts: dict) -> int:
-    """Heap pushes plus live pops; for the scheduler every event also pushes its expiry."""
+    """Pushes for the push phase, live pops for the pop phase, both for the scheduler,
+    where every event also pushes its expiry."""
     return counts.get("heap_push", 0) + counts.get("heap_pop", 0)
 
 
@@ -177,7 +225,8 @@ def summary_table(rows: list[dict]) -> list[dict]:
     for (algorithm, kind, n), group in groups.items():
         counts = json.loads(group[0]["counters"])
         operations = operation_count(counts)
-        median = summarize(group)["median"]
+        stats = summarize(group)
+        median = stats["median"]
 
         table.append(
             {
@@ -186,6 +235,8 @@ def summary_table(rows: list[dict]) -> list[dict]:
                 "n": n,
                 "operations": operations,
                 "median_ns": int(median),
+                "mean_ns": int(stats["mean"]),
+                "stdev_ns": int(stats["stdev"]),
                 "ns_per_op": round(median / operations, 1),
                 "compares_per_op": round(counts.get("compare", 0) / operations, 2),
                 "swaps_per_op": round(counts.get("swap", 0) / operations, 2),
@@ -204,7 +255,8 @@ def plot(table: list[dict], path) -> None:
 
     figure, (left, right) = pyplot.subplots(1, 2, figsize=(11, 4.2))
 
-    for algorithm, style in (("min_heap", "-o"), ("event_scheduler", "--s")):
+    styles = (("heap_push", "-o"), ("heap_pop", "-^"), ("event_scheduler", "--s"))
+    for algorithm, style in styles:
         for kind in ("cancel0_spread", "cancel50_spread", "cancel0_ties"):
             points = [
                 row for row in table if row["algorithm"] == algorithm and row["input"] == kind

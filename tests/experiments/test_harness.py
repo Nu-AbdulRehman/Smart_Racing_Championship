@@ -2,7 +2,15 @@ import csv
 import gc
 import json
 
-from experiments.harness import TIMED_RUNS, Case, measure, summarize, timed_runs, write_csv
+from experiments.harness import (
+    TIMED_RUNS,
+    Case,
+    measure,
+    read_rows,
+    summarize,
+    timed_runs,
+    write_csv,
+)
 
 
 def count_items(data: list, counters=None) -> int:
@@ -67,3 +75,8 @@ def test_write_csv_round_trip(tmp_path):
 
     assert len(read_back) == TIMED_RUNS
     assert read_back[0]["seed"] == "1"
+
+    typed = read_rows(path)
+    assert typed[0]["seed"] == 1
+    assert typed[0]["includes_init"] is False
+    assert summarize(typed)["mean"] == summarize(rows)["mean"]

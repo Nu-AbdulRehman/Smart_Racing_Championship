@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
@@ -53,10 +55,17 @@ def test_bad_script_entries_raise():
         event_from_script(entry(1.0, "oil_spill", 2, action="explode"), RULES)
 
     with pytest.raises(ValueError):
-        event_from_script(entry(1.0, "speed_restriction", 2), RULES)
-
-    with pytest.raises(ValueError):
         event_from_script(entry(1.0, "meteor", 2), RULES)
+
+
+def test_speed_restriction_without_value_uses_the_rules_default():
+    event = event_from_script(entry(1.0, "speed_restriction", 2), RULES)
+    assert event.value == RULES.event("speed_restriction").default_value
+
+    events = dict(RULES.events)
+    events["speed_restriction"] = replace(events["speed_restriction"], default_value=None)
+    with pytest.raises(ValueError):
+        event_from_script(entry(1.0, "speed_restriction", 2), replace(RULES, events=events))
 
 
 def test_nothing_due_before_trigger_time():

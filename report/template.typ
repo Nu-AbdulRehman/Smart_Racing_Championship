@@ -26,6 +26,10 @@
 // Long tables continue on the next page instead of running off the bottom.
 #show figure.where(kind: table): set block(breakable: true)
 
+// Charts: centred, never wider than the text.
+#set image(width: 100%, fit: "contain")
+#show image: it => block(width: 100%, align(center, it))
+
 #set heading(numbering: none)
 #show heading: set text(weight: "bold", fill: black)
 #show heading.where(level: 1): set text(size: 16pt)

@@ -16,7 +16,7 @@
   },
   "race": {
     "laps": 3,
-    "min_laps": 1,
+    "min_laps": 2,
     "max_laps": 3,
     "tick_rate": 60,
     "time_limit_factor": 2.0,
@@ -39,7 +39,7 @@
     "road_blockage": {"priority": 1, "duration": null},
     "shortcut_toggle": {"priority": 2, "duration": null},
     "oil_spill": {"priority": 3, "duration": 20.0, "default_value": 2.0},
-    "speed_restriction": {"priority": 4, "duration": 15.0},
+    "speed_restriction": {"priority": 4, "duration": 15.0, "default_value": 12.0},
     "station_availability": {"priority": 5, "duration": 30.0},
     "nitro_booster": {"priority": 6, "duration": 25.0}
   }

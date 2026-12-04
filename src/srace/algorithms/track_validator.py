@@ -40,6 +40,7 @@ class ValidatorLimits:
     min_laps: int
     alternative_search_paths: int
     alternative_search_length: int
+    alternative_search_steps: int
     max_race_seconds: float
 
 
@@ -178,11 +179,14 @@ def check_leg_reachability(graph: Graph, legs: list, report: ValidationReport) -
 def check_alternatives(
     graph: Graph, legs: list, limits: ValidatorLimits, report: ValidationReport
 ) -> None:
-    """Route choice exists if at least one leg can be driven more than one way."""
+    """Route choice exists if at least one leg can be driven more than one way.
+    Each leg's search stops after alternative_search_steps edges, so big graphs stay quick."""
     needed = limits.min_alternative_routes
+    max_len = limits.alternative_search_length
+    max_steps = limits.alternative_search_steps
 
     for here, target in legs:
-        paths = bounded_simple_paths(graph, here, target, needed, limits.alternative_search_length)
+        paths = bounded_simple_paths(graph, here, target, needed, max_len, max_steps=max_steps)
         if len(paths) >= needed:
             return
 

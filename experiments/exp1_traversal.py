@@ -103,7 +103,7 @@ def check_rows(sizes: tuple, degrees: tuple) -> list[dict]:
 
 
 def summary_table(rows: list[dict]) -> list[dict]:
-    """Median ns per (algorithm, input) with ns per (V+E) element."""
+    """Median, mean and stdev ns per (algorithm, input) with ns per (V+E) element."""
     groups: dict[tuple, list[dict]] = {}
     for row in rows:
         key = (row["algorithm"], row["input_kind"], row["n"], row["m_or_k"])
@@ -111,7 +111,8 @@ def summary_table(rows: list[dict]) -> list[dict]:
 
     table = []
     for (algorithm, kind, n, m), group in groups.items():
-        median = summarize(group)["median"]
+        stats = summarize(group)
+        median = stats["median"]
         counts = json.loads(group[0]["counters"])
         table.append(
             {
@@ -120,6 +121,8 @@ def summary_table(rows: list[dict]) -> list[dict]:
                 "V": n,
                 "E": m,
                 "median_ns": int(median),
+                "mean_ns": int(stats["mean"]),
+                "stdev_ns": int(stats["stdev"]),
                 "ns_per_element": round(median / (n + m), 1),
                 "visited": counts.get("visit", 0),
                 "edges_examined": counts.get("edges_examined", 0),

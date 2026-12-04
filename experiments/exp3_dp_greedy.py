@@ -32,8 +32,10 @@ MAX_BENEFIT = 100
 SEED_BASE = 3000
 CHARTS_DIR = RAW_RESULTS_DIR.parent / "charts"
 
-# Team-made cases where greedy by benefit-per-cost loses to the DP.
+# Cases where greedy by benefit-per-cost loses to the DP: the specification's example
+# (A costs 6 for 30, B and C cost 5 for 24; greedy 30, DP 48) and two team-made ones.
 COUNTEREXAMPLES = {
+    "specification_example": ([(6, 30), (5, 24), (5, 24)], 10),
     "best_ratio_wastes_budget": ([(6, 7), (5, 5), (5, 5)], 10),
     "small_item_blocks_large": ([(1, 2), (50, 60)], 50),
 }
@@ -212,7 +214,7 @@ def dp_states(algorithm: str, n: int, size: int) -> int:
 
 
 def summary_table(rows: list[dict]) -> list[dict]:
-    """Median ns per (algorithm, input, n, B or C) with the DP cells filled."""
+    """Median, mean and stdev ns per (algorithm, input, n, B or C), with the DP cells filled."""
     groups: dict[tuple, list[dict]] = {}
     for row in rows:
         key = (row["algorithm"], row["input_kind"], row["n"], row["m_or_k"])
@@ -221,13 +223,16 @@ def summary_table(rows: list[dict]) -> list[dict]:
     table = []
     for (algorithm, kind, n, size), group in groups.items():
         counts = json.loads(group[0]["counters"])
+        stats = summarize(group)
         table.append(
             {
                 "algorithm": algorithm,
                 "input": kind,
                 "n": n,
                 "budget_or_capacity": size,
-                "median_ns": int(summarize(group)["median"]),
+                "median_ns": int(stats["median"]),
+                "mean_ns": int(stats["mean"]),
+                "stdev_ns": int(stats["stdev"]),
                 "dp_cells": counts.get("dp_cell", 0),
                 "dp_states": dp_states(algorithm, n, size),
                 "compares": counts.get("compare", 0),
