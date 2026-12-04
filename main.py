@@ -72,8 +72,8 @@ def main() -> None:
     app = App(ui_config, settings)
     app.register("algorithm_lab", AlgorithmLabScene)
     app.register("championship", DashboardScene)
-    app.register("track_explorer", TrackExplorerScene)
     app.register("racing", RacingScene)
+    app.register("track_explorer", TrackExplorerScene)
     app.push(MainMenuScene(app))
 
     if arguments.track is not None:
