@@ -4,6 +4,7 @@
 import argparse
 from pathlib import Path
 
+from srace.core.models import RaceResult
 from srace.core.rules import load_rules
 from srace.core.track_io import load_track
 from srace.engine.headless import run_race
@@ -44,6 +45,17 @@ def parse_arguments() -> argparse.Namespace:
     return arguments
 
 
+def finish_label(result: RaceResult) -> str:
+    """A car still racing when the time limit ends the race has no finish time."""
+    if result.is_dnf:
+        return "DNF"
+
+    if result.finish_time is None:
+        return "time limit"
+
+    return f"{result.finish_time:.2f} s"
+
+
 def run_headless(arguments: argparse.Namespace) -> None:
     """Prints the result table and the race log hash, which is the same on every run."""
     track = load_track(track_path(arguments.track))
@@ -51,7 +63,7 @@ def run_headless(arguments: argparse.Namespace) -> None:
 
     print(f"{track.name}  seed {arguments.seed}  race time {engine.time:.2f} s")
     for result in engine.results:
-        finish = "DNF" if result.is_dnf else f"{result.finish_time:.2f} s"
+        finish = finish_label(result)
         print(f"P{result.position}  racer {result.racer_id}  laps {result.laps_done}  {finish}")
 
     print(f"log {len(engine.log)} lines  sha256 {engine.log.digest()}")

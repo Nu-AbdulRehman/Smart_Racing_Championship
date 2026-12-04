@@ -43,7 +43,8 @@ def build_edge(graph: Graph, edge_id: int, road: tuple, spec: dict, roads_config
 
     # Round up so a road is never shorter than its straight line.
     distance = math.ceil(straight * options.get("curve", 1.05) * 10) / 10
-    speed = options.get("speed", roads_config["speed_by_difficulty"][difficulty - 1])
+    base_speed = options.get("speed", roads_config["speed_by_difficulty"][difficulty - 1])
+    speed = base_speed * spec.get("speed_factor", 1.0)
     fuel_rate = roads_config["fuel_per_distance"] * spec.get("fuel_factor", 1.0)
 
     return Edge(
