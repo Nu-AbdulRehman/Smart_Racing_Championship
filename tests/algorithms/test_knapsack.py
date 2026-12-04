@@ -26,6 +26,17 @@ def chosen_cost(items: list[KnapsackItem], chosen: list[int]) -> int:
     return sum(by_id[item_id].cost for item_id in chosen)
 
 
+def test_specification_example_greedy_takes_a_and_dp_takes_b_and_c():
+    # A costs 6 for 30, B and C cost 5 for 24 each; the budget is 10.
+    items = make_items([(6, 30), (5, 24), (5, 24)])
+
+    greedy_value, greedy_chosen = greedy_knapsack(items, 10)
+    dp_value, dp_chosen, _ = dp_knapsack(items, 10)
+
+    assert (greedy_value, greedy_chosen) == (30, [0])
+    assert (dp_value, sorted(dp_chosen)) == (48, [1, 2])
+
+
 def test_no_items_gives_zero():
     value, chosen, table = dp_knapsack([], 10)
 

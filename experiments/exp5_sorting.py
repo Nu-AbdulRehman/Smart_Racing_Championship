@@ -100,13 +100,15 @@ def summary_table(rows: list[dict]) -> str:
         group_key = (row["algorithm"], row["n"], row["m_or_k"], row["input_kind"])
         groups.setdefault(group_key, []).append(row)
 
-    lines = ["| algorithm | n | k | input | median ms | stdev ms | counters |", "|---" * 7 + "|"]
+    header = "| algorithm | n | k | input | median ms | mean ms | stdev ms | counters |"
+    lines = [header, "|---" * 8 + "|"]
     for group_key, group in groups.items():
         stats = summarize(group)
         algorithm, n, k, kind = group_key
         median_ms = stats["median"] / 1e6
+        mean_ms = stats["mean"] / 1e6
         stdev_ms = stats["stdev"] / 1e6
-        cells = f"| {median_ms:.3f} | {stdev_ms:.3f} | {group[0]['counters']} |"
+        cells = f"| {median_ms:.3f} | {mean_ms:.3f} | {stdev_ms:.3f} | {group[0]['counters']} |"
         lines.append(f"| {algorithm} | {n} | {k} | {kind} " + cells)
 
     return "\n".join(lines)

@@ -17,6 +17,7 @@ from srace.core.instrumentation import Counters
 WARMUP_RUNS = 1
 TIMED_RUNS = 7
 RAW_RESULTS_DIR = Path(__file__).resolve().parent / "results" / "raw"
+WHOLE_NUMBER_COLUMNS = ("n", "m_or_k", "seed", "run_index", "ns")
 
 
 @dataclass(slots=True)
@@ -88,6 +89,20 @@ def measure(case: Case, function: Callable, make_input: Callable) -> list[dict]:
         row.update({"run_index": run_index, "ns": ns, "counters": counts})
         row.update(machine)
         rows.append(row)
+
+    return rows
+
+
+def read_rows(path: Path) -> list[dict]:
+    """Raw rows from a CSV written by measure, with the number columns turned back into ints."""
+    rows = []
+
+    with path.open(newline="", encoding="utf-8") as file:
+        for row in csv.DictReader(file):
+            for column in WHOLE_NUMBER_COLUMNS:
+                row[column] = int(row[column])
+            row["includes_init"] = row["includes_init"] == "True"
+            rows.append(row)
 
     return rows
 

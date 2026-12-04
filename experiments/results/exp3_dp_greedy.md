@@ -7,7 +7,7 @@
 **Input generation.**
 - Knapsack: `gen_inputs.knapsack_items(n, max_cost, 100, seed)` gives whole-number costs from 1 to `max(10, B / 5)` and benefits from 1 to 100, so roughly five to ten items fit whatever the budget. The seed for (n, B) is `3000 + 10n + B`.
 - Refuelling: a route of m legs, each needing 5 to 15 whole units (seed `3000 + m`). Every third stop sells fuel. "Whole" units use the game's tank C = 100 and purchase cap 40; "tenths" multiply every fuel amount, C and the cap by 10 (C = 1,000, cap 400).
-- Counterexamples: two hand-made item sets (below).
+- Counterexamples: the specification's example (items A, B and C, budget 10) and two hand-made item sets (below).
 
 **Sizes.** n = 5, 10, 20, 50, 100, 200 items at B = 50, 500, 5,000. Brute-force check at B = 50 for n = 5, 10, 15, 20. Refuelling with m = 5, 10, 20, 40 stops.
 
@@ -24,8 +24,9 @@
 | Greedy median | 4.7 ms | 4.1 ms | 4.9 ms |
 | Greedy / DP benefit | 1.000 | 0.993 | 0.993 |
 
-| Team counterexample | Items (cost, benefit) | B | Greedy | DP |
+| Counterexample | Items (cost, benefit) | B | Greedy | DP |
 | --- | --- | --- | --- | --- |
+| Specification example | A (6, 30), B (5, 24), C (5, 24) | 10 | 30 (A) | 48 (B + C) |
 | Best ratio wastes budget | (6, 7), (5, 5), (5, 5) | 10 | 7 (item 0) | 10 (items 1, 2) |
 | Small item blocks large | (1, 2), (50, 60) | 50 | 2 (item 0) | 60 (item 1) |
 

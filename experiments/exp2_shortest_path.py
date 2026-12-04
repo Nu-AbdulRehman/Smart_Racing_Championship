@@ -178,13 +178,16 @@ def summary_table(rows: list[dict]) -> list[dict]:
     table = []
     for (algorithm, kind, n, m), group in groups.items():
         counts = json.loads(group[0]["counters"])
+        stats = summarize(group)
         table.append(
             {
                 "algorithm": algorithm,
                 "input": kind,
                 "V": n,
                 "E": m,
-                "median_ns_per_query": int(summarize(group)["median"] / QUERY_COUNT),
+                "median_ns_per_query": int(stats["median"] / QUERY_COUNT),
+                "mean_ns_per_query": int(stats["mean"] / QUERY_COUNT),
+                "stdev_ns_per_query": int(stats["stdev"] / QUERY_COUNT),
                 "expanded": counts.get("visit", 0),
                 "relaxed": counts.get("relax", 0),
                 "heap_ops": counts.get("heap_push", 0) + counts.get("heap_pop", 0),
