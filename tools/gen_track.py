@@ -24,9 +24,10 @@ DEFAULT_REJECTED = ROOT / "data" / "tracks" / "rejected_candidate.json"
 def build_inputs() -> GeneratorInputs:
     rules = load_rules()
     settings = load_generator_settings()
+    presets = load_presets()
 
     return GeneratorInputs(
-        settings, load_limits(), rules.fuel, load_presets().terms, rules.race.laps
+        settings, load_limits(), rules.fuel, presets.terms, rules.race.laps, presets=presets
     )
 
 

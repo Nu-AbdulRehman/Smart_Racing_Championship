@@ -6,7 +6,8 @@ import math
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from srace.algorithms.refuel import RouteStop, plan_refuel
+from srace.algorithms.refuel import RefuelPlan, RouteStop, plan_refuel
+from srace.algorithms.routing import RouteRequest, plan_route
 from srace.algorithms.shortest_path import dijkstra
 from srace.algorithms.traversal import (
     bfs,
@@ -15,6 +16,7 @@ from srace.algorithms.traversal import (
     find_cycle,
     undirected_exits,
 )
+from srace.core.cost import CostModel, PresetBook, reference_from_dict, reference_values
 from srace.core.graph import Edge, Graph, VertexType
 from srace.core.rules import FuelRules
 from srace.core.track_io import Track
@@ -56,9 +58,11 @@ def load_limits(path: Path = DEFAULT_GENERATOR_PATH) -> ValidatorLimits:
     return ValidatorLimits(**raw["validator"])
 
 
-def validate_track(track: Track, limits: ValidatorLimits, fuel: FuelRules) -> ValidationReport:
-    """Runs every playability check and collects the reasons for each failure.
-    Time O(L * (V+E) log V) for L legs, plus the bounded path search and the refuel DP."""
+def validate_track(
+    track: Track, limits: ValidatorLimits, fuel: FuelRules, presets: PresetBook | None = None
+) -> ValidationReport:
+    """Runs every playability check; with presets, each preset's race route must refuel too.
+    Time O((P+1) * L * (V+E) log V) for P presets and L legs, plus the path search and DP."""
     report = ValidationReport()
 
     check_counts(track, limits, report)
@@ -68,6 +72,9 @@ def validate_track(track: Track, limits: ValidatorLimits, fuel: FuelRules) -> Va
     if check_leg_reachability(track.graph, legs, report):
         check_alternatives(track.graph, legs, limits, report)
         check_refuel(track, fuel, report)
+
+        if presets is not None:
+            check_preset_refuel(track, fuel, presets, report)
 
     return report
 
@@ -210,18 +217,54 @@ def race_route(track: Track) -> list[int] | None:
     return route
 
 
+def route_refuel_plan(track: Track, route: list[int], fuel: FuelRules) -> RefuelPlan:
+    stops, needs = refuel_inputs(track, route, fuel)
+
+    return plan_refuel(
+        stops, needs, fuel.max_fuel, fuel.start_fuel, fuel.stop_time, max_purchase=fuel.max_purchase
+    )
+
+
 def check_refuel(track: Track, fuel: FuelRules, report: ValidationReport) -> None:
     route = race_route(track)
     if route is None:
         return
 
-    stops, needs = refuel_inputs(track, route, fuel)
-    plan = plan_refuel(
-        stops, needs, fuel.max_fuel, fuel.start_fuel, fuel.stop_time, max_purchase=fuel.max_purchase
-    )
-
+    plan = route_refuel_plan(track, route, fuel)
     if not plan.is_feasible:
         report.fail(f"no feasible refuel plan: {plan.reason}")
+
+
+def preset_models(track: Track, fuel: FuelRules, presets: PresetBook) -> dict[str, CostModel]:
+    if track.reference:
+        reference = reference_from_dict(track.reference)
+    else:
+        reference = reference_values(track.graph, presets.terms)
+
+    models = {}
+    for name in presets.presets:
+        models[name] = presets.model(name, reference, fuel.difficulty_factor)
+
+    return models
+
+
+def check_preset_refuel(
+    track: Track, fuel: FuelRules, presets: PresetBook, report: ValidationReport
+) -> None:
+    """Racers drive their preset's route, not the shortest one, so each must refuel too."""
+    checkpoints = list(track.checkpoint_sequence)
+    request = RouteRequest(
+        track.start_vertex, checkpoints, track.lap_boundary_vertex, laps_remaining=track.laps
+    )
+
+    for name, model in preset_models(track, fuel, presets).items():
+        route = plan_route(track.graph, request, model)
+        if not route.is_feasible:
+            continue
+
+        plan = route_refuel_plan(track, route.route_edges(), fuel)
+        if not plan.is_feasible:
+            report.fail(f"no feasible refuel plan on the {name} route: {plan.reason}")
 
 
 def refuel_inputs(track: Track, route: list[int], fuel: FuelRules) -> tuple[list, list[int]]:
