@@ -1,12 +1,14 @@
-"""Builds the submission ZIP from the last commit, named <roll>_<roll>_<roll>_<section>.zip.
-Run `python tools/make_zip.py`; roll numbers and section come from config/team.json."""
+"""Builds the submission ZIP from the last commit plus the built game, as <roll>_..._<section>.zip.
+Run `python tools/build_exe.py` first; roll numbers and section come from config/team.json."""
 
 import json
 import subprocess
+import zipfile
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 TEAM_FILE = PROJECT_ROOT / "config" / "team.json"
+EXECUTABLE_DIR = PROJECT_ROOT / "dist" / "SmartRacingChampionship"
 
 
 def zip_name(team: dict) -> str:
@@ -36,7 +38,19 @@ def working_notes() -> list[str]:
     return notes
 
 
-def make_zip(output_dir: Path = PROJECT_ROOT / "dist") -> Path:
+def add_executable(output: Path, executable_dir: Path) -> None:
+    """Copies the one-folder build into the archive under executable/."""
+    prefix = output.stem + "/executable/" + executable_dir.name + "/"
+
+    with zipfile.ZipFile(output, "a", compression=zipfile.ZIP_DEFLATED) as archive:
+        for path in sorted(executable_dir.rglob("*")):
+            if path.is_file():
+                archive.write(path, prefix + path.relative_to(executable_dir).as_posix())
+
+
+def make_zip(
+    output_dir: Path = PROJECT_ROOT / "dist", executable_dir: Path | None = EXECUTABLE_DIR
+) -> Path:
     team = json.loads(TEAM_FILE.read_text(encoding="utf-8"))
     output_dir.mkdir(parents=True, exist_ok=True)
     output = output_dir / zip_name(team)
@@ -50,8 +64,14 @@ def make_zip(output_dir: Path = PROJECT_ROOT / "dist") -> Path:
 
     subprocess.run(command, cwd=PROJECT_ROOT, check=True)
 
+    if executable_dir is not None:
+        add_executable(output, executable_dir)
+
     return output
 
 
 if __name__ == "__main__":
+    if not EXECUTABLE_DIR.is_dir():
+        raise SystemExit(f"Missing {EXECUTABLE_DIR}. Run `python tools/build_exe.py` first.")
+
     print(make_zip())

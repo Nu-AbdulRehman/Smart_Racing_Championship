@@ -10,7 +10,7 @@ def test_name_joins_roll_numbers_and_section():
 
 
 def test_zip_holds_committed_files_only(tmp_path):
-    output = make_zip(tmp_path)
+    output = make_zip(tmp_path, executable_dir=None)
 
     names = zipfile.ZipFile(output).namelist()
     prefix = output.stem + "/"
@@ -22,7 +22,7 @@ def test_zip_holds_committed_files_only(tmp_path):
 
 
 def test_zip_leaves_out_the_team_notes(tmp_path):
-    output = make_zip(tmp_path)
+    output = make_zip(tmp_path, executable_dir=None)
 
     prefix = output.stem + "/"
     root_markdown = []
@@ -33,3 +33,17 @@ def test_zip_leaves_out_the_team_notes(tmp_path):
             root_markdown.append(relative)
 
     assert root_markdown == ["README.md"]
+
+
+def test_zip_carries_the_built_game(tmp_path):
+    build = tmp_path / "build" / "SmartRacingChampionship"
+    (build / "_internal").mkdir(parents=True)
+    (build / "SmartRacingChampionship.exe").write_bytes(b"exe")
+    (build / "_internal" / "base.dll").write_bytes(b"dll")
+
+    output = make_zip(tmp_path / "out", executable_dir=build)
+
+    prefix = output.stem + "/executable/SmartRacingChampionship/"
+    names = zipfile.ZipFile(output).namelist()
+    assert prefix + "SmartRacingChampionship.exe" in names
+    assert prefix + "_internal/base.dll" in names
