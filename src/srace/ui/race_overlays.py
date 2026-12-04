@@ -131,7 +131,7 @@ class Overlays:
             self.line(surface, cell, (left + column * width, top), token)
 
     def pickups(self, surface, plan: PickupPlan, cost_unit: float) -> None:
-        """The knapsack items with the DP's and greedy's picks side by side, in seconds."""
+        """The knapsack items with the DP's picks and the greedy quick pick, in seconds."""
         left = self.layout["hud"]["margin"]
         top = self.layout["hud"]["standings_top"]
         gap = self.layout["panel_row_gap"]
@@ -139,7 +139,7 @@ class Overlays:
 
         title = f"PICKUP PLAN  DETOUR BUDGET {plan.budget * cost_unit:.0f} S"
         self.line(surface, title, (left, top), "text.muted")
-        headers = ["PICKUP", "DETOUR", "GAIN", "DP", "GREEDY"]
+        headers = ["PICKUP", "DETOUR", "GAIN", "DP", "QUICK PICK"]
         self.row(surface, headers, left, top + gap, width, "text.muted")
 
         for index, option in enumerate(plan.options, start=2):
@@ -150,7 +150,7 @@ class Overlays:
         greedy_gain = plan.greedy_value * cost_unit
         action = "F FOLLOW DP" if plan.is_feasible else plan.reason.upper()
 
-        footer = f"DP GAINS {dp_gain:.1f} S   GREEDY {greedy_gain:.1f} S   {action}"
+        footer = f"DP GAINS {dp_gain:.1f} S   QUICK PICK {greedy_gain:.1f} S   {action}"
         self.line(surface, footer, (left, top + gap * (len(plan.options) + 2)), "accent")
 
     def top_k(self, surface, entries: list[ChampionshipEntry], is_in_championship: bool):
