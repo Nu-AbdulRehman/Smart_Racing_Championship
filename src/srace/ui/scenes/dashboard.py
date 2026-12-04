@@ -121,6 +121,8 @@ class DashboardScene(Scene):
         if "racing" in self.app.screens:
             laps = self.rules.race.laps
             options = {"circuit": track.name, "laps": laps, "seed": self.seed}
+            # The Racing screen projects its top-k from these standings.
+            options["championship"] = self.championship
             self.app.open_screen("racing", preset="balanced", on_finish=self.record, **options)
             return
 
