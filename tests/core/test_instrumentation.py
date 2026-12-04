@@ -1,7 +1,9 @@
 import random
 import timeit
 
+from srace.core.comparator import ChampionshipComparator
 from srace.core.instrumentation import STEP_KINDS, Counters, Tracer, record
+from srace.core.models import ChampionshipEntry
 
 
 def test_counters_add_and_snapshot():
@@ -63,14 +65,14 @@ def test_standard_kinds_listed():
     assert expected <= set(STEP_KINDS)
 
 
-def compare_numbers(first: float, second: float) -> int:
-    if first < second:
-        return -1
+# The real sorts call the championship comparator once per step, so the stand-in loop does too;
+# a bare number compare made the one boolean check look far larger than it is in the algorithms.
+COMPARE = ChampionshipComparator()
 
-    if first > second:
-        return 1
 
-    return 0
+def standings_record(rng: random.Random, racer_id: int) -> ChampionshipEntry:
+    points = rng.randint(0, 20) * 5
+    return ChampionshipEntry(racer_id, f"Racer {racer_id}", points, rng.randint(0, 3), 10)
 
 
 def merge_without_hooks(left: list, right: list) -> list:
@@ -79,7 +81,7 @@ def merge_without_hooks(left: list, right: list) -> list:
     j = 0
 
     while i < len(left) and j < len(right):
-        if compare_numbers(right[j], left[i]) < 0:
+        if COMPARE(right[j], left[i]) < 0:
             merged.append(right[j])
             j += 1
         else:
@@ -101,7 +103,7 @@ def merge_with_hooks(left: list, right: list, counters=None, tracer=None) -> lis
         if is_instrumented:
             record("compare", (i, j), counters, tracer)
 
-        if compare_numbers(right[j], left[i]) < 0:
+        if COMPARE(right[j], left[i]) < 0:
             merged.append(right[j])
             j += 1
         else:
@@ -131,8 +133,8 @@ def overhead_is_under_five_percent(left: list, right: list) -> bool:
 
 def test_noop_hooks_cost_under_five_percent():
     rng = random.Random(7)
-    left = [rng.random() for _ in range(5000)]
-    right = [rng.random() for _ in range(5000)]
+    left = [standings_record(rng, racer_id) for racer_id in range(5000)]
+    right = [standings_record(rng, racer_id) for racer_id in range(5000, 10000)]
 
     # Shared CI runners add a few percent of noise; a real overhead fails every attempt.
     attempts = []
