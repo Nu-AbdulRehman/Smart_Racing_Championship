@@ -1,6 +1,6 @@
 ## 5. Algorithm design: sorting, top-k and the comparator
 
-### 5.x.1 One total order (`core/comparator.py`)
+### 5.13 One total order (`core/comparator.py`)
 
 Every sort and every top-k call uses one comparator, `ChampionshipComparator`. A record ranks above another if, in this order, it has:
 
@@ -12,7 +12,7 @@ Every sort and every top-k call uses one comparator, `ChampionshipComparator`. A
 
 The racer id is unique, so two different records never compare equal. All three sorts must therefore return the same ranking, and a test checks this on random, sorted, reverse and duplicate-heavy inputs. The comparator counts its own calls, which the dashboard shows next to each sort.
 
-### 5.x.2 Merge Sort (`sorting.merge_sort`)
+### 5.14 Merge Sort (`sorting.merge_sort`)
 
 ```
 MERGE-SORT(A, cmp):
@@ -29,7 +29,7 @@ MERGE-SORT(A, cmp):
 
 **Gameplay use.** The dashboard's default standings sort.
 
-### 5.x.3 Quick Sort, 3-way (`sorting.quick_sort`)
+### 5.15 Quick Sort, 3-way (`sorting.quick_sort`)
 
 ```
 QUICK-SORT(A, cmp, rng):
@@ -48,7 +48,7 @@ QUICK-SORT(A, cmp, rng):
 
 **Complexity.** O(n log n) expected, O(n²) worst case. Pushing the larger side first means the smaller side is handled next, so the stack never holds more than O(log n) ranges.
 
-### 5.x.4 Heap Sort (`sorting.heap_sort`)
+### 5.16 Heap Sort (`sorting.heap_sort`)
 
 ```
 HEAP-SORT(A, cmp):
@@ -60,7 +60,7 @@ HEAP-SORT(A, cmp):
 
 **Complexity.** Bottom-up heapify is O(n). Each of the n pops is O(log n). Total O(n log n) in every case. This version builds a new heap list, so it uses O(n) extra space.
 
-### 5.x.5 Top-k (`topk.top_k_sized_heap`, `topk.top_k_heapify`)
+### 5.17 Top-k (`topk.top_k_sized_heap`, `topk.top_k_heapify`)
 
 ```
 TOP-K-SIZED-HEAP(A, k, cmp):          # heap top = worst of the k kept

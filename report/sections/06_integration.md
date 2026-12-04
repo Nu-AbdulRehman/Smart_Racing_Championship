@@ -27,9 +27,9 @@ The generator and validator run when a circuit is made (`tools/gen_track.py`, `t
 
 1. **Events.** `EventScheduler.process_due(now)` pops every due event in (time, priority, sequence) order and applies each through the effect resolver, which updates each road's state. Each applied event is published on the bus (`ROAD_BLOCKED`, `OIL_SPILL`, and so on), and the effects and sounds react to those messages only.
 2. **One re-plan per car.** If any applied event touched a road on a car's remaining route (`needs_replan`), its driver plans again from the next point where it can turn. This happens once per tick, after all of the tick's events, and publishes `REROUTE` with the change in planned time.
-3. **Movement.** Each car advances along its edge at its speed (section 4.3). Leftover time at the end of an edge carries over into the next one in the same tick, so a fast car never loses distance at a vertex.
+3. **Movement.** Each car advances along its edge at its speed (section 4.4). Leftover time at the end of an edge carries over into the next one in the same tick, so a fast car never loses distance at a vertex.
 4. **Arrival.** The car pays the edge's fuel, then the checkpoint or lap is counted, a nitro pickup is collected, and the driver may buy fuel at an open station.
-5. **Checks.** Waiting, out of fuel, finishing and the time limit (section 4.3).
+5. **Checks.** Waiting, out of fuel, finishing and the time limit (section 4.4).
 6. **Log and snapshot.** Notable events go into the race log, whose SHA-256 is the replay check: the same circuit always gives the same hash. A `TICK` message carries a read-only snapshot to the Racing screen. Rendering never changes the race.
 
 ### 6.3 Who drives each car
