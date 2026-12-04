@@ -128,9 +128,9 @@ The planner panel shows the five weighted terms, and they always add up to the t
 | Circuit | D_ref | T_ref (s) | F_ref |
 | --- | --- | --- | --- |
 | Harbor Loop | 282.3 | 14.12 | 4 |
-| Mountain Pass | 411.2 | 20.56 | 6 |
+| Mountain Pass | 411.2 | 17.13 | 6 |
 | City Grid | 281.2 | 14.06 | 2 |
-| Generated (seed 4) | 350.6 | 18.84 | 9 |
+| Generated (seed 4) | 221.3 | 10.03 | 6 |
 
 **Presets** (`config/cost_presets.json`):
 
@@ -196,7 +196,7 @@ So when one of two overlapping effects ends, the other stays in force. Shortcut 
 **Recovery policy.** It is the same for every racer, player or opponent:
 
 1. **No open way on.** The car waits (`RACER_WAITING`). It tries again whenever an event fires and, for the player, whenever they give a new order. After 60 s of waiting it retires (DNF, "no route").
-2. **Not enough fuel for the next edge.** At an open station the car refuels. At a closed station it waits for the station to reopen, under the same 60 s limit. Anywhere else it runs out (`OUT_OF_FUEL`) and retires.
+2. **Not enough fuel for the next edge.** A car short only for the nitro rate drops nitro and drives on. At an open station the car refuels. At a closed station it waits for the station to reopen, under the same 60 s limit. If another open station is in reach on the fuel left, the car waits, so a player can turn towards it; still short after 60 s, it runs out (`OUT_OF_FUEL`) and retires. Anywhere else it runs out at once.
 3. **A road on the planned route changes.** The car re-plans once in that tick, after all of the tick's events (section 6). The two stored-route opponents instead take their stored detour, or wait.
 
 **Pickup planner.** The knapsack pickup plan (section 6) may spend at most 30 s on detours, counted in tenths of a second.
@@ -291,7 +291,7 @@ Prim(vertices, candidates):
 
 The generator places items in three searches. Each search tries a choice, checks the pruning rules, goes deeper, and undoes the choice if nothing below it fits.
 
-1. **Checkpoints.** Choose the next checkpoint among vertices 2–4 edges from the previous one. *Prune:* the vertex is already used or reserved as a dead end. *Prune:* the last checkpoint has no way back to start.
+1. **Checkpoints.** Choose the next checkpoint among vertices 2–3 edges from the previous one. *Prune:* the vertex is already used or reserved as a dead end. *Prune:* the last checkpoint has no way back to start.
 2. **Fuel stations.** Find the first run of 3 consecutive legs with no station (counting the wrap into the next lap), and try only the route vertices in that run. *Prune:* the run has no free vertex. Any valid placement must cover that run, so restricting the choice there loses no solutions.
 3. **Obstacles.** Choose a combination of edges, where each level only looks at edges after the previous pick. *Prune:* the edge is a bridge or a shortcut (an obstacle there could cut off part of the track). *Prune:* it shares a junction with another obstacle (they must be at least 2 edges apart).
 
@@ -525,22 +525,22 @@ Correctness and timing are kept apart. `tests/` proves that each algorithm is ri
 
 ### 7.2 Coverage by area
 
-Test counts below are from `main` at the time of writing: 1,087 tests in total, all passing. Each `hypothesis` property test counts once, although it runs many generated cases; parametrized tests count once per case.
+Test counts below are from `main` at the time of writing: 1,111 tests in total, all passing. Each `hypothesis` property test counts once, although it runs many generated cases; parametrized tests count once per case.
 
 | Area | Files | Tests | Cases covered |
 | --- | --- | --- | --- |
-| Graph and track | `test_graph.py`, `test_track_io.py`, `test_models.py`, `test_circuits.py` | 34 | Directed and undirected roads, blocked edges, malformed track files, every circuit meets the spec minimums |
+| Graph and track | `test_graph.py`, `test_track_io.py`, `test_models.py`, `test_circuits.py` | 41 | Directed and undirected roads, blocked edges, malformed track files, every circuit meets the spec minimums, every car finishes 3 laps inside the time cap |
 | Traversal | `test_traversal.py` | 22 | Single vertex, disconnected, cyclic, dead ends, BFS minimum edge count (S–T vs S–A–B–T), unreachable target |
 | Shortest paths and routing | `test_shortest_path.py`, `test_routing.py`, `test_cost.py` | 524 | Source = target, unreachable, blocked edge, equal-cost paths, zero weights, A* equals Dijkstra and Bellman-Ford, checkpoint order |
 | Resources | `test_knapsack.py`, `test_refuel.py` | 26 | Zero-cost items, capacity limit, full tank, no station, infeasible plan; DP equals brute force |
-| Generation | `test_mst.py`, `test_backtracking.py`, `test_track_generator.py`, `test_track_validator.py` | 23 | MST weight equals a brute-force check, pruning rules, valid seeds, rejected bad candidates |
+| Generation | `test_mst.py`, `test_backtracking.py`, `test_track_generator.py`, `test_track_validator.py` | 27 | MST weight equals a brute-force check, pruning rules, valid seeds, rejected bad candidates |
 | Heap and events | `test_heap.py`, `test_scheduler.py`, `test_bus.py`, `test_effects.py` | 50 | Ties by sequence number, lazy cancellation, heap order equals `heapq`, overlapping effects |
-| Race engine | `test_rules.py` and the rest of `tests/engine/` (race, opponents, player, pickups, pickup planner, resources, championship, motion, progress, race log) | 71 | Checkpoint order, refuelling, waiting and DNF, opponent policies, deterministic race log, championship points |
+| Race engine | `test_rules.py` and the rest of `tests/engine/` (race, opponents, player, pickups, pickup planner, resources, championship, motion, progress, race log) | 77 | Checkpoint order, refuelling, waiting and DNF, opponent policies, deterministic race log, championship points |
 | Sorting and ranking | `test_sorting.py`, `test_topk.py`, `test_comparator.py` | 23 | Empty, single, random, sorted, reverse, duplicate-heavy; all sorts agree; top-k equals a full-sort prefix; racer id breaks the last tie |
 | Instrumentation and layers | `test_instrumentation.py`, `test_import_layers.py` | 11 | Counters and traces match; no-op hooks cost under 5%; layer and library rules |
-| Experiments and tools | `tests/experiments/`, `test_make_zip.py`, `test_build_report.py` | 32 | Warm-up and run counts, CSV fields, seeded inputs repeat exactly, each experiment runs at small sizes, ZIP holds committed files only, report covers every section |
-| Screens | `tests/ui/` (outside `lab/` and `explorer/`) | 65 | Scene stack, camera, themes, widgets, menus, settings saved and loaded, racing HUD, dashboard, sounds per action |
-| Track Explorer | `tests/ui/explorer/` | 40 | Source and target picks, reachable set, route comparison, Custom preset, road closures |
+| Experiments and tools | `tests/experiments/`, `test_make_zip.py`, `test_build_report.py`, `test_main.py` | 35 | Warm-up and run counts, CSV fields, seeded inputs repeat exactly, each experiment runs at small sizes, ZIP holds committed files only and leaves out team notes, report covers every section, headless result labels |
+| Screens | `tests/ui/` (outside `lab/` and `explorer/`) | 66 | Scene stack, camera, themes, widgets, menus, settings saved and loaded, racing HUD, dashboard, sounds per action |
+| Track Explorer | `tests/ui/explorer/` | 43 | Source and target picks, reachable set, route comparison, Custom preset, road closures |
 | Algorithm Lab | `tests/ui/lab/` | 102 | Every algorithm steps forward and back on every circuit; each replay ends at the function's real result |
 | Effects and sound | `tests/fx/`, `test_gen_sfx.py`, `test_vfx_debug.py` | 64 | Tweens, particle budget, event-to-effect mapping, reduced motion, cooldowns, ducking, generated files |
 
@@ -553,7 +553,7 @@ Test counts below are from `main` at the time of writing: 1,087 tests in total, 
 
 ### 7.4 Known gaps
 
-- The timing test for tracing overhead can fail on a heavily loaded machine. It passes when run alone.
+- Two timing tests, for tracing overhead and for the particle budget per frame, can fail on a heavily loaded machine. Both pass when run alone and in CI.
 - Screen tests check behaviour (keys, scene changes, sounds requested), not pixels. Visual checks were done by hand from screenshots.
 
 ## 8.1 Experiment 1: BFS and DFS
@@ -644,19 +644,19 @@ Time in ns, vertices expanded, edges relaxed, heap pushes and pops, route cost.
 | grid | 10,000 | 116,325 | 43,015 | 0.37 | 59.0 → 25.4 ms |
 | geometric | 10,000 | 99,438 | 49,085 | 0.49 | 88.0 → 48.7 ms |
 | City Grid | 32 | 335 | 155 | 0.46 | 118 → 68 µs |
+| Generated | 34 | 370 | 220 | 0.59 | 186 → 250 µs* |
 | Harbor Loop | 21 | 239 | 161 | 0.67 | 61 → 43 µs |
-| Generated | 34 | 309 | 248 | 0.80 | 165 → 245 µs* |
 | Mountain Pass | 20 | 196 | 176 | 0.90 | 41 → 39 µs |
 
 Expanded counts are totals over the 20 queries.
 
-\* The Generated circuit was regenerated on 2026-12-04, when the validator began checking fuel on every preset route (section 9). Only its rows were re-measured, on a busier machine, so its times are not comparable with the other rows; A* being slower there is load noise. Expansion counts are deterministic and unaffected.
+\* The Generated circuit was regenerated on 2026-12-04, when the validator began checking the estimated race time (section 9). Only its rows were re-measured, on a busier machine, so its times are not comparable with the other rows; A* being slower there is load noise. Expansion counts are deterministic and unaffected. Mountain Pass's road times were scaled by 1/1.2 the same day, so a race fits the time cap. Its layout is unchanged, and so are its expansion counts, so its timings stand.
 
 ### Interpretation
 
 - **Equal costs.** All 320 queries return the same cost from both searches. The unit tests also check both against a Bellman-Ford oracle on 500 random graphs.
-- **Fewer.** 302 of 320 queries. A* saves the most on grids (about 63% fewer expansions), where straight-line distance guides well. Geometric graphs save about half.
-- **Equal.** 18 queries. One has source = target (1 expansion). Five have the target one road away (2 expansions), where there is nothing to prune. The other twelve are nine Mountain Pass routes and three Generated routes, where k is small (0.0014 and 0.0015). On Mountain Pass the hairpins make roads much longer than the straight line between their ends, so k is small and h guides weakly. There, A* saves only 10% of expansions and only 1–2 µs per query, because computing h(v) eats most of the gain. In general, a weak heuristic can make A* slower in time even when it expands no more vertices.
+- **Fewer.** 307 of 320 queries. A* saves the most on grids (about 63% fewer expansions), where straight-line distance guides well. Geometric graphs save about half.
+- **Equal.** 13 queries. One has source = target (1 expansion). Three have the target one road away (2 expansions), where there is nothing to prune. The other nine are Mountain Pass routes, where k is small (0.0014). On Mountain Pass the hairpins make roads much longer than the straight line between their ends, so k is small and h guides weakly. There, A* saves only 10% of expansions and only 1–2 µs per query, because computing h(v) eats most of the gain. In general, a weak heuristic can make A* slower in time even when it expands no more vertices.
 - **More.** Never observed, and it cannot happen in this implementation. Because h is consistent, every vertex A* expands before the target has f = g + h ≤ C* (the optimal cost). Since h ≥ 0, that means g ≤ C*, so Dijkstra expands it too. The only possible difference is among vertices tied at exactly C*. Both searches break those ties the same way, by `(priority, vertex_id)`, so A* never expands a vertex that Dijkstra doesn't. A* could only expand more with an inconsistent heuristic or different tie-breaking, and the game uses neither.
 - **Growth.** Time per query grows slightly faster than V, as O((V + E) log V) predicts. Heap operations, the log V part, are roughly 2.4× the number of expansions for Dijkstra on the largest grid.
 
@@ -922,11 +922,14 @@ The Challenge 3 analysis (top-k against a full sort) is in section 9.3.
    - at least one cycle and one dead end
    - minimum counts (10 checkpoints, 2 shortcuts, 1 fuel station, 1 nitro pickup, 1 obstacle, 3 difficulty levels, 2 intersections)
    - a feasible refuel plan from the refuelling DP over all laps, on the shortest-distance route and on the race route of each of the four presets. Racers drive their preset's route, which can skip the stations the shortest route passes, so checking only the shortest route could ship a circuit nobody can finish on fuel.
+   - an estimated race time of at most 560 s (`max_race_seconds`): the driving time on the quickest route over all laps, plus refuelling stops. A race nobody has finished ends at 600 s, so a longer circuit could end with no finisher. Road events are left out of the estimate, so the 40 s gap absorbs them.
 
    It runs every check and lists all the reasons.
 8. **Retry.** A rejected candidate is logged, and a new one is drawn from the same rng, up to 25 times.
 
-**Results.** All 50 test seeds produce a valid circuit, taking 135 attempts in total. The rejections were 54 placements that ran out of step budget, 20 infeasible refuel plans, 9 candidates whose shortest route refuels but whose preset routes run dry, and 2 with no nitro pickup. The same seed always gives the same circuit, byte for byte. The rejection demo is `data/tracks/rejected_candidate.json`, seed 4, attempt 1: *"no feasible refuel plan: no fuel plan reaches stop 31"*, with the same failure on all four preset routes. Attempt 2 of seed 4 is rejected only on the preset routes, and attempt 4 is the shipped `data/tracks/circuit_generated.json`. Its 3-lap race needs about 900 fuel units and 20 refuel stops on every preset route.
+**Settings.** The map is 1120 × 700 with points at least 91 apart, and 10 checkpoints each 2–3 roads after the last. With the first settings (a 1600 × 1000 map and 12 checkpoints 2–4 roads apart), a 3-lap race took an estimated 890–1,350 s, so no car could finish inside the cap.
+
+**Results.** All 50 test seeds produce a valid circuit, taking 231 attempts in total. The rejections were 105 placements that ran out of step budget, 69 candidates over the race-time limit, 10 with no nitro pickup, and 1 whose preset routes run dry. The same seed always gives the same circuit, byte for byte. The rejection demo is `data/tracks/rejected_candidate.json`, seed 4, attempt 1: *"estimated race time 609 s, over the 560 s limit"*. Attempt 2 is rejected the same way (633 s), and attempt 3 is the shipped `data/tracks/circuit_generated.json`. Its estimate is 548 s, and in a headless race the leader finishes in 547.6 s. Its 3-lap race needs about 400 fuel units and 8 refuel stops on every preset route.
 
 ### Challenge 2: multi-objective route cost
 

@@ -1,4 +1,5 @@
 // Pandoc template for the report PDF: black and white, Times New Roman, US Letter.
+// Liberation Serif and Mono have the same metrics, for builds without the Microsoft fonts.
 #let horizontalrule = line(length: 100%, stroke: 0.5pt + black)
 
 #show terms.item: it => block(breakable: false)[
@@ -8,9 +9,9 @@
 
 #set smartquote(enabled: false)
 #set page(paper: "us-letter", margin: 1in)
-#set text(font: "Times New Roman", size: 12pt, fill: black, lang: "en")
+#set text(font: ("Times New Roman", "Liberation Serif"), size: 12pt, fill: black, lang: "en")
 
-#show raw: set text(font: "Courier New", size: 10pt, fill: black)
+#show raw: set text(font: ("Courier New", "Liberation Mono"), size: 10pt, fill: black)
 #show link: set text(fill: black)
 #show strong: set text(fill: black)
 
@@ -22,6 +23,8 @@
 #show raw.where(block: true): set par(leading: 0.65em, justify: false)
 #show raw.where(block: true): block.with(width: 100%, inset: 6pt, stroke: 0.5pt + black)
 #show figure.where(kind: table): set figure.caption(position: top)
+// Long tables continue on the next page instead of running off the bottom.
+#show figure.where(kind: table): set block(breakable: true)
 
 #set heading(numbering: none)
 #show heading: set text(weight: "bold", fill: black)
