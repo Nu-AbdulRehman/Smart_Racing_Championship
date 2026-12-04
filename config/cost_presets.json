@@ -1,0 +1,15 @@
+{
+  "terms": {
+    "difficulty_min": 1,
+    "difficulty_max": 5,
+    "oil_obstacle_penalty": 0.5,
+    "max_obstacle": 1.0,
+    "reference_percentile": 95
+  },
+  "presets": {
+    "balanced": {"distance": 0.20, "time": 0.25, "fuel": 0.20, "risk": 0.20, "obstacle": 0.15},
+    "speed": {"distance": 0.10, "time": 0.60, "fuel": 0.05, "risk": 0.15, "obstacle": 0.10},
+    "economy": {"distance": 0.15, "time": 0.10, "fuel": 0.60, "risk": 0.10, "obstacle": 0.05},
+    "safety": {"distance": 0.10, "time": 0.10, "fuel": 0.10, "risk": 0.40, "obstacle": 0.30}
+  }
+}
