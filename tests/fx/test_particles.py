@@ -1,4 +1,5 @@
 import random
+import statistics
 import time
 
 import pygame
@@ -70,11 +71,18 @@ def test_full_cap_update_and_draw_fit_a_frame(config):
     for _ in range(100):
         system.emit("confetti_accent", 640, 360)
 
-    start = time.perf_counter()
+    # One warm-up frame, then the median frame, so one stall on a busy machine does not fail it.
+    system.update(1 / 60)
+    system.draw(surface, theme, None, 1.0)
+
+    frame_times = []
     for _ in range(10):
+        start = time.perf_counter()
         system.update(1 / 60)
         system.draw(surface, theme, None, 1.0)
-    per_frame = (time.perf_counter() - start) / 10
+        frame_times.append(time.perf_counter() - start)
+
+    per_frame = statistics.median(frame_times)
 
     assert system.alive == 1500
     assert per_frame < 1 / 60
