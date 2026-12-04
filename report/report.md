@@ -2,13 +2,13 @@
 
 **Design and Analysis of Algorithms: course project report**
 
-| Member | Name | Roll No. |
-| --- | --- | --- |
-| Member 1 | Demidoga | 24I-XXXX |
-| Member 2 | MTH99910 | 24I-YYYY |
-| Member 3 | Nu-Abdul Rehman | 24I-ZZZZ |
+| Name | Roll No. |
+| --- | --- |
+| Asad Ahmed | 24I-3057 |
+| M. Tahir Habib | 24I-3087 |
+| M. Abdul Rehman | 24I-3001 |
 
-Section: `[SECTION]`
+Section: B
 
 ---
 

@@ -1,17 +1,3 @@
-# Smart Racing Championship
-
-**Design and Analysis of Algorithms: course project report**
-
-| Member | Name | Roll No. |
-| --- | --- | --- |
-| Member 1 | Demidoga | 24I-XXXX |
-| Member 2 | MTH99910 | 24I-YYYY |
-| Member 3 | Nu-Abdul Rehman | 24I-ZZZZ |
-
-Section: `[SECTION]`
-
----
-
 ## 2. Introduction
 
 Smart Racing Championship is a 2D top-down racing game written in Python 3.11 with pygame-ce. Cars do not steer with physics. They drive along the roads of a graph, so every decision in a race is an algorithmic one: which road to take, when to refuel, which pickups to carry, how to react when a road closes, and who leads the championship.
