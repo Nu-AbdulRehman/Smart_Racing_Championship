@@ -131,7 +131,8 @@ def test_route_change_on_a_planned_road_publishes_reroute():
     engine.bus.subscribe(keep, GameEventType.REROUTE)
     run(engine, seconds=1.0)
 
-    assert len(reroutes) == 4
+    # The autopilot and the shortest-distance opponent re-plan; stored-route opponents never do.
+    assert len(reroutes) == 2
 
 
 def test_time_limit_is_the_hard_cap_until_someone_finishes():

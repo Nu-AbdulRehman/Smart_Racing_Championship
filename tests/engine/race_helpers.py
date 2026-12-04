@@ -14,9 +14,23 @@ TINY_TRACK = Path(__file__).resolve().parents[1] / "data" / "tiny_track.json"
 RULES = load_rules()
 
 
-def tiny_track(event_script: list[dict] | None = None) -> Track:
+# Main lap 0-1-2-3-0; each detour goes round its road through the one-way shortcut 0->2.
+TINY_ROUTES = {"main": [0, 1, 2, 3], "detours": {"0": [4, 1], "1": [0, 4]}}
+
+# A legal one-way shortcut from checkpoint 2 to the lap line that skips the station.
+STATION_BYPASS = {
+    "id": 6, "u": 2, "v": 0, "distance": 150, "base_time": 13, "fuel_cost": 4,
+    "difficulty": 2, "is_shortcut": True, "directed": True,
+}  # fmt: skip
+
+
+def tiny_track(event_script: list[dict] | None = None, has_bypass: bool = False) -> Track:
     raw = json.loads(TINY_TRACK.read_text(encoding="utf-8"))
     raw["event_script"] = event_script or []
+    raw["opponent_routes"] = TINY_ROUTES
+
+    if has_bypass:
+        raw["edges"].append(STATION_BYPASS)
 
     return track_from_dict(raw)
 
@@ -43,6 +57,17 @@ class FixedRoute(Driver):
 
 def one_racer(track: Track, driver: Driver, rules: Rules = RULES) -> RaceEngine:
     return RaceEngine(rules, track, [(Racer(0, "Solo", is_player=True), driver)])
+
+
+def refuel_vertices(engine: RaceEngine, racer_id: int = 0) -> list[str]:
+    found = []
+
+    for line in engine.log.lines:
+        parts = line.split("|")
+        if parts[1] == "REFUEL_START" and parts[2] == str(racer_id):
+            found.append(parts[-1])
+
+    return found
 
 
 def full_field(track: Track, rules: Rules = RULES) -> RaceEngine:
