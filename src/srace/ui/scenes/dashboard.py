@@ -1,13 +1,19 @@
 """Championship Dashboard: race result, standings, sort switch with comparisons and time,
 the agreement check, a top-k slider and the podium after the final race."""
 
+import random
+
 import pygame
 
 from srace.core.models import RaceResult
 from srace.core.rules import load_rules
 from srace.core.track_io import Track
+from srace.engine.bus import EventBus
 from srace.engine.championship import Championship, championship_tracks
 from srace.engine.headless import default_entrants, run_race
+from srace.fx.tween import out_back
+from srace.fx.vfx import VFXDirector
+from srace.ui.camera import Camera
 from srace.ui.dashboard_view import (
     SORT_NAMES,
     SortReport,
@@ -42,7 +48,11 @@ class DashboardScene(Scene):
         for racer, _ in default_entrants(self.tracks[0], self.rules):
             racers.append(racer)
 
-        self.championship = Championship(self.rules, racers)
+        # The champion event drives the podium rise and the confetti.
+        bus = EventBus()
+        camera = Camera(app.config["camera"], app.screen.get_size())
+        self.vfx = VFXDirector(bus, app.theme, camera, app.settings, random.Random(seed))
+        self.championship = Championship(self.rules, racers, bus)
         self.names = {racer.racer_id: racer.name for racer in racers}
         self.last_results: list[RaceResult] = []
 
@@ -131,6 +141,7 @@ class DashboardScene(Scene):
 
     def update(self, dt: float) -> None:
         self.focus.update(dt)
+        self.vfx.update(dt)
 
         # Runs after one frame has shown the waiting line, so the window never looks frozen.
         if self.is_race_requested and self.is_waiting_shown:
@@ -147,7 +158,9 @@ class DashboardScene(Scene):
         self.focus.draw(surface)
 
         if self.is_over:
-            draw_podium(surface, theme, self.layout, self.report.standings[:3])
+            draw_podium(surface, theme, self.layout, self.report.standings[:3], self.podium_rise())
+
+        self.vfx.draw_screen(surface)
 
         if self.is_race_requested:
             self.draw_section(surface, "RACING...", self.layout["left"], self.layout["top"] - 30)
@@ -156,6 +169,13 @@ class DashboardScene(Scene):
         draw_hint(
             surface, theme, menu, "Up/Down choose   Left/Right change   Enter select   Esc back"
         )
+
+    def podium_rise(self) -> float:
+        rising = self.vfx.active("podium")
+        if not rising or self.vfx.is_reduced_motion:
+            return 1.0
+
+        return max(0.0, out_back(rising[0].progress))
 
     def subtitle(self) -> str:
         total = len(self.tracks)

@@ -72,9 +72,10 @@ def standing_rows(standings: list[ChampionshipEntry]) -> list[list[str]]:
 
 
 def draw_podium(
-    surface: pygame.Surface, theme: Theme, config: dict[str, Any], top_three: list
+    surface: pygame.Surface, theme: Theme, config: dict[str, Any], top_three: list, rise: float
 ) -> None:
-    """Second, first, third from left to right; the winner's block is the accent colour."""
+    """Second, first, third from left to right; the winner's block is the accent colour.
+    rise grows from 0 to 1 while the blocks come up."""
     order = [1, 0, 2]
     width = config["podium_width"]
     floor = config["podium_floor"]
@@ -83,7 +84,7 @@ def draw_podium(
         if place >= len(top_three):
             continue
 
-        height = config["podium_heights"][place]
+        height = max(1, round(config["podium_heights"][place] * rise))
         left = config["podium_left"] + slot * (width + 8)
         block = pygame.Rect(left, floor - height, width, height)
 

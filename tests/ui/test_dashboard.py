@@ -89,3 +89,16 @@ def test_done_after_the_final_round_goes_back(app):
     dashboard.ask()
 
     assert isinstance(app.scene, MainMenuScene)
+
+
+def test_champion_raises_the_podium_and_launches_confetti(app):
+    dashboard = DashboardScene(app, tracks=HARBOR)
+    app.push(dashboard)
+    play_round(app, dashboard)
+
+    assert dashboard.vfx.active("podium")
+    assert dashboard.vfx.screen_particles.alive > 0
+    assert dashboard.podium_rise() < 1.0
+
+    app.settings["reduced_motion"] = True
+    assert dashboard.podium_rise() == 1.0
