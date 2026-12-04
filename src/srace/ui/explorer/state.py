@@ -9,6 +9,7 @@ from srace.algorithms.routing import RouteOption, RouteRequest, compare_routes, 
 from srace.algorithms.track_validator import ValidatorLimits, load_limits, validate_track
 from srace.algorithms.traversal import bounded_simple_paths
 from srace.core.cost import (
+    CUSTOM_PRESET,
     CostModel,
     CostWeights,
     PresetBook,
@@ -32,7 +33,7 @@ from srace.ui.explorer.analysis import (
 from srace.ui.menu_data import TRACKS_DIR
 
 WEIGHT_NAMES = ("distance", "time", "fuel", "risk", "obstacle")
-CUSTOM = "custom"
+CUSTOM = CUSTOM_PRESET
 
 
 def circuit_path(name: str, tracks_dir: Path = TRACKS_DIR) -> Path:

@@ -12,6 +12,10 @@ from srace.core.graph import Edge, EffectiveEdge, Graph, base_effective
 DEFAULT_PRESETS_PATH = Path(__file__).resolve().parents[3] / "config" / "cost_presets.json"
 
 
+# The preset name for weights set by the player rather than read from the presets file.
+CUSTOM_PRESET = "custom"
+
+
 @dataclass(slots=True, frozen=True)
 class CostWeights:
     distance: float
@@ -205,7 +209,7 @@ class PresetBook:
     def custom(
         self, weights: CostWeights, reference: Reference, fuel_difficulty_factor: float
     ) -> CostModel:
-        return CostModel("custom", weights, reference, self.terms, fuel_difficulty_factor)
+        return CostModel(CUSTOM_PRESET, weights, reference, self.terms, fuel_difficulty_factor)
 
 
 def load_presets(path: Path = DEFAULT_PRESETS_PATH) -> PresetBook:

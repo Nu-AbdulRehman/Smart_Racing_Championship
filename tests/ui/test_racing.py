@@ -144,3 +144,18 @@ def test_restart_from_the_pause_menu_starts_a_fresh_race(app):
 
     assert scene.engine is not first_engine and scene.engine.time == 0.0
     assert not scene.is_paused
+
+
+CUSTOM_WEIGHTS = {"distance": 1.0, "time": 0.0, "fuel": 0.0, "risk": 0.0, "obstacle": 0.0}
+
+
+def test_custom_weights_start_the_race_and_join_the_preset_cycle(app):
+    scene = open_tiny(app, preset="custom", custom_weights=CUSTOM_WEIGHTS)
+    assert scene.player.model.name == "custom"
+
+    names = scene.player.preset_names()
+    for _ in names:
+        press(scene, pygame.K_p)
+
+    assert scene.player.preset == "custom"
+    assert scene.player.model.weights.distance == 1.0

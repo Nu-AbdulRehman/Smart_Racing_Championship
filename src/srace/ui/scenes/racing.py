@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pygame
 
-from srace.core.cost import load_presets, reference_from_dict
+from srace.core.cost import CostWeights, load_presets, reference_from_dict
 from srace.core.models import RaceResult
 from srace.core.rules import load_rules
 from srace.core.track_io import Track, load_track
@@ -57,6 +57,7 @@ class RacingScene(RacingInput, Scene):
         seed: int = 0,
         on_finish: Callable[[list[RaceResult]], None] | None = None,
         championship: Championship | None = None,
+        custom_weights: dict[str, float] | None = None,
     ) -> None:
         super().__init__(app)
         self.layout = app.config["racing"]
@@ -68,6 +69,11 @@ class RacingScene(RacingInput, Scene):
         self.seed = seed
         self.on_finish = on_finish
         self.championship = championship
+
+        # The Track Explorer's Custom preset arrives as five weights.
+        self.custom = None
+        if custom_weights is not None:
+            self.custom = CostWeights(**custom_weights)
 
         self.hud = Hud(app.theme, self.layout["hud"])
         self.overlays = Overlays(app.theme, self.layout)
@@ -85,7 +91,7 @@ class RacingScene(RacingInput, Scene):
         self.track = self.load_track()
         reference = reference_from_dict(self.track.reference)
         factor = self.rules.fuel.difficulty_factor
-        self.player = PlayerDriver(self.book, reference, factor, preset)
+        self.player = PlayerDriver(self.book, reference, factor, preset, self.custom)
 
         self.bus = EventBus()
         entrants = default_entrants(self.track, self.rules, self.player)

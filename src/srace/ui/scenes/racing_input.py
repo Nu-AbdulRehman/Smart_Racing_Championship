@@ -101,7 +101,7 @@ class RacingInput:
         self.app.switch_theme(self.app.theme.toggled_name())
 
     def cycle_preset(self) -> None:
-        names = list(self.book.presets)
+        names = self.player.preset_names()
         following = names[(names.index(self.player.preset) + 1) % len(names)]
         self.player.set_preset(self.engine, self.player_racer(), following)
 
