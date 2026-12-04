@@ -7,6 +7,7 @@ from srace.ui.explorer.panels import panel_lines
 from srace.ui.scenes.main_menu import MainMenuScene
 from srace.ui.scenes.placeholder import PlaceholderScene
 from srace.ui.scenes.quick_race import QuickRaceScene
+from srace.ui.scenes.racing import RacingScene
 from srace.ui.scenes.track_explorer import TrackExplorerScene
 from srace.ui.track_paint import edge_points
 from srace.ui.track_renderer import midpoint
@@ -187,3 +188,15 @@ def test_resize_and_theme_switch_keep_drawing(app):
     config = scene.config
     assert scene.map_rect.size == (1000 - config["panel_width"], 640 - config["table_height"])
     assert scene.camera.width == scene.map_rect.width
+
+
+def test_custom_preset_starts_a_real_race(app):
+    app.register("racing", RacingScene)
+    scene = open_explorer(app, "city", preset="custom")
+    key(app, pygame.K_RIGHT)
+
+    key(app, pygame.K_RETURN)
+
+    assert isinstance(app.scene, RacingScene)
+    assert app.scene.player.model.name == "custom"
+    assert app.scene.player.model.weights == scene.state.custom_weights
