@@ -109,3 +109,44 @@ def test_a_preset_that_changes_the_route_announces_a_reroute(app):
             has_rerouted = True
 
     assert has_rerouted
+
+
+def advance(app: App, frames: int) -> None:
+    for _ in range(frames):
+        app.frame(1 / 60)
+
+
+def test_closing_a_road_wipes_the_hatch_in_then_out(app):
+    scene = open_explorer(app, "harbor")
+
+    close_pier_road(app, scene)
+    advance(app, 5)
+    assert 0.0 < scene.effects.vfx.hatch_fractions()[HARBOR_PIER_ROAD] < 1.0
+
+    advance(app, 60)
+    assert scene.effects.vfx.hatch_fractions() == {}
+
+    close_pier_road(app, scene)
+    advance(app, 5)
+    assert 0.0 < scene.effects.vfx.hatch_fractions()[HARBOR_PIER_ROAD] < 1.0
+
+
+def test_reduced_motion_shows_the_whole_hatch_at_once(app):
+    app.settings["reduced_motion"] = True
+    scene = open_explorer(app, "harbor")
+
+    close_pier_road(app, scene)
+
+    assert scene.effects.vfx.hatch_fractions() == {}
+    assert scene.effects.redraw_fraction() == 1.0
+
+
+def test_a_reroute_keeps_the_old_route_to_fade_out(app):
+    scene = open_explorer(app, "harbor")
+    before = scene.state.selected_path()
+
+    scene.effects.route_changed(before, [], "Reroute")
+    app.frame(1 / 60)
+
+    assert scene.effects.old_route == before
+    assert scene.effects.redraw_fraction() < 1.0

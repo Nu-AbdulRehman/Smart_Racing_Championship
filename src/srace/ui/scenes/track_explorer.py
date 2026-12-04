@@ -262,8 +262,7 @@ class TrackExplorerScene(Scene):
         surface.fill(theme["bg.base"])
 
         map_surface = surface.subsurface(self.map_rect)
-        fraction = self.effects.redraw_fraction()
-        draw_map(map_surface, self.renderer, self.camera, self.state, fraction)
+        draw_map(map_surface, self.renderer, self.camera, self.state, self.effects)
 
         self.effects.draw(map_surface)
         self.draw_map_text(surface)
