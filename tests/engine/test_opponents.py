@@ -114,6 +114,31 @@ def test_distance_opponent_heads_for_the_nearest_station_when_low():
     assert engine.results[0].laps_done == track.laps
 
 
+def test_distance_opponent_skips_the_station_when_its_fuel_covers_the_race():
+    track = tiny_track(has_bypass=True)
+    engine = run(one_racer(track, make_driver("distance", track), rules_with_start_fuel(24)))
+
+    # Two bypass laps cost 12 each: under the threshold, but enough to finish.
+    assert refuel_vertices(engine) == []
+    assert engine.results[0].laps_done == track.laps
+
+
+def test_shortcut_opponent_falls_back_to_the_main_route_when_its_shortcut_closes():
+    track = tiny_track(has_bypass=True)
+    engine = one_racer(track, make_driver("shortcut", track))
+    engine.start()
+    driver = engine.slots[0].driver
+    racer = engine.slots[0].racer
+
+    # At checkpoint 2 on the first lap, it plans the bypass 2 -> 0, which then closes.
+    racer.current_vertex = 2
+    driver.route = [2, 3, 0, 1, 2, 3]
+    assert driver.choose_next_edge(engine, racer) == 6
+
+    track.graph.set_edge_status(6, EdgeStatus.BLOCKED)
+    assert driver.choose_next_edge(engine, racer) == 2
+
+
 def test_detour_is_driven_backwards_when_the_road_is_crossed_the_other_way():
     track = load_track(TRACKS_DIR / "circuit_city.json")
     main_route, detours = stored_routes(track)
