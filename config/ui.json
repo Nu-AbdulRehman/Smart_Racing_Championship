@@ -133,6 +133,102 @@
     "podium_floor": 600,
     "name_size": 16
   },
+  "explorer": {
+    "rejected_track": "rejected_candidate",
+    "panel_width": 420,
+    "table_height": 190,
+    "margin": 20,
+    "pick_radius": 22,
+    "drag_threshold": 6,
+    "max_alternatives": 4,
+    "alternative_max_len": 40,
+    "alternative_step_budget": 10000,
+    "marks": {
+      "line_width": 2,
+      "route_width": 3,
+      "cycle_width": 1,
+      "dot_radius": 3,
+      "ring_gap": 3,
+      "label_offset": [
+        10,
+        4
+      ]
+    },
+    "weight_range": [
+      0.0,
+      1.0,
+      0.05
+    ],
+    "pickup_budget_tenths": 80,
+    "fuel_seconds_per_unit": 0.05,
+    "title_size": 30,
+    "text_size": 14,
+    "line_gap": 19,
+    "section_gap": 12,
+    "slider_gap": 30,
+    "table": {
+      "row_height": 21,
+      "label_size": 13
+    },
+    "columns": [
+      [
+        "route",
+        190
+      ],
+      [
+        "dist",
+        66
+      ],
+      [
+        "time s",
+        62
+      ],
+      [
+        "fuel",
+        52
+      ],
+      [
+        "diff",
+        44
+      ],
+      [
+        "c.dist",
+        66
+      ],
+      [
+        "c.time",
+        66
+      ],
+      [
+        "c.fuel",
+        66
+      ],
+      [
+        "c.risk",
+        66
+      ],
+      [
+        "c.obst",
+        66
+      ],
+      [
+        "total",
+        66
+      ]
+    ],
+    "short_names": {
+      "balanced": "BAL",
+      "speed": "SPD",
+      "economy": "ECO",
+      "safety": "SAFE",
+      "custom": "CUST",
+      "alternative": "DFS ALT"
+    },
+    "max_reasons": 3,
+    "max_listed_stops": 6,
+    "max_line_chars": 58,
+    "fuel_label_offset": 34
+  },
   "racing": {
     "zoom": 1.2,
     "countdown_seconds": 3,

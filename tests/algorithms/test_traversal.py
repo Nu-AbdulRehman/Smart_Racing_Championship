@@ -25,6 +25,7 @@ from tests.algorithms.graph_helpers import (
 )
 
 TINY_TRACK = Path(__file__).resolve().parents[1] / "data" / "tiny_track.json"
+TRACKS = Path(__file__).resolve().parents[2] / "data" / "tracks"
 
 
 def test_single_vertex():
@@ -150,6 +151,26 @@ def test_bounded_paths_respect_caps():
     assert len(bounded_simple_paths(graph, 0, 3, max_paths=2)) == 2
     assert bounded_simple_paths(graph, 0, 3, max_len=1) == [[4]]
     assert bounded_simple_paths(graph, 2, 2) == [[]]
+
+
+def test_step_budget_stops_the_path_search_early():
+    graph = build_graph(4, [(0, 1), (1, 3), (0, 2), (2, 3), (0, 3)])
+    counters = Counters()
+
+    paths = bounded_simple_paths(graph, 0, 3, max_steps=2, counters=counters)
+
+    assert counters.counts["edges_examined"] == 2
+    assert len(paths) < 3
+    assert bounded_simple_paths(graph, 0, 3, max_steps=1000) == bounded_simple_paths(graph, 0, 3)
+
+
+def test_step_budget_keeps_the_city_worst_pair_fast():
+    track = load_track(TRACKS / "circuit_city.json")
+    counters = Counters()
+
+    bounded_simple_paths(track.graph, 5, 31, max_paths=4, max_steps=10_000, counters=counters)
+
+    assert counters.counts["edges_examined"] <= 10_000
 
 
 def test_counters_and_tracer_record_steps():

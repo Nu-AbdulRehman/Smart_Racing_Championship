@@ -148,9 +148,10 @@ def compare_routes(
     presets: dict[str, CostModel],
     counters: Counters | None = None,
     tracer: Tracer | None = None,
+    max_steps: int | None = None,
 ) -> list[RouteOption]:
     """The Dijkstra optimum under each preset (merged when equal), then one DFS alternative.
-    Time O(P * (V+E) log V) plus the bounded DFS enumeration."""
+    Time O(P * (V+E) log V) plus the DFS enumeration, capped at max_steps edge checks."""
     options: list[RouteOption] = []
 
     for name, model in presets.items():
@@ -158,7 +159,8 @@ def compare_routes(
         if found.is_found:
             add_option(g, options, name, found.path_edges, presets)
 
-    for path in bounded_simple_paths(g, src, dst, counters=counters, tracer=tracer):
+    paths = bounded_simple_paths(g, src, dst, counters=counters, tracer=tracer, max_steps=max_steps)
+    for path in paths:
         if find_option(options, path) is None:
             add_option(g, options, "alternative", path, presets)
             break
