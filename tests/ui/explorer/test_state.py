@@ -36,7 +36,7 @@ def test_every_feature_has_data_on_every_circuit(name):
     assert state.selected_option() is not None
 
 
-@pytest.mark.parametrize("name", HAND_MADE)
+@pytest.mark.parametrize("name", CIRCUITS)
 def test_race_plan_and_resource_advice_are_feasible(name):
     state = explorer(name)
     advice = state.advice
@@ -54,11 +54,11 @@ def test_race_plan_and_resource_advice_are_feasible(name):
     assert spent <= advice.budget
 
 
-def test_generated_circuit_reports_why_its_refuel_plan_fails():
-    advice = explorer("generated").advice
+@pytest.mark.parametrize("preset", ["balanced", "speed", "economy", "safety"])
+def test_generated_circuit_refuels_on_every_preset(preset):
+    advice = explorer("generated", preset=preset).advice
 
-    assert advice.refuel.is_feasible or advice.refuel.reason
-    assert advice.optimal_value >= advice.quick_value
+    assert advice.refuel.is_feasible, advice.refuel.reason
 
 
 def test_city_default_pair_shows_speed_and_safety_on_different_routes():
