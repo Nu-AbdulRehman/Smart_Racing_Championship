@@ -1,9 +1,9 @@
 {
-  "area": {"width": 1600, "height": 1000, "margin": 80},
-  "points": {"count": 34, "min_distance": 130, "max_tries": 4000},
+  "area": {"width": 1120, "height": 700, "margin": 80},
+  "points": {"count": 34, "min_distance": 91, "max_tries": 4000},
   "candidates": {"k_nearest": 4},
   "extras": {"min_fraction": 0.2, "max_fraction": 0.3, "max_degree": 4},
-  "shortcuts": {"count": 2, "min_graph_gap": 3, "max_length": 420, "difficulty": 4},
+  "shortcuts": {"count": 2, "min_graph_gap": 3, "max_length": 294, "difficulty": 4},
   "one_way": {"fraction": 0.1},
   "roads": {
     "length_factor_min": 1.0,
@@ -15,9 +15,9 @@
     "obstacle_penalty_max": 0.6
   },
   "placement": {
-    "checkpoint_count": 12,
+    "checkpoint_count": 10,
     "checkpoint_min_gap": 2,
-    "checkpoint_max_gap": 4,
+    "checkpoint_max_gap": 3,
     "max_fuel_gap_legs": 3,
     "nitro_count": 1,
     "obstacle_count": 2,
@@ -38,6 +38,7 @@
     "min_difficulty_levels": 3,
     "min_laps": 2,
     "alternative_search_paths": 20,
-    "alternative_search_length": 40
+    "alternative_search_length": 40,
+    "max_race_seconds": 560.0
   }
 }

@@ -29,5 +29,5 @@ dijkstra,circuit_mountain,20,22,41148,196,195,417
 astar,circuit_mountain,20,22,38547,176,181,380
 dijkstra,circuit_city,32,56,118277,335,433,809
 astar,circuit_city,32,56,68098,155,280,465
-dijkstra,circuit_generated,34,43,165497,309,357,699
-astar,circuit_generated,34,43,245414,248,306,582
+dijkstra,circuit_generated,34,42,186223,370,431,829
+astar,circuit_generated,34,42,250131,220,305,547

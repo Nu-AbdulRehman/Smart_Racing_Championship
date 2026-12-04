@@ -88,7 +88,7 @@ Prim(vertices, candidates):
 
 The generator places items in three searches. Each search tries a choice, checks the pruning rules, goes deeper, and undoes the choice if nothing below it fits.
 
-1. **Checkpoints.** Choose the next checkpoint among vertices 2–4 edges from the previous one. *Prune:* the vertex is already used or reserved as a dead end. *Prune:* the last checkpoint has no way back to start.
+1. **Checkpoints.** Choose the next checkpoint among vertices 2–3 edges from the previous one. *Prune:* the vertex is already used or reserved as a dead end. *Prune:* the last checkpoint has no way back to start.
 2. **Fuel stations.** Find the first run of 3 consecutive legs with no station (counting the wrap into the next lap), and try only the route vertices in that run. *Prune:* the run has no free vertex. Any valid placement must cover that run, so restricting the choice there loses no solutions.
 3. **Obstacles.** Choose a combination of edges, where each level only looks at edges after the previous pick. *Prune:* the edge is a bridge or a shortcut (an obstacle there could cut off part of the track). *Prune:* it shares a junction with another obstacle (they must be at least 2 edges apart).
 

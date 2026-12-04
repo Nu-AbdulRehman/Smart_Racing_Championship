@@ -8,7 +8,7 @@ from pathlib import Path
 
 from srace.algorithms.refuel import RefuelPlan, RouteStop, plan_refuel
 from srace.algorithms.routing import RouteRequest, plan_route
-from srace.algorithms.shortest_path import dijkstra
+from srace.algorithms.shortest_path import CostFn, dijkstra
 from srace.algorithms.traversal import (
     bfs,
     bounded_simple_paths,
@@ -40,6 +40,7 @@ class ValidatorLimits:
     min_laps: int
     alternative_search_paths: int
     alternative_search_length: int
+    max_race_seconds: float
 
 
 @dataclass(slots=True)
@@ -72,6 +73,7 @@ def validate_track(
     if check_leg_reachability(track.graph, legs, report):
         check_alternatives(track.graph, legs, limits, report)
         check_refuel(track, fuel, report)
+        check_race_time(track, fuel, limits, report)
 
         if presets is not None:
             check_preset_refuel(track, fuel, presets, report)
@@ -198,8 +200,13 @@ def distance_cost(edge: Edge) -> float:
     return edge.distance
 
 
-def race_route(track: Track) -> list[int] | None:
-    """Edge ids of the shortest-distance route over every lap, or None if a leg fails."""
+def time_cost(edge: Edge) -> float:
+    return edge.base_time
+
+
+def race_route(track: Track, cost_fn: CostFn = distance_cost) -> list[int] | None:
+    """Edge ids of the cheapest route over every lap (shortest by default), or None if a leg
+    fails."""
     lap = [track.lap_boundary_vertex] + track.checkpoint_sequence + [track.lap_boundary_vertex]
     stops = [track.start_vertex] + track.checkpoint_sequence + [track.lap_boundary_vertex]
 
@@ -208,7 +215,7 @@ def race_route(track: Track) -> list[int] | None:
 
     route = []
     for index in range(len(stops) - 1):
-        leg = dijkstra(track.graph, stops[index], stops[index + 1], distance_cost)
+        leg = dijkstra(track.graph, stops[index], stops[index + 1], cost_fn)
         if not leg.is_found:
             return None
 
@@ -233,6 +240,36 @@ def check_refuel(track: Track, fuel: FuelRules, report: ValidationReport) -> Non
     plan = route_refuel_plan(track, route, fuel)
     if not plan.is_feasible:
         report.fail(f"no feasible refuel plan: {plan.reason}")
+
+
+def estimated_race_time(track: Track, fuel: FuelRules) -> float | None:
+    """Driving time on the quickest race route at normal speed, plus refuelling stops.
+    Road events are left out, so a real race runs a few percent longer."""
+    route = race_route(track, time_cost)
+    if route is None:
+        return None
+
+    total = 0.0
+    for edge_id in route:
+        total += track.graph.edges[edge_id].base_time
+
+    plan = route_refuel_plan(track, route, fuel)
+    if plan.is_feasible:
+        total += plan.total_stop_time
+
+    return total
+
+
+def check_race_time(
+    track: Track, fuel: FuelRules, limits: ValidatorLimits, report: ValidationReport
+) -> None:
+    """The race ends at a hard cap while nobody has finished, so a lap must leave room."""
+    estimate = estimated_race_time(track, fuel)
+    if estimate is None or estimate <= limits.max_race_seconds:
+        return
+
+    limit = limits.max_race_seconds
+    report.fail(f"estimated race time {estimate:.0f} s, over the {limit:.0f} s limit")
 
 
 def preset_models(track: Track, fuel: FuelRules, presets: PresetBook) -> dict[str, CostModel]:
