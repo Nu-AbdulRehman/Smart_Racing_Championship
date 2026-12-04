@@ -78,6 +78,7 @@ def test_registered_racing_screen_plays_the_round(app):
     play_round(app, dashboard)
 
     assert opened[0]["seed"] == 7
+    assert opened[0]["championship"] is dashboard.championship
     assert dashboard.championship.entry(0).points == 25 + 1
 
 

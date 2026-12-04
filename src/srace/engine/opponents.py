@@ -50,6 +50,29 @@ def stored_routes(track: Track) -> tuple[list[int], dict[int, list[int]]]:
     return list(routes.get("main", [])), detours
 
 
+def is_drivable_from(graph: Graph, edge_ids: list[int], here: int) -> bool:
+    for edge_id in edge_ids:
+        edge = graph.edges[edge_id]
+        if not leaves_from(edge, here):
+            return False
+
+        here = edge.other(here)
+
+    return True
+
+
+def detour_from(graph: Graph, detour: list[int], here: int) -> list[int] | None:
+    """The stored detour, driven backwards when the route crosses its road the other way."""
+    if is_drivable_from(graph, detour, here):
+        return detour
+
+    backwards = list(reversed(detour))
+    if is_drivable_from(graph, backwards, here):
+        return backwards
+
+    return None
+
+
 class FixedRouteAI(Driver):
     """Opponent 1: the stored main route every lap; the stored detour round a blocked road,
     otherwise it waits for the road to clear."""
@@ -70,13 +93,17 @@ class FixedRouteAI(Driver):
             return None
 
         is_blocked = race.graph.is_blocked(race.graph.edges[self.route[0]])
-        if is_blocked and not self.take_detour(race.graph):
+        if is_blocked and not self.take_detour(race.graph, racer.current_vertex):
             return None
 
         return self.route[0]
 
-    def take_detour(self, graph: Graph) -> bool:
+    def take_detour(self, graph: Graph, here: int) -> bool:
         detour = self.detours.get(self.route[0])
+        if detour is None:
+            return False
+
+        detour = detour_from(graph, detour, here)
         if detour is None:
             return False
 

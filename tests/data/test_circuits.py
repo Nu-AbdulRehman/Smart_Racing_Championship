@@ -65,6 +65,30 @@ def test_main_route_and_detours_are_drivable(file_name):
         assert detour
 
 
+def first_entries(track) -> dict[int, int]:
+    """The vertex where the main route first enters each of its edges."""
+    entries = {}
+    here = track.start_vertex
+
+    for edge_id in track.opponent_routes["main"]:
+        entries.setdefault(edge_id, here)
+        here = track.graph.edges[edge_id].other(here)
+
+    return entries
+
+
+@pytest.mark.parametrize("file_name", HAND_MADE)
+def test_each_detour_joins_the_ends_of_its_blocked_road(file_name):
+    track = load_track(TRACKS / file_name)
+    entries = first_entries(track)
+
+    for blocked, detour in track.opponent_routes["detours"].items():
+        start = entries[int(blocked)]
+        end = track.graph.edges[int(blocked)].other(start)
+
+        assert drive(track, start, detour)[-1] == end
+
+
 @pytest.mark.parametrize("file_name", HAND_MADE)
 def test_event_script_targets_exist_and_kinds_match_rules(file_name):
     track = load_track(TRACKS / file_name)
