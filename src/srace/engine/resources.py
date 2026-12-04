@@ -4,6 +4,7 @@ Every fuel figure comes from edge_fuel, so the planner and the race always agree
 import math
 
 from srace.algorithms.refuel import RefuelPlan, RouteStop, plan_refuel
+from srace.algorithms.shortest_path import dijkstra
 from srace.core.graph import Edge, EffectiveEdge, Graph, VertexType
 from srace.core.models import Racer
 from srace.core.rules import Rules
@@ -30,6 +31,21 @@ def is_fuel_low(racer: Racer, rules: Rules) -> bool:
 def is_open_station(graph: Graph, vertex_id: int) -> bool:
     vertex = graph.vertices[vertex_id]
     return vertex.type == VertexType.FUEL_STATION and vertex.active
+
+
+def has_station_in_reach(graph: Graph, vertex_id: int, fuel: int, rules: Rules) -> bool:
+    """True when another open station can be reached over open roads on the fuel left."""
+
+    def fuel_cost(edge: Edge) -> float:
+        return edge_fuel(edge, graph.effective(edge), rules, False)
+
+    used_to_reach = dijkstra(graph, vertex_id, None, fuel_cost).distances
+
+    for station_id, used in used_to_reach.items():
+        if station_id != vertex_id and used <= fuel and is_open_station(graph, station_id):
+            return True
+
+    return False
 
 
 def route_fuel(graph: Graph, route_edges: list[int], rules: Rules) -> int:

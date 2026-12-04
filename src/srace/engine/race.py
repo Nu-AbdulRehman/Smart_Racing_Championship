@@ -3,7 +3,7 @@ Each tick: apply due events, re-plan once, move every car, check the finish, pub
 
 from srace.algorithms.routing import RouteRequest
 from srace.core.effects import EffectResolver
-from srace.core.graph import VertexType
+from srace.core.graph import Edge, VertexType
 from srace.core.models import Racer, RaceResult, RacerStatus
 from srace.core.rules import Rules
 from srace.core.track_io import Track
@@ -199,8 +199,12 @@ class RaceEngine:
             return
 
         wants_nitro = self.pit.wants_new_nitro(slot, self)
-        is_nitro = slot.is_nitro_on or wants_nitro
-        cost = resources.edge_fuel(edge, self.graph.effective(edge), self.rules, is_nitro)
+        cost = self.entry_cost(slot, edge, wants_nitro)
+
+        # Nitro is optional, so a tank short only for the nitro rate drives on without it.
+        if wants_nitro and racer.fuel < cost:
+            wants_nitro = False
+            cost = self.entry_cost(slot, edge, wants_nitro)
 
         if racer.fuel < cost:
             self.handle_no_fuel(slot)
@@ -213,6 +217,10 @@ class RaceEngine:
         racer.edge_id = edge_id
         racer.edge_progress = 0.0
         self.resume(slot)
+
+    def entry_cost(self, slot: RacerSlot, edge: Edge, wants_nitro: bool) -> int:
+        is_nitro = slot.is_nitro_on or wants_nitro
+        return resources.edge_fuel(edge, self.graph.effective(edge), self.rules, is_nitro)
 
     def slot_of(self, racer_id: int) -> RacerSlot:
         for slot in self.slots:
@@ -243,7 +251,8 @@ class RaceEngine:
         racer.wait_started_at = None
 
     def handle_no_fuel(self, slot: RacerSlot) -> None:
-        """Refuel at an open station, wait at a closed one, otherwise retire."""
+        """Refuel at an open station, wait at a closed one or while an open station is in reach,
+        otherwise retire."""
         racer = slot.racer
         here = racer.current_vertex
 
@@ -253,6 +262,10 @@ class RaceEngine:
 
         if self.graph.vertices[here].type == VertexType.FUEL_STATION:
             self.wait(slot, "station closed")
+            return
+
+        if resources.has_station_in_reach(self.graph, here, racer.fuel, self.rules):
+            self.wait(slot, "not enough fuel for this road")
             return
 
         self.publish(GameEventType.OUT_OF_FUEL, racer.racer_id, vertex_id=here)
