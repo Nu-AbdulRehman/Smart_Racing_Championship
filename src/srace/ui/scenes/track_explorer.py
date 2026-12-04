@@ -6,9 +6,11 @@ from dataclasses import asdict
 
 import pygame
 
+from srace.core.graph import EdgeStatus
 from srace.ui.camera import Camera
 from srace.ui.explorer.analysis import nearest_edge, nearest_vertex
-from srace.ui.explorer.panels import draw_lines, panel_lines, vertex_name
+from srace.ui.explorer.effects import ExplorerEffects
+from srace.ui.explorer.panels import band_title, draw_lines, panel_lines, vertex_name
 from srace.ui.explorer.state import CUSTOM, WEIGHT_NAMES, load_explorer_state
 from srace.ui.explorer.view import draw_map
 from srace.ui.menu_data import available_circuits
@@ -58,6 +60,7 @@ class TrackExplorerScene(Scene):
         self.layout(self.app.screen.get_size())
         self.camera = Camera(self.app.config["camera"], self.map_rect.size)
         self.camera.fit(*self.renderer.bounds)
+        self.effects = ExplorerEffects(self.app, self.state.graph, self.camera, self.seed)
 
     def layout(self, size: tuple[int, int]) -> None:
         width, height = size
@@ -90,7 +93,9 @@ class TrackExplorerScene(Scene):
 
     def make_slider(self, position: tuple[int, int], name: str, widgets_config: dict) -> Slider:
         def change(value: float) -> None:
+            before = self.state.selected_path()
             self.state.set_weight(name, value)
+            self.effects.route_changed(before, self.state.selected_path(), "Custom route")
 
         value = getattr(self.state.custom_weights, name)
         value_range = tuple(self.config["weight_range"])
@@ -120,8 +125,7 @@ class TrackExplorerScene(Scene):
         elif key in ZOOM_OUT_KEYS:
             self.camera.zoom_out()
         elif key == pygame.K_p:
-            self.state.cycle_preset()
-            self.app.play_ui("ui_click")
+            self.change_preset()
         elif key == pygame.K_c:
             self.next_circuit()
         elif key == pygame.K_x:
@@ -175,12 +179,22 @@ class TrackExplorerScene(Scene):
         if vertex_id is None:
             return
 
+        before = self.state.selected_path()
         if is_source:
             self.state.select_source(vertex_id)
         else:
             self.state.select_target(vertex_id)
 
-        self.app.play_ui("ui_click")
+        self.announce_route(before, f"Route to {vertex_name(self.state.target)}")
+
+    def announce_route(self, before: list[int], label: str) -> None:
+        if not self.effects.route_changed(before, self.state.selected_path(), label):
+            self.app.play_ui("ui_click")
+
+    def change_preset(self) -> None:
+        before = self.state.selected_path()
+        self.state.cycle_preset()
+        self.announce_route(before, f"{self.state.preset} route")
 
     def toggle_road_at(self, screen_position: tuple[int, int]) -> None:
         if not self.map_rect.collidepoint(screen_position):
@@ -191,8 +205,13 @@ class TrackExplorerScene(Scene):
         if edge_id is None:
             return
 
+        # The road event goes last, so its event line is the one left showing.
+        before = self.state.selected_path()
         self.state.toggle_road(edge_id)
-        self.app.play_ui("reroute")
+        self.effects.route_changed(before, self.state.selected_path(), "Reroute")
+
+        is_blocked = self.state.graph.edges[edge_id].status == EdgeStatus.BLOCKED
+        self.effects.road_toggled(edge_id, is_blocked)
 
     def next_circuit(self) -> None:
         index = -1
@@ -236,12 +255,17 @@ class TrackExplorerScene(Scene):
 
         self.camera.update(dt, self.rng)
         self.focus.update(dt)
+        self.effects.update(dt)
 
     def draw(self, surface: pygame.Surface) -> None:
         theme = self.app.theme
         surface.fill(theme["bg.base"])
 
-        draw_map(surface.subsurface(self.map_rect), self.renderer, self.camera, self.state)
+        map_surface = surface.subsurface(self.map_rect)
+        fraction = self.effects.redraw_fraction()
+        draw_map(map_surface, self.renderer, self.camera, self.state, fraction)
+
+        self.effects.draw(map_surface)
         self.draw_map_text(surface)
 
         top_left = (self.panel_left, self.config["margin"])
@@ -262,21 +286,11 @@ class TrackExplorerScene(Scene):
         pygame.draw.line(surface, theme["hud.rule"], (right, 0), (right, bottom))
         pygame.draw.line(surface, theme["hud.rule"], (0, bottom), (surface.get_width(), bottom))
 
-    def band_title(self) -> tuple[str, str]:
-        state = self.state
-        source = vertex_name(state.source)
-        target = vertex_name(state.target)
-
-        if not state.is_target_reachable():
-            return f"NO ROUTE: {target} CANNOT BE REACHED FROM {source}", "accent.text"
-
-        return f"ROUTES TO {target}, COST TERMS UNDER {state.preset.upper()}", "text"
-
     def draw_band(self, surface: pygame.Surface) -> None:
         theme = self.app.theme
         size = self.config["text_size"]
 
-        text, token = self.band_title()
+        text, token = band_title(self.state)
         surface.blit(
             theme.text(text, "display", size, token), (self.config["margin"], self.band_top)
         )

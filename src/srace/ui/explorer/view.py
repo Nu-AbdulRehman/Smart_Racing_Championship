@@ -4,6 +4,7 @@ dead ends, reachability and the planned fuel stops. State is shown by shape, not
 import pygame
 
 from srace.ui.camera import Camera
+from srace.ui.explorer.effects import route_part
 from srace.ui.explorer.state import ExplorerState
 from srace.ui.lab.graph_view import draw_edges
 from srace.ui.track_paint import edge_points
@@ -35,9 +36,14 @@ def draw_label(
 
 
 def draw_routes(
-    surface: pygame.Surface, renderer: TrackRenderer, camera: Camera, state: ExplorerState
+    surface: pygame.Surface,
+    renderer: TrackRenderer,
+    camera: Camera,
+    state: ExplorerState,
+    fraction: float,
 ) -> None:
-    """Other preset routes as thin neutral lines, the active preset's route as accent dots."""
+    """Other preset routes as thin neutral lines, the active preset's route as accent dots.
+    A fresh route is drawn only up to fraction of its length, so it grows from FROM."""
     selected = state.selected_option()
     theme = renderer.theme
     marks = state.config["marks"]
@@ -48,9 +54,10 @@ def draw_routes(
             draw_edges(surface, theme, renderer, camera, option.path_edges, "text.muted", width)
 
     if selected is not None:
+        shown = route_part(selected.path_edges, fraction)
         width = marks["route_width"]
-        draw_edges(surface, theme, renderer, camera, selected.path_edges, "accent", width)
-        renderer.draw_route(surface, camera, selected.path_edges)
+        draw_edges(surface, theme, renderer, camera, shown, "accent", width)
+        renderer.draw_route(surface, camera, shown)
 
 
 def draw_cycle(
@@ -137,13 +144,17 @@ def draw_fuel_stops(
 
 
 def draw_map(
-    surface: pygame.Surface, renderer: TrackRenderer, camera: Camera, state: ExplorerState
+    surface: pygame.Surface,
+    renderer: TrackRenderer,
+    camera: Camera,
+    state: ExplorerState,
+    route_fraction: float = 1.0,
 ) -> None:
     """Everything on the map, back to front. Reads the state; never changes it."""
     renderer.draw(surface, camera)
 
     draw_cycle(surface, renderer, camera, state)
-    draw_routes(surface, renderer, camera, state)
+    draw_routes(surface, renderer, camera, state, route_fraction)
     draw_vertices(surface, renderer, camera, state)
 
     draw_fuel_stops(surface, renderer, camera, state)

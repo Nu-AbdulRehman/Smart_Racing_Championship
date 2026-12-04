@@ -3,7 +3,7 @@ import pytest
 
 from srace.core.graph import EdgeStatus
 from srace.ui.app import App
-from srace.ui.explorer.panels import panel_lines
+from srace.ui.explorer.panels import band_title, panel_lines
 from srace.ui.scenes.main_menu import MainMenuScene
 from srace.ui.scenes.placeholder import PlaceholderScene
 from srace.ui.scenes.quick_race import QuickRaceScene
@@ -102,7 +102,7 @@ def test_closing_a_road_warns_that_the_target_is_cut_off(app):
 
     assert road.status == EdgeStatus.BLOCKED
     assert "WARNING: V20 CANNOT BE REACHED FROM V0" in texts(scene)
-    assert scene.band_title()[1] == "accent.text"
+    assert band_title(scene.state)[1] == "accent.text"
 
 
 def test_sliders_change_the_custom_preset(app):
