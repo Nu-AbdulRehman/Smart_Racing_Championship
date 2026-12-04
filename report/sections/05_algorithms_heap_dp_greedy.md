@@ -13,7 +13,7 @@ The heap is a **data structure**, not one of the algorithms the game is graded o
 
 ### 5.9 Event scheduler (`engine/scheduler.EventScheduler`)
 
-The scheduler is a MinHeap of race events keyed by (trigger time, priority, insertion sequence), with priorities from section 4.3.
+The scheduler is a MinHeap of race events keyed by (trigger time, priority, insertion sequence), with priorities from section 4.4.
 
 ```
 schedule(event):
@@ -52,7 +52,7 @@ answer: least dp[m][f]; ties keep the most fuel left. Follow the stored choices 
 
 **Complexity.** O(m · C · P) time and O(m · C) space.
 
-**The fuel unit.** Fuel is counted in whole units, rounded up per edge (section 4.3), so C = 100 gives 101 states per stop. Counting in tenths would make C = 1,000 and P = 400: ten times the states and ten times the purchase choices per state, about 100× the work. Experiment 3 measures 39× to 94× (some states are unreachable): a 40-stop plan takes 6 ms in whole units and 0.48 s in tenths. Whole units keep the planner fast enough to run mid-race. Rounding each edge up costs at most one unit per edge, and always in the safe direction.
+**The fuel unit.** Fuel is counted in whole units, rounded up per edge (section 4.4), so C = 100 gives 101 states per stop. Counting in tenths would make C = 1,000 and P = 400: ten times the states and ten times the purchase choices per state, about 100× the work. Experiment 3 measures 39× to 94× (some states are unreachable): a 40-stop plan takes 6 ms in whole units and 0.48 s in tenths. Whole units keep the planner fast enough to run mid-race. Rounding each edge up costs at most one unit per edge, and always in the safe direction.
 
 ### 5.11 0/1 knapsack DP (`knapsack.dp_knapsack`)
 

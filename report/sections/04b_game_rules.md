@@ -1,4 +1,4 @@
-### 4.3 Game rules
+### 4.4 Game rules
 
 Every rule constant lives in `config/rules.json` and is loaded once into frozen dataclasses (`core/rules.py`). No number below is written in the code.
 
