@@ -6,13 +6,15 @@ import pygame
 from srace.core.rules import load_rules
 from srace.core.track_io import load_track
 from srace.engine.bus import EventBus
+from srace.engine.championship import Championship
+from srace.engine.race import RaceEngine
 from srace.fx.sfx_director import SFXDirector
 from srace.ui.camera import Camera
 from srace.ui.lab import data_replay, graph_replay
 from srace.ui.lab.data_views import TableGrid, draw_bars, draw_greedy, draw_heap, draw_table
 from srace.ui.lab.graph_view import draw_graph_state
-from srace.ui.lab.inputs import build_inputs
-from srace.ui.lab.pseudocode import PSEUDOCODE, active_line
+from srace.ui.lab.live import LabData
+from srace.ui.lab.panel import draw_panel, last_step
 from srace.ui.lab.runs import ALGORITHMS, LabRun, run_algorithm
 from srace.ui.layout import draw_hint
 from srace.ui.menu_data import TRACKS_DIR, available_circuits
@@ -20,14 +22,17 @@ from srace.ui.scenes.base import Scene
 from srace.ui.track_renderer import TrackRenderer
 
 ALGORITHM_KEYS = list(ALGORITHMS)
-HINT = "[ ] algorithm   C circuit   Space play   Left/Right step   +/- speed   Home/End   Esc back"
+HINT = "[ ] algorithm   C circuit   S data   Space play   Left/Right step   +/- speed   Esc back"
 
 
 class AlgorithmLabScene(Scene):
-    def __init__(self, app) -> None:
+    def __init__(
+        self, app, race: RaceEngine | None = None, championship: Championship | None = None
+    ) -> None:
+        """A Racing or Dashboard screen can pass its live race or championship to step through."""
         super().__init__(app)
         self.lab = app.config["lab"]
-        self.rules = load_rules()
+        self.data = LabData(self.lab, load_rules(), race, championship)
         self.circuits = available_circuits()
 
         self.algorithm_index = 0
@@ -61,19 +66,23 @@ class AlgorithmLabScene(Scene):
             return
 
         path = TRACKS_DIR / f"circuit_{self.circuits[self.circuit_index]}.json"
-        track = load_track(path)
-        inputs = build_inputs(track, self.app.settings["seed"], self.rules, self.lab)
+        inputs = self.data.inputs(load_track(path), self.app.settings["seed"])
 
-        self.renderer = TrackRenderer(track, self.app.theme, self.app.config["track"])
+        self.renderer = TrackRenderer(inputs.track, self.app.theme, self.app.config["track"])
         self.runs = run_algorithm(self.algorithm, inputs)
         self.step_index = 0
         self.is_playing = False
+
+    def change_source(self) -> None:
+        self.data.next_source()
+        self.load()
 
     def change_algorithm(self, offset: int) -> None:
         self.algorithm_index = (self.algorithm_index + offset) % len(ALGORITHM_KEYS)
         self.load()
 
     def change_circuit(self) -> None:
+        self.data.race = None
         self.circuit_index = (self.circuit_index + 1) % max(len(self.circuits), 1)
         self.load()
 
@@ -90,7 +99,7 @@ class AlgorithmLabScene(Scene):
             self.sounds.lab_step("done", progress)
             return
 
-        step = self.last_step(self.runs[-1])
+        step = last_step(self.runs[-1], self.step_index)
         if step is not None:
             self.sounds.lab_step(step.kind, progress)
 
@@ -108,6 +117,7 @@ class AlgorithmLabScene(Scene):
             pygame.K_RIGHTBRACKET: self.next_algorithm,
             pygame.K_LEFTBRACKET: self.previous_algorithm,
             pygame.K_c: self.change_circuit,
+            pygame.K_s: self.change_source,
             pygame.K_EQUALS: self.faster,
             pygame.K_PLUS: self.faster,
             pygame.K_KP_PLUS: self.faster,
@@ -182,7 +192,7 @@ class AlgorithmLabScene(Scene):
         view = pygame.Rect(0, 72, self.lab["panel_left"], surface.get_height() - 120)
         self.draw_runs(surface, view)
         self.draw_header(surface)
-        self.draw_panel(surface)
+        draw_panel(surface, theme, self.lab, self.runs, self.step_index)
         draw_hint(surface, theme, self.app.config["menu"], HINT)
 
     def draw_runs(self, surface: pygame.Surface, view: pygame.Rect) -> None:
@@ -247,61 +257,10 @@ class AlgorithmLabScene(Scene):
         title = ALGORITHMS[self.algorithm][0].upper()
         surface.blit(theme.text(title, "display_bold", 40, "text"), (24, 16))
 
-        circuit = self.circuits[self.circuit_index].upper()
+        circuit = self.renderer.track.name.upper()
+        source = self.data.title
         speed = self.lab["speeds"][self.speed_index]
         status = "PLAYING" if self.is_playing else "PAUSED"
-        detail = (
-            f"{circuit}   STEP {self.step_index}/{self.total_steps}   {speed} STEPS/S   {status}"
-        )
+        step = f"STEP {self.step_index}/{self.total_steps}"
+        detail = f"{circuit}   {source}   {step}   {speed} STEPS/S   {status}"
         surface.blit(theme.text(detail, "display", 18, "text.muted"), (300, 32))
-
-    def last_step(self, run: LabRun):
-        index = min(self.step_index, len(run.steps))
-        if index == 0:
-            return None
-
-        return run.steps[index - 1]
-
-    def draw_panel(self, surface: pygame.Surface) -> None:
-        theme = self.app.theme
-        left = self.lab["panel_left"] + 16
-        top = 96
-        run = self.runs[-1]
-        step = self.last_step(run)
-
-        highlighted = -1
-        if step is not None:
-            highlighted = active_line(run.algorithm, step.kind, step.payload)
-
-        for line_number, line in enumerate(PSEUDOCODE[run.algorithm]):
-            token = "text" if line_number == highlighted else "text.muted"
-            if line_number == highlighted:
-                pygame.draw.rect(surface, theme["accent"], (left - 10, top + 2, 3, 18))
-
-            surface.blit(theme.text(line, "body", self.lab["code_size"], token), (left, top))
-            top += 24
-
-        top += 24
-        self.draw_counters(surface, left, top)
-
-    def draw_counters(self, surface: pygame.Surface, left: int, top: int) -> None:
-        theme = self.app.theme
-
-        for run in self.runs:
-            step = self.last_step(run)
-            counts = step.counters if step is not None else {}
-            heading = ALGORITHMS[run.algorithm][0].upper() + " COUNTERS"
-            surface.blit(
-                theme.text(heading, "display", self.lab["counter_size"], "text.muted"), (left, top)
-            )
-            top += 24
-
-            for name, value in counts.items():
-                line = f"{name.replace('_', ' ').upper()}  {value}"
-                surface.blit(
-                    theme.text(line, "display_bold", self.lab["counter_size"] + 3, "text"),
-                    (left, top),
-                )
-                top += 24
-
-            top += 12

@@ -85,8 +85,15 @@ class DashboardScene(Scene):
         )
 
         self.next_button = Button(self.app.theme, config, (left, top + 92), "Next race", self.ask)
+        lab = Button(self.app.theme, config, (left + 240, top + 92), "Lab", self.open_lab)
         back = Button(self.app.theme, config, (left, top + 138), "Back", self.app.pop)
-        self.focus = FocusList([self.next_button, sort_picker, k_slider, back], self.app.play_ui)
+
+        widgets = [self.next_button, lab, sort_picker, k_slider, back]
+        self.focus = FocusList(widgets, self.app.play_ui)
+
+    def open_lab(self) -> None:
+        """Steps the sorts and top-k through these standings in the Algorithm Lab."""
+        self.app.open_screen("algorithm_lab", championship=self.championship)
 
     def pick(self, index: int) -> None:
         self.sort_index = index

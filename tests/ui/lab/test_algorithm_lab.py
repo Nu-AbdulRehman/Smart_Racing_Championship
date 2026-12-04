@@ -70,3 +70,40 @@ def test_side_by_side_runs_dijkstra_and_astar(lab):
     names = [run.algorithm for run in lab.runs]
     assert names == ["dijkstra", "astar"]
     assert lab.runs[0].result.cost == pytest.approx(lab.runs[1].result.cost)
+
+
+def test_s_cycles_seeded_race_and_standings_data(lab):
+    titles = [lab.data.title]
+    for _ in range(3):
+        press(lab, pygame.K_s)
+        titles.append(lab.data.title)
+
+    assert titles == ["SEEDED DATA", "LIVE RACE", "STANDINGS", "SEEDED DATA"]
+
+
+def test_every_algorithm_replays_on_the_live_race(lab):
+    press(lab, pygame.K_s)
+
+    for position in range(len(ALGORITHM_KEYS)):
+        lab.algorithm_index = position
+        lab.load()
+        press(lab, pygame.K_END)
+        lab.draw(lab.app.screen)
+
+        assert lab.step_index == lab.total_steps
+
+
+def test_dashboard_lab_button_opens_its_standings(ui_config):
+    from srace.engine.championship import championship_tracks
+    from srace.ui.scenes.dashboard import DashboardScene
+
+    app = App(ui_config)
+    app.register("algorithm_lab", AlgorithmLabScene)
+    dashboard = DashboardScene(app, tracks=championship_tracks()[:1])
+    app.push(dashboard)
+
+    dashboard.open_lab()
+
+    assert app.scene.data.source == "standings"
+    assert app.scene.data.championship is dashboard.championship
+    pygame.quit()

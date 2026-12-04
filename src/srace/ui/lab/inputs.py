@@ -39,21 +39,30 @@ def distance_cost(edge: Edge) -> float:
     return edge.distance
 
 
-def lap_route(track: Track) -> list[int]:
-    """One lap through every checkpoint in order by shortest distance; used for the refuel DP."""
-    stops = [track.start_vertex] + list(track.checkpoint_sequence) + [track.lap_boundary_vertex]
-    edges = []
+def lap_route(track: Track, start: int | None = None, stops: list[int] | None = None) -> list[int]:
+    """Shortest-distance legs through `stops` in order; by default one lap from the start.
+    Used for the refuel DP."""
+    if start is None:
+        start = track.start_vertex
 
-    for index in range(len(stops) - 1):
-        leg = dijkstra(track.graph, stops[index], stops[index + 1], distance_cost)
+    if stops is None:
+        stops = list(track.checkpoint_sequence) + [track.lap_boundary_vertex]
+
+    edges = []
+    previous = start
+    for stop in stops:
+        leg = dijkstra(track.graph, previous, stop, distance_cost)
         edges.extend(leg.path_edges)
+        previous = stop
 
     return edges
 
 
-def refuel_route(track: Track, lap_edges: list[int]) -> tuple[list[RouteStop], list[int]]:
+def refuel_route(
+    track: Track, lap_edges: list[int], start: int | None = None
+) -> tuple[list[RouteStop], list[int]]:
     graph = track.graph
-    vertex = track.start_vertex
+    vertex = track.start_vertex if start is None else start
     stops = [RouteStop(vertex, False)]
     leg_fuel = []
 
