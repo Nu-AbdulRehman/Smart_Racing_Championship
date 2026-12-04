@@ -77,13 +77,18 @@ def main_route(graph: Graph, start: int, checkpoints: list[int]) -> list[int]:
 
 
 def detours(graph: Graph, start: int, route: list[int]) -> dict[str, list[int]]:
-    """For each route edge, the shortest way round it if it is blocked."""
+    """For each route edge, the shortest way round it if it is blocked, from where the route
+    first enters the edge. A later crossing the other way drives the detour backwards."""
     found = {}
     here = start
 
     for edge_id in route:
         edge = graph.edges[edge_id]
         target = edge.other(here)
+
+        if str(edge_id) in found:
+            here = target
+            continue
 
         graph.set_edge_status(edge_id, EdgeStatus.BLOCKED)
         around = dijkstra(graph, here, target, distance_cost)
