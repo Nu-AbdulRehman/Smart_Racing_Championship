@@ -32,7 +32,7 @@ class QuickRaceScene(Scene):
             Button(app.theme, app.config["widgets"], (position[0], start_top + 46), "Back", app.pop)
         )
 
-        self.focus = FocusList(widgets)
+        self.focus = FocusList(widgets, app.play_ui)
 
     def row_top(self, row: int) -> int:
         menu = self.app.config["menu"]

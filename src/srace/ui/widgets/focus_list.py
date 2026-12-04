@@ -1,6 +1,8 @@
 """Keyboard and mouse focus over a column of widgets: Up/Down or Tab move, hover focuses.
 Every menu screen uses it, so all of them work without a mouse."""
 
+from collections.abc import Callable
+
 import pygame
 
 from srace.ui.widgets.base import Widget
@@ -10,10 +12,15 @@ PREVIOUS_KEYS = (pygame.K_UP,)
 
 
 class FocusList:
-    def __init__(self, widgets: list[Widget]) -> None:
+    def __init__(self, widgets: list[Widget], play: Callable[[str], None] | None = None) -> None:
         self.widgets = widgets
+        self.play = play
         self.index = 0
         self.apply_focus()
+
+    def sound(self, sound_key: str) -> None:
+        if self.play is not None:
+            self.play(sound_key)
 
     def apply_focus(self) -> None:
         for position, widget in enumerate(self.widgets):
@@ -22,6 +29,7 @@ class FocusList:
     def move(self, offset: int) -> None:
         self.index = (self.index + offset) % len(self.widgets)
         self.apply_focus()
+        self.sound("ui_hover")
 
     def handle_event(self, event: pygame.event.Event) -> bool:
         if event.type == pygame.KEYDOWN and event.key in NEXT_KEYS:
@@ -33,11 +41,14 @@ class FocusList:
             return True
 
         for position, widget in enumerate(self.widgets):
-            if event.type == pygame.MOUSEMOTION and widget.rect.collidepoint(event.pos):
+            is_motion = event.type == pygame.MOUSEMOTION
+            if is_motion and position != self.index and widget.rect.collidepoint(event.pos):
                 self.index = position
                 self.apply_focus()
+                self.sound("ui_hover")
 
             if widget.handle_event(event):
+                self.sound("ui_click")
                 return True
 
         return False

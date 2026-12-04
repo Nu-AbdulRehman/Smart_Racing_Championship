@@ -1,11 +1,13 @@
 """Main loop: a stack of scenes, a fixed-step simulation accumulator and scene fades.
 Rendering runs at the frame rate; simulation steps at a fixed rate times the time scale."""
 
+import random
 from collections.abc import Callable
 from typing import Any
 
 import pygame
 
+from srace.fx.audio import SoundManager, load_sfx_config
 from srace.ui.scenes.base import Scene
 from srace.ui.scenes.placeholder import PlaceholderScene
 from srace.ui.theme import Theme
@@ -20,12 +22,16 @@ class App:
         self.step_seconds = 1.0 / ui_config["simulation_rate"]
         self.max_steps_per_frame = ui_config["max_steps_per_frame"]
 
+        # The mixer must start before pygame.init(), or it keeps the default settings.
+        self.settings = settings or dict(ui_config["settings_defaults"])
+        self.sound = SoundManager(load_sfx_config(), random.Random(self.settings["seed"]))
+        self.apply_volumes()
+
         pygame.init()
         window = ui_config["window"]
         self.screen = pygame.display.set_mode((window["width"], window["height"]), pygame.RESIZABLE)
         pygame.display.set_caption(window["title"])
 
-        self.settings = settings or dict(ui_config["settings_defaults"])
         self.theme = Theme(self.settings["theme"], ui_config)
         self.clock = pygame.time.Clock()
 
@@ -62,6 +68,7 @@ class App:
             self.is_running = False
             return
 
+        self.sound.play("ui_back")
         self.start_transition()
 
     def replace(self, scene: Scene) -> None:
@@ -99,6 +106,7 @@ class App:
             return
 
         self.scene.update(dt)
+        self.sound.update(dt)
         self.run_steps(dt)
 
         self.scene.draw(self.screen)
@@ -137,6 +145,13 @@ class App:
         veil = pygame.Surface(self.screen.get_size(), pygame.SRCALPHA)
         veil.fill((*self.theme["bg.base"][:3], alpha))
         self.screen.blit(veil, (0, 0))
+
+    def apply_volumes(self) -> None:
+        for bus in ("master", "music", "sfx", "ui"):
+            self.sound.set_volume(bus, self.settings[f"{bus}_volume"])
+
+    def play_ui(self, sound_key: str) -> None:
+        self.sound.play(sound_key)
 
     def switch_theme(self, name: str) -> None:
         self.theme.switch(name)

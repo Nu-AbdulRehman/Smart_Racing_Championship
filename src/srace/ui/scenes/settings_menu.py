@@ -61,7 +61,7 @@ class SettingsScene(Scene):
         widgets.append(self.slider("seed", (low, high, 1), "seed"))
         widgets.append(self.button("Back", self.leave))
 
-        self.focus = FocusList(widgets)
+        self.focus = FocusList(widgets, app.play_ui)
 
     def next_position(self) -> tuple[int, int]:
         menu = self.app.config["menu"]
@@ -73,6 +73,7 @@ class SettingsScene(Scene):
     def setter(self, key: str, convert: Callable[[Any], Any]) -> Callable[[Any], None]:
         def apply(value: Any) -> None:
             self.app.settings[key] = convert(value)
+            self.app.apply_volumes()
 
         return apply
 

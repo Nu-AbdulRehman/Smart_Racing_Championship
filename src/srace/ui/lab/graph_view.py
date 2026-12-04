@@ -8,7 +8,7 @@ from srace.ui.lab import graph_replay
 from srace.ui.lab.graph_replay import GraphState
 from srace.ui.theme import Theme
 from srace.ui.track_paint import edge_points
-from srace.ui.track_renderer import TrackRenderer, midpoint
+from srace.ui.track_renderer import TrackRenderer, dots_along, midpoint
 
 
 def draw_vertex(surface, theme: Theme, center, vertex_state: str) -> None:
@@ -54,8 +54,24 @@ def draw_rejections(
         pygame.draw.line(surface, theme["accent"], (x - 5, y + 5), (x + 5, y - 5), 2)
 
 
+def draw_travelling_dots(
+    surface: pygame.Surface, renderer: TrackRenderer, camera: Camera, edge_ids, offset: float
+) -> None:
+    """Dots that move along the final path; offset grows over time unless motion is reduced."""
+    graph = renderer.graph
+    spacing = renderer.config["route_dot_spacing"] * 3
+
+    for edge_id in edge_ids:
+        for x, y in dots_along(edge_points(graph, graph.edges[edge_id]), spacing, offset):
+            pygame.draw.circle(surface, renderer.theme["text"], camera.world_to_screen(x, y), 3)
+
+
 def draw_graph_state(
-    surface: pygame.Surface, renderer: TrackRenderer, camera: Camera, state: GraphState
+    surface: pygame.Surface,
+    renderer: TrackRenderer,
+    camera: Camera,
+    state: GraphState,
+    path_offset: float = 0.0,
 ) -> None:
     theme = renderer.theme
     renderer.draw(surface, camera)
@@ -67,6 +83,7 @@ def draw_graph_state(
 
     if state.path_edges:
         draw_edges(surface, theme, renderer, camera, state.path_edges, "accent", 4)
+        draw_travelling_dots(surface, renderer, camera, state.path_edges, path_offset)
 
     for vertex in renderer.graph.vertices.values():
         center = camera.world_to_screen(vertex.x, vertex.y)
