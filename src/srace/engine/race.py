@@ -24,6 +24,8 @@ from srace.engine.race_state import (
 )
 from srace.engine.scheduler import EventScheduler
 
+FUEL_WAIT_REASON = "not enough fuel for this road"
+
 
 class RaceEngine:
     def __init__(
@@ -149,7 +151,7 @@ class RaceEngine:
         """A waiting car re-plans only when an event fired; after the wait limit it is out."""
         racer = slot.racer
         if self.time - racer.wait_started_at >= self.rules.recovery.max_wait:
-            self.retire(slot, "no route")
+            self.give_up_waiting(slot)
             return False
 
         if not self.had_events and not slot.driver.wants_retry():
@@ -240,7 +242,17 @@ class RaceEngine:
 
         racer.status = RacerStatus.WAITING
         racer.wait_started_at = self.time
+        slot.wait_reason = reason
         self.publish(GameEventType.RACER_WAITING, racer.racer_id, reason=reason)
+
+    def give_up_waiting(self, slot: RacerSlot) -> None:
+        """A car still short of fuel at the wait limit has run out; any other wait means
+        there was no way on."""
+        if slot.wait_reason == FUEL_WAIT_REASON:
+            self.run_out_of_fuel(slot)
+            return
+
+        self.retire(slot, "no route")
 
     def resume(self, slot: RacerSlot) -> None:
         racer = slot.racer
@@ -265,10 +277,14 @@ class RaceEngine:
             return
 
         if resources.has_station_in_reach(self.graph, here, racer.fuel, self.rules):
-            self.wait(slot, "not enough fuel for this road")
+            self.wait(slot, FUEL_WAIT_REASON)
             return
 
-        self.publish(GameEventType.OUT_OF_FUEL, racer.racer_id, vertex_id=here)
+        self.run_out_of_fuel(slot)
+
+    def run_out_of_fuel(self, slot: RacerSlot) -> None:
+        racer = slot.racer
+        self.publish(GameEventType.OUT_OF_FUEL, racer.racer_id, vertex_id=racer.current_vertex)
         self.retire(slot, "out of fuel")
 
     def retire(self, slot: RacerSlot, reason: str) -> None:

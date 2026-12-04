@@ -22,6 +22,7 @@ class RacerSlot:
     refuel_amount: int = 0
     is_fuel_low: bool = False
     is_nitro_on: bool = False
+    wait_reason: str = ""
 
 
 @dataclass(slots=True, frozen=True)
