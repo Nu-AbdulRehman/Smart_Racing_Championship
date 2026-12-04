@@ -153,6 +153,11 @@ class EffectResolver:
         self.base_blocked[edge_id] = not is_open
         self.refresh(("edge", edge_id))
 
+    def set_base_active(self, vertex_id: int, is_active: bool) -> None:
+        """Switches a vertex for good, as collecting a nitro pickup does."""
+        self.base_active[vertex_id] = is_active
+        self.refresh(("vertex", vertex_id))
+
     def add(self, target: Target, effect: ActiveEffect) -> None:
         self.store.add(target, effect)
         self.refresh(target)

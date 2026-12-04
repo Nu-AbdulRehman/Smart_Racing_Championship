@@ -21,7 +21,8 @@
     "tick_rate": 60,
     "time_limit_factor": 2.0,
     "time_limit_extra": 30.0,
-    "hard_time_cap": 600.0
+    "hard_time_cap": 600.0,
+    "oil_speed_factor": 0.7
   },
   "recovery": {
     "max_wait": 60.0
