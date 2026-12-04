@@ -26,6 +26,14 @@ def test_generated_track_passes():
     assert report.ok, report.reasons
 
 
+def test_alternative_route_search_stops_at_its_step_budget():
+    starved = replace(LIMITS, alternative_search_steps=1)
+
+    report = validate_track(valid_track(), starved, RULES.fuel)
+
+    assert "no leg has 2 alternative routes" in report.reasons
+
+
 def test_tiny_track_lists_every_missing_minimum():
     report = validate_track(load_track(TINY_TRACK), LIMITS, RULES.fuel)
 

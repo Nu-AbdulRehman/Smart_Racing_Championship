@@ -917,7 +917,96 @@
       22,
       13
     ],
-    "detours": {}
+    "detours": {
+      "1": [
+        2,
+        27,
+        39,
+        8
+      ],
+      "4": [
+        8,
+        9,
+        13,
+        40
+      ],
+      "22": [
+        41,
+        12,
+        35
+      ],
+      "35": [
+        22,
+        41,
+        12
+      ],
+      "12": [
+        35,
+        22,
+        41
+      ],
+      "11": [
+        41,
+        13,
+        10
+      ],
+      "14": [
+        10,
+        36
+      ],
+      "36": [
+        14,
+        10
+      ],
+      "13": [
+        10,
+        11,
+        41
+      ]
+    }
   },
-  "event_script": []
+  "event_script": [
+    {
+      "time": 30.0,
+      "kind": "road_blockage",
+      "target": 22,
+      "action": "start"
+    },
+    {
+      "time": 75.0,
+      "kind": "road_blockage",
+      "target": 22,
+      "action": "end"
+    },
+    {
+      "time": 45.0,
+      "kind": "shortcut_toggle",
+      "target": 40,
+      "action": "close"
+    },
+    {
+      "time": 100.0,
+      "kind": "shortcut_toggle",
+      "target": 40,
+      "action": "open"
+    },
+    {
+      "time": 55.0,
+      "kind": "oil_spill",
+      "target": 12,
+      "action": "start"
+    },
+    {
+      "time": 65.0,
+      "kind": "speed_restriction",
+      "target": 14,
+      "action": "start"
+    },
+    {
+      "time": 85.0,
+      "kind": "station_availability",
+      "target": 13,
+      "action": "off"
+    }
+  ]
 }

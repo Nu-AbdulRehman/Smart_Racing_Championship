@@ -25,6 +25,15 @@
     "max_steps": 20000
   },
   "retries": 25,
+  "event_times": {
+    "blockage_start": 30.0,
+    "blockage_end": 75.0,
+    "shortcut_close": 45.0,
+    "shortcut_open": 100.0,
+    "oil_spill": 55.0,
+    "speed_restriction": 65.0,
+    "station_off": 85.0
+  },
   "validator": {
     "min_checkpoints": 10,
     "min_shortcuts": 2,
@@ -39,6 +48,7 @@
     "min_laps": 2,
     "alternative_search_paths": 20,
     "alternative_search_length": 40,
+    "alternative_search_steps": 50000,
     "max_race_seconds": 560.0
   }
 }

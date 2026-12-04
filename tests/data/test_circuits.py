@@ -90,7 +90,7 @@ def test_each_detour_joins_the_ends_of_its_blocked_road(file_name):
         assert drive(track, start, detour)[-1] == end
 
 
-@pytest.mark.parametrize("file_name", HAND_MADE)
+@pytest.mark.parametrize("file_name", HAND_MADE + ["circuit_generated.json"])
 def test_event_script_targets_exist_and_kinds_match_rules(file_name):
     track = load_track(TRACKS / file_name)
     vertex_kinds = ("nitro_booster", "station_availability")
